@@ -90,7 +90,9 @@ def edition():
     sections = re.findall(r"^## (\d\S*) ", source, re.M)
     if len(pages) != source.count("<!-- page break -->") + 1:
         raise ValueError("Unexpected page count. Check for a section extending onto a second page.")
-    for number, section in enumerate(sections, 4):
+    # Sections 0 and 1 share page 4. Each subsequent section starts a new page.
+    for index, section in enumerate(sections):
+        number = 4 + max(0, index - 1)
         if not re.search(r"^\s*" + re.escape(section) + r"\s", pages[number-1], re.M):
             raise ValueError(f"Missing section {section} on page {number}")
     doc = ET.fromstring(subprocess.check_output(["pdftotext", "-bbox", PDF, "-"]))

@@ -52,6 +52,8 @@ I hope that a reader of this book can do all of the math in it. I also know that
 
 <!-- page break -->
 
+## 0. Two households, both alike in dignity
+
 > *Heads or Tails*
 >
 > “The fact that the simple and deterministic equation (1) can possess dynamical trajectories which look like some sort of random noise has disturbing practical implications.”
