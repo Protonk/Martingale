@@ -1,0 +1,54 @@
+name: Check Martingale
+
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  edition:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install Poppler if absent
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Verify the included files, evidence revision and PDF
+        run: |
+          python3 scripts/sources.py
+          python3 scripts/verify.py
+
+  calculations:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the finite checks with SageMath 10.9
+        run: |
+          docker run --rm --network none --volume "$GITHUB_WORKSPACE:/work:ro" --workdir /work \
+            --entrypoint /usr/bin/sage \
+            sagemath/sagemath@sha256:e068670ae5863b54b2550e72437ec637b0283acb0dc712c8584c124dbf44e667 \
+            -python experiments/turnpike.py
+
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Elan 4.4.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLO https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  elan-x86_64-unknown-linux-gnu.tar.gz' | sha256sum -c -
+          tar xzf elan-x86_64-unknown-linux-gnu.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and replay the local development
+        run: make lean

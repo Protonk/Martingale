@@ -6,3 +6,4 @@ build/
 *.olean
 *.ilean
 *.o
+.tools/

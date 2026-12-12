@@ -1,0 +1,33 @@
+# A command-line Sage installation, or the SageMath app on macOS.
+SAGE ?= $(or $(shell command -v sage 2>/dev/null),$(lastword $(wildcard /Applications/SageMath-*.app/Contents/Frameworks/Sage.framework/Versions/Current/local/bin/sage)),sage)
+PY = "$(SAGE)" -python
+
+# Confine default caches to this checkout. Respect existing overrides.
+export DOT_SAGE ?= $(CURDIR)/build/sage
+export MPLCONFIGDIR ?= $(CURDIR)/build/matplotlib
+export TEXMFVAR ?= $(CURDIR)/build/texmf-var
+TEXBIN = $(firstword $(dir $(wildcard .tools/TinyTeX/bin/*/xelatex)))
+ifneq ($(TEXBIN),)
+export PATH := $(CURDIR)/$(TEXBIN):$(PATH)
+endif
+
+.PHONY: check verify paper lean sources test
+
+check:
+	$(PY) experiments/turnpike.py
+
+verify:
+	$(PY) scripts/sources.py
+	$(PY) scripts/verify.py
+
+paper:
+	$(PY) scripts/edition.py
+	$(MAKE) verify
+
+lean:
+	./scripts/check-lean.sh
+
+sources:
+	$(PY) scripts/sources.py --fetch
+
+test: verify check lean
