@@ -40,6 +40,26 @@ Use the padding instead to count instructions. For the fixed pair in (32a), each
 
 [§§31f–31g](paper/the-masters-tools.md#31f-which-exit-did-they-use) put the four graphs at the exits of a maze. From any of four hidden starts the probability of a common error on the same exit, rounded to quarters, gives the exact common count divided by four. Independent exits always give a quarter after rounding. With the starting corner fixed, the mean $Z$ of the exact joint probabilities is noncomputable in either case. After the change $Z$ identifies the starting corner while the mean of the rounded probabilities is exactly $1/4$. Under $e_+(t)$ the open question is equivalently whether $T$ proves that some prefix mean $Z_N$ exceeds $3/16$. If the change comes at $s$ this happens between $s$ and $9s$. Nothing yet forces the change.
 
+### Can we certify one reading?
+
+Write $\Gamma_N$ for the mean of the first $N$ joint probabilities **after rounding each to quarters**. Ask for one positive integer $B(t)$ computed by a program provably total in $T$ such that
+
+$$
+ T\vdash\forall t\ \bigl(e_+(t)\to|\Gamma_{B(t)}-\Gamma|<1/8\bigr).
+$$
+
+This is equivalent to a deadline for the change **if it ever occurs**. Before the change only multiples of four can pay, each at most $1/2$, so $\Gamma_N\le1/8$. If the change occurs then $\Gamma=1/4$, so a certified reading must include the change. Conversely, given a positive conditional deadline $b(t)$, take $B(t)=2b(t)$. If the change comes by $b(t)$, fewer than half the terms can differ from $1/4$, each by at most $1/4$. If it never comes, every prefix lies in $[0,1/8]$ and $\Gamma$ lies strictly inside that interval by (39e).
+
+By [§31d](paper/the-masters-tools.md#31d-when-the-count-settles) with only $j=t$ retained, this asks whether one fixed finite fragment $G\subset T$ satisfies
+
+$$
+ T\vdash\forall t\ \bigl(e_+(t)\land W(t)\to\Box_G W(\dot t)\bigr).
+$$
+
+With a deadline, a fixed fragment can verify the trace and prove that silence through the deadline implies $W(t)$. Conversely race a proof in $G$ against the advance at clock $t$, returning immediately on an invalid trace. Reflection for $G$ makes the race sound. Failure of this condition would give an arithmetic end-extension between models of $T+E_+$ in which clock $t$ works in the first model and fails in the second. A positive answer still leaves the decisive step of excluding a silent run through the deadline.
+
+### Counting common errors on the jeep trip
+
 [Counting the errors two answers have in common](notes/common-errors.md) compares this problem with crossing counts, Ramanujan sums and signed counts in geometry. For a fixed finite batch, [two readings that go to zero](notes/common-errors.md#two-readings-that-go-to-zero) recover the common count when multiplied and averaged over a period before taking the pointwise limit. The resulting harmonic sum can grow on a single common error.
 
 On the [star of marked inputs](notes/common-errors.md#the-jeep-problem) the triangle products are all nonnegative. The $r$th common error increases the vertex inner product by $2r$, or by $2r+1$ with one unpaired error. These are the optimal crossing numbers for a jeep returning to base or finishing at the far end. The new interval is attached at the base. [One depot identifies the trip](notes/jeep.md) shows that a required depot determines the supply and both marks on the appropriate ruler. At a fixed base, releasing one tank per common error permits a single schedule with unbounded return radius exactly when the supply is unbounded. The open step is to prove in $T$ that under $e_+(t)$ some finite prefix of this particular search has more than $t$ common errors, or to build a model with at most $t$ in all. A batch confined to one exponent admits at most one common error.
