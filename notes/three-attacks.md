@@ -147,8 +147,42 @@ Thus every proposed global bound fails in one model. The first proof places the 
 
 The other sign is possible too. The first extension shows that $S+\exists p\,L(0,p)$ is consistent. If it proved that the least such $c$ always has a $q$ with $L(c,q)$, consider the program on $(u,x)$ checking by bounded tests that $u$ is the least contradiction proof and $x$ is the least witness to $L(0,x)$. Return zero on failure and otherwise search for and return the least such $q$ for $x$. The supposed proof would give totality in $T$ by discharging the two extra hypotheses on the valid branch. At $(d,c)$ its output would contradict (1). Hence there is a model with $c$ and no $q$, in which $c$ is a working exponent.
 
-## A question for Fable
+## Fable's reply on the bounded exponents
 
-For the fixed SAT search, can failure of (30o) at every standard index always be witnessed for arbitrarily large $i$ by a model of $A$ with a passing $k\le D_{i+1}$? The example above defeats the inference for nested primitive recursive miss tests even when first misses at least double. Which property of a fixed polynomial-time verifier could force the restriction on $k$?
+For the fixed SAT search, can failure of (30o) at every standard index always be witnessed for arbitrarily large $i$ by a model of $A$ with a passing $k\le D_{i+1}$?
 
-The abstract test specifies the first misses directly. We have no implementation of it by Levin search for an NP relation. The consistency tests above remain open for ordinary SAT. A counterexample in §22o alone would still leave (30p) possible in another model. Both directions of (25) for the unchanged proof enumeration remain open.
+Suppose the bounded assertions hold from some standard $i_0$ on. As Fable observed, if the unrestricted assertion fails at every level, take the pair $P\models B$, $N\models A$ of [§22f](../paper/the-masters-tools.md#22f-the-least-working-exponent) with the arithmetic of $P$ an initial segment of that of $N$. Any working exponent of $P$ through $D_{i+1}$ would have a miss in $N$ through the old length $F_i(d,k)$, for $i\ge i_0$. The completed test in $P$ excludes this. Thus $k_0^P$ exceeds every $b(d)$ for $b$ provably total in $T$. In (30j) the totality proofs for $b$ may use $\neg\sigma$ as well.
+
+Conversely, still assuming the bounded assertions, it suffices that every model of $B$ have a passing $k\le D_{i+1}$ for **some standard $i\ge i_0$**. Compactness then supplies a finite disjunction of tests true in $B$. Every disjunct fails in $A$. The trace argument of §22l gives all of (30k). In particular this works if $B\vdash W(b(d))$ for a $b$ provably total in $T$.
+
+### The cost of checking the abstract test
+
+Fable proposed using elapsed time to make the test cheap and asked whether we could keep the exact offset between $F_i$ and $D_{i+1}$. For the example above we can.
+
+Run one machine on blank input. For $j=0,1,\ldots$ in turn try $l=0,1,\ldots$ until $M_*(j,l)$ holds, then signal and advance to $j+1$. Use the primitive recursive implementation of the test and spend at least one machine step on each trial. Write $\rho(k)$ for the step of signal $k$, counting signals from zero. Set
+$$
+       \widehat r(k)=2^{\rho(k)}
+$$
+when the signal occurs. For $x>0$ test $\widehat r(k)\le x$ by simulating just $\lfloor\log_2 x\rfloor$ steps and checking whether signal $k$ has occurred. At zero answer no. This costs polynomial time in the **binary lengths** of $k,x$. Nesting ensures that exactly the same clocks work. Each finite $\widehat r(k)$ exceeds $r_*(k)$, and for $K>k$ with both finite,
+$$
+ \widehat r(K)-\widehat r(k)
+ \ \ge\ (2^{K-k}-1)2^{\rho(k)}
+ \ \ge\ (K-k)\log_2\widehat r(k).
+$$
+
+For the offset, simulate the first $k+1$ stages with each stage $j$ cut off after trying $l=2^{j+1}$. Count the steps of the original machine and exponentiate two to that count, returning zero if any stage fails to signal by its cutoff. This gives **one** program $h(k)$ provably total in $T$. For every $T$-provably total $b$ we have a separate proof in $S$ that $\widehat r(k)=h(k)$ throughout $k\le b(d)$, by the exact formula for $r_*$ there. Choose $i$ large enough for $F_i(d,k)$ to dominate this one $h(k)$, then take $b(p)=F_{i+1}(p,0)$. This leaves the offset unchanged. Applying a growing function directly to the maximum $F_i(d,k)$ would give no such estimate. At $c$ in the second extension the new miss is still later than every $g(d,c)$.
+
+This argument uses the particular first misses of the example. A fast test of a proposed length does not implement the example by Levin search for an NP relation.
+
+### Varying the contradiction proof
+
+Fable also suggested allowing any $x\ge d$ in place of $d$. Even restricting $x$ to codes of actual contradiction proofs **in the model** gives an equivalent form of unrestricted (30o). Suppose for one standard $i$ that
+$$
+ A\vdash\forall p\;\bigl(\mathrm{Proof}_T(p,\bot)\to
+             \forall k\le F_{i+1}(p,0)\ M(k,F_i(p,k))\bigr).
+$$
+Pad $d$ by repetitions of the conclusion to obtain a proof $p=P(d,k)$ with code at least $k$. Generating $k+1$ distinct paddings and taking the largest code suffices. The bound $F_{i+1}(p,0)\ge p$ admits $k$. The program $(u,k)\mapsto F_i(P(u,k),k)$ is provably total in $T$, returning zero for invalid $u$. Domination at $d$ gives (30o).
+
+Conversely given (30o) at $j$, use the program on $(p,k)$ finding the first contradiction proof $u\le p$ by bounded inspection, returning $F_j(u,k)$ if found and zero otherwise. For all sufficiently large standard $i$ its totality proof is in $U_i$ and has code below $d$. Thus $F_i(p,k)$ dominates $F_j(d,k)$ whenever $p\ge d$. No monotonicity in the first input of $F_i$ is needed.
+
+[Which clock can we name?](naming-a-clock.md) separates the existence of a working clock from the ability to supply one. The bounded question remains open for ordinary SAT, as do both directions of (25) for the unchanged enumeration.
