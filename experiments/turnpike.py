@@ -1504,6 +1504,53 @@ def check_newton_returns():
     print("Both Newton steps and every one-clause deletion of the padded chains through eight variables checked")
 
 
+def check_radical_lists():
+    """Check the finite comparisons and field degrees in §§38b–38c."""
+    from math import isqrt
+    from sage.all import PolynomialRing, QQ, ZZ
+
+    # Invert the outside radicals up to the first rational tail.
+    def cook_equation(n, value):
+        a = isqrt(n + 1)
+        rational_tail = a * a == n + 1
+        for j in range(2, n if rational_tail else n + 1):
+            value = (value ** 2 - 1) / j
+        return value - (a if rational_tail else 1)
+
+    x = PolynomialRing(QQ, "x").gen()
+    newton = x
+    for n in range(2, 10):
+        newton = newton ** 2 - 2
+        assert newton.degree() == 2 ** (n - 1) and newton.is_irreducible()
+        cook = cook_equation(n, x).monic()
+        assert cook.degree() == 2 ** (n - 1 - int(n in (3, 8))) and cook.is_irreducible()
+
+    y, z = PolynomialRing(QQ, names=("y", "z")).gens()
+    joint = cook_equation(4, y).resultant(cook_equation(5, z - y), y).univariate_polynomial()
+    assert joint.degree() == 128 and joint.is_irreducible()
+
+    # Each inverse comparison is valid only while both sides are nonnegative.
+    threshold = QQ(23) / 8
+    for j in range(2, 7):
+        assert threshold > 1
+        threshold = (threshold ** 2 - 1) / j
+    assert 1 < threshold < 2 and threshold ** 2 < 8
+
+    for size, count_rows, roots in [(5, 2, 5), (100, 57, 3317), (1000, 620, 345779)]:
+        selected = {}
+        for n in range(3, size + 1):
+            d = n * n - n - 1
+            assert 1 - (n - 1) ** 2 * (n + 1) == -n * d
+            for p, exponent in ZZ(d).factor():
+                if p > 2 * size:
+                    assert isqrt(n + 1) ** 2 != n + 1
+                    assert exponent == 1 and p not in selected and n not in selected.values()
+                    selected[p] = n
+        assert len(selected) == count_rows
+        assert sum(n - 2 for n in selected.values()) == roots
+    print("Radical degrees through n = 9, joint degree 128, quarter cutoff and three prime counts checked")
+
+
 def check_marked_rows():
     """Compare a whole row with one bit, optimizing the final guess in each model."""
     tables = list(product(range(4), repeat=4))
@@ -1910,6 +1957,7 @@ if __name__ == "__main__":
     check_trial_lists()
     check_forced_choices()
     check_newton_returns()
+    check_radical_lists()
     check_marked_rows()
     check_graph_choice_strings()
     check_clique_choices()

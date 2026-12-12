@@ -66,6 +66,8 @@ For (44)–(46) it checks the two CNFs on all 256 three-variable relations, loca
 
 For §38a it checks both Newton steps on rational triangles and enumerates the models of every one-clause deletion of the padded implication chains through eight original variables.
 
+For §§38b–38c it checks irreducibility and degree for both radical lists through $n=9$. Eliminating $R_4$ gives an irreducible polynomial of degree 128 for $R_4+R_5$. Rational comparisons place the first rounding to 3 on the quarter grid at $R_7$. Factoring $n^2-n-1$ for $3\le n\le N$ at $N=5,100,1000$ gives $2,57,620$ selected rows and sums of $n-2$ equal to $5,3317,345779$. The independence of the successive square roots and the asymptotic count are proved in the manuscript.
+
 For §§42–44 it checks both signed CNFs on every four-vertex graph, ordered triangle candidate and two-colouring. It checks all 524,288 sound tables accepting the bare triangles and all 64 deletion masks on the bare-triangle circuit. It checks the capped clique search and its excess-edge bound on every six-vertex graph for each clique size from three to six.
 
 For §§45–47 it checks all 32,768 two-colour pair tables on six optional edges, all 40,320 priority orders before and after closing the pentagon, and every two-vertex deletion on the joined graphs at clique sizes 3, 6, 9 and 12. The last two checks evaluate the theta cutoff from the exact values on induced subgraphs of these examples.
@@ -133,6 +135,8 @@ For §22i, `one_column` and `two_columns` give the eventual values of the two bo
 For §22j, `ProofOrder.transposed_block` checks the first sign and preservation of the list up to permutation. `release_criterion` derives the transfer and the condition for releasing the held proofs from (30k), reflection and the two branch descriptions.
 
 For §22k, `Halting.finite_timeouts` checks the simultaneous timeout for each finite list, given correctness of completed simulations, closure under bounded simulation and exclusion of a single uniformly correct test. The model constructions, compactness arguments, elementary extensions, arithmetization and implementation of the proof enumerations in §§22e–22k are in the manuscript.
+
+The arguments in §§22l–22r, including the extraction criterion, the arithmetic end-extension and the comparison of the first proof with the first passing clock, have no Lean verification. The implication from (30s) to (30u) for the fixed SAT search is open.
 
 For §§23–25, Lean checks the two kinds of computation error, the common-error equivalence given the compiler and padding properties, and the finite-table argument given a finite set covering the queries outside the prescribed family. For (34) it checks the transfer of a bounded miss from the delayed program to the original solver. The computability equivalence and the construction of the delay are proved in §27.
 
