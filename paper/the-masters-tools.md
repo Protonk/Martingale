@@ -1786,6 +1786,147 @@ In particular search the $G$-proofs by length. Reflection gives correctness in $
 
 <!-- page break -->
 
+## 22l. Two bounds for the SAT search
+
+> *Bounds*
+>
+> “The mind commands the body, and it obeys immediately;\
+> the mind commands itself, and is resisted.”
+>
+> — Augustine, *Confessions*, VIII.9
+
+Keep $\sigma=(\mathsf P=\mathsf{NP})$ and the Levin search of §10 fixed. Write $M(k,l)$ when the clock $(|\varphi|+2)^k$ misses some satisfiable formula of bit length at most $l$. Test strings in length order, breaking ties lexicographically. Check the clocked answer and try all assignments. How many lengths must we inspect at each clock? How many clocks must we try?
+
+Assume $T$ consistent. In $S=T+\neg\operatorname{Con}(T)$ let $d$ be the least code of a $T$-proof of contradiction. It exceeds each standard number by a separate finite check. Starting with a finite arithmetic base $U_0$ in $T$, put
+$$
+ F_i(p,k)=\max\bigl(\{p\}\cup
+ \{e(p,k):\text{a }U_i\text{-proof of totality of }e\text{ has code at most }p\}\bigr).
+$$
+Check the codes and run the indicated two-input programs. As in §22k, reflection for $U_i$ proves in $T$ that $F_i$ is total. Adjoin to $U_i$ the axioms used in the first such proof in code order and the next axiom of $T$, obtaining $U_{i+1}$. Keep proof codes unchanged under inclusion. For every $g$ provably total in $T$, each sufficiently large standard $i$ gives $S\vdash\forall k\;g(d,k)\le F_i(d,k)$. The proof of totality of $g$ is by then available and its code is below $d$.
+
+**Proposition.** Condition (30k) holds precisely when for some standard $i$,
+$$
+ S\vdash\quad \sigma\ \longleftrightarrow\
+        \exists k\le F_{i+1}(d,0)\;\neg M(k,F_i(d,k)).
+ \tag{30n}
+$$
+In that case (30n) holds for every sufficiently large standard $i$, with a separate proof for each.
+
+Take the deciding fragment $G$ of (30k). In each of two races return zero unless $p$ is a $T$-proof of contradiction. Alternate single machine steps, checking proof codes in increasing order. On $(p,k)$ race a $G$-proof of $\sigma$ against a miss at $k$. Return zero for the proof or the missed length. In $T$ one search succeeds, by (30k) and reflection for $G$. In $A=S+\neg\sigma$ only the miss can occur. Thus for all sufficiently large $i$,
+$$
+                      A\vdash\forall k\; M(k,F_i(d,k)).
+ \tag{30o}
+$$
+
+Now ignore the second input. Race a $G$-proof of $\neg\sigma$ against the search through $k=0,1,\ldots$ for the first $\neg M(k,F_i(p,k))$. Return zero for the proof or $k$ for the test. Under equality a working clock passes. Take $i$ large enough that $U_i$ contains the fixed derivations of (30k), reflection for $G$ on the two signs and the Levin equivalence. With totality of $F_i$ available in $U_{i+1}$ this fragment proves termination. In $B=S+\sigma$ only the test can win. Its returned exponent is therefore at most $F_{i+1}(d,0)$, giving (30n).
+
+Conversely discharge $\neg\operatorname{Con}(T)$ in (30n). Take a fixed fragment containing the axioms used and enough arithmetic to certify traces. In $S$ the computation at $d$, including the check of its minimality, gives the fragment a proof of $\neg\operatorname{Con}(T)$ and of the test result. Append the fixed derivation to get a proof of the corresponding sign. This works with any two fixed indices for the bounds.
+
+<!-- page break -->
+
+## 22m. The first clock passing a finite test
+
+Let $b,g$ range over standard programs provably total in $T$, with one and two inputs respectively. In a countable $N\models S$ take the initial segment
+$$
+                 I_N=\{x:x\le b(d)\text{ for some }b\}.
+$$
+This is an external union. It is closed under the functions provably total in $T$. For instance, if $k\le b(d)$, bound $g(d,k)$ by the maximum over that interval. One may also bound the running times by simulating the programs and counting their steps.
+
+Fable suggested looking at the first exponent which passes the test for $g$. Write
+$$
+              \kappa_g(p)=\min\{k:\neg M(k,g(p,k))\}.
+$$
+In $B$ the least working exponent $k_0$ gives $\kappa_g(d)\le k_0$. Passing the test allows a later miss. In particular $\kappa_g(d)$ lies outside $I_N$ precisely when
+$$
+               N\models\forall k\le b(d)\;M(k,g(d,k))
+                    \qquad\text{for every }b.
+ \tag{30p}
+$$
+
+**Proposition.** Condition (30k) fails if and only if at least one of the following occurs.
+
+1. In one countable model of $A$ some $k$ has $r(k)>g(d,k)$ for every $g$.
+2. In one countable model of $B$ some single $g$ satisfies (30p).
+
+Suppose (30k) holds. The first case contradicts (30o). In the second take $i$ large enough for (30n) and for $F_i$ to dominate $g$ at $d$. Taking $b(p)=F_{i+1}(p,0)$ contradicts (30n).
+
+Conversely suppose (30k) fails. If no $i$ gives (30o), impose $\neg M(k,F_i(d,k))$ in $A$ for every standard $i$, using one new constant $k$. For a finite list take its largest index, since the maxima increase weakly. Compactness gives the first case.
+
+Otherwise fix $i$ giving (30o). For every standard $j$ the theory
+$$
+                    B+\forall k\le F_j(d,0)\; M(k,F_i(d,k))
+$$
+is consistent. An inconsistency would give a passing clock within the indicated bound in $B$. By (30o) none passes in $A$. The last argument of §22l would give (30k). Take the largest $j$ in each finite list and apply compactness again. This gives (30p) with $g=F_i$, since the $F_j(d,0)$ bound every $b(d)$.
+
+We can recover (30f) in this very model. Let $a$ be provably total in $T+\neg\sigma$. On a contradiction proof $p$ race $a(p)$ against the search for $\kappa_g(p)$, returning the winner's output. Return zero on other inputs. This program $b$ is provably total in $T$ by cases on $\sigma$. In $N$ the second search cannot win at $d$. Its output $k=b(d)$ would violate (30p) at that very $k$. Thus $a(d)$ terminates and equals $b(d)<k_0$.
+
+Conversely given (30o) and (30f), check (30p) with $g=F_i$ for any one $b$. On input $p$ halt immediately unless $p$ is the least contradiction proof. Otherwise halt only if every indicated test at $p$ finds a miss. By (30o) this program is provably total in $T+\neg\sigma$. By (30f) it halts at $d$, as required.
+
+<!-- page break -->
+
+## 22n. Which halts occur in the initial segment?
+
+> *Understanding*
+>
+> “For if they had both been equally explicit they might have been in danger of understanding each other completely…”
+>
+> — Jan Struther, *Mrs. Miniver*, “A Country House Visit” (1939)
+
+For $N\models S$ write $\mathcal E(N)$ for the standard machines on blank input which halt in $N$ in a number of steps belonging to $I_N$. For each fixed machine $e$ and bound $b$ the question whether $e$ halts within $b(d)$ steps has two halting tests in $S$. Find $d$, simulate for the indicated time and halt on the designated answer. Both the search for $d$ and the bounded test finish within $I_N$. For the first search count the steps to check all codes through the given code $d$.
+
+Consequently $N\preceq_h N'$ implies $\mathcal E(N)=\mathcal E(N')$. In fact there is always a countable $P\models S$ with
+$$
+               \mathcal H(P)=\mathcal E(N).
+ \tag{30q}
+$$
+We can require $P\models B$ precisely when every $\kappa_g(d)$ is defined in $N$ and belongs to $I_N$.
+
+Take $D=S$ or $B$. To obtain (30q) with $P\models D$ it suffices that every $H_e$ proved by $D$ have $e\in\mathcal E(N)$. Indeed, adjoin to $D$ the sentences $H_e$ for $e\in\mathcal E(N)$ and $\neg H_e$ for all other standard $e$. A finite inconsistency gives
+$$
+               D\vdash \bigwedge_i H_{u_i}\ \longrightarrow\ \bigvee_j H_{v_j},
+$$
+with each $u_i$ halting in $N$ by some $b_i(d)$ and every $v_j$ absent from $\mathcal E(N)$. Find $d$ and check those bounds. Halt if any check fails. Otherwise simulate the $v_j$ in turn, one step apiece, until one halts. By the implication, $D$ proves that this machine halts. In $N$ all checks pass, so its halt within $I_N$ puts a $v_j$ there too, a contradiction. Compactness now gives (30q).
+
+For $D=S$ and $S\vdash H_e$, count the steps to the halt of $e$ on receipt of any $T$-contradiction proof, returning zero on invalid inputs. This count is provably total in $T$, giving the required bound at $d$.
+
+For $D=B$ the machine finding $d$ and computing $\kappa_g(d)$ provably halts in $B$. A halt within $I_N$ puts its output there. Conversely suppose every $\kappa_g(d)$ belongs to $I_N$ and $B\vdash H_e$. On $(p,k)$ race $e$ against the search for a miss at $k$, returning the halting time of $e$ or the missed length. As before, check $p$ first. This $g$ is provably total in $T$. At $k=\kappa_g(d)$ in $N$ the miss cannot win, since its length would be $g(d,k)$. Thus $e$ halts within $I_N$.
+
+Every halt of $P$ in (30q) occurs within $I_P$. Indeed $P\preceq_h N$, so
+$$
+                    \mathcal E(P)=\mathcal E(N)=\mathcal H(P).
+$$
+Thus (30k) fails precisely when two countable models of $S$ disagree on $\sigma$ and have the same $\mathcal E$. A comparable pair in §22j has this property. Conversely for any two models with this property one $P$ as in (30q) precedes both and disagrees with at least one. We may always require the first model of a disagreeing pair to have every standard machine that halts there finish within its initial segment.
+
+<!-- page break -->
+
+## 22o. A working clock beyond the initial segment
+
+Suppose $N\models B$ and $k_0\notin I_N$. Every clock in $I_N$ fails. Must some single $g$ bound all their first misses as in (30p)? Section 22g rules out the inference for an arbitrary presentation. Here the clocks are those of §10.
+
+Fable distinguished a first miss outside the initial segment from the failure of a common bound on misses inside it. We can give an exact alternative by allowing a change of model. A counterexample to the question exists if and only if at least one of the following occurs, with all models countable.
+
+1. There are $P\preceq_h N$, both satisfying $B$, with $k_0^P\in I_P$ and $k_0^N\notin I_N$.
+2. There is a $P\models B$ with $k_0^P\notin I_P$ and $\mathcal H(P)=\mathcal E(P)$.
+
+In the first case take $b$ with $k_0^P\le b(d)$ in $P$. The clock $b(d)$ works there. In $N$ it fails, yet its first miss lies beyond every $c(d)$ for $c$ provably total in $T$. Indeed a miss through $c(d)$ is a finite test with a halting machine for either answer, as in §22n. Its negative answer persists. In particular we may take $c(p)=g(p,b(p))$ for each proposed $g$.
+
+In the second case every $\kappa_g(d)$ belongs to $I_P$, since the program finding it halts. Thus (30p) fails for every $g$. Yet for each $b$ the search for a miss at $b(d)$ also halts, so its missed length belongs to $I_P$. Since the clocks are nested, this one length bounds the first misses of every $k\le b(d)$. There is a bound inside the segment for each interval separately.
+
+Here $\mathcal H(P)=\mathcal E(P)$ says exactly that every integer uniquely specified in $P$ by a $\Sigma^0_1$ formula with parameter $d$ lies in $I_P$. Find $d$, then search pairs of proposed values and witnesses in code order. Conversely the first halting time of any fixed machine that halts is so specified even without the parameter.
+
+Conversely take a counterexample $N$. Every $\kappa_g(d)$ belongs to $I_N$. By (30q) choose $P\models B$ with $\mathcal H(P)=\mathcal E(N)$. Then $P\preceq_h N$ and $\mathcal H(P)=\mathcal E(P)$. The position of $k_0^P$ gives the two cases. If the original $N$ has a clock in $I_N$ with first miss outside $I_N$, take a $b(d)$ above that clock in the segment. A machine seeking a miss at $b(d)$ cannot halt within $I_N$, so $b(d)$ works in $P$.
+
+For a *fixed* $g$, Fable's test for (30p) to hold in every $N\models B$ with $k_0\notin I_N$ is that for every $b$ there be a $b'$ provably total in $T$ with
+$$
+                  B\vdash\quad \kappa_g(d)\le b(d)\ \longrightarrow\ W(b'(d)).
+ \tag{30r}
+$$
+Indeed, if no $b'$ works for a given $b$, impose the antecedent and the failure of every $b'(d)$. A finite list is covered by its maximum. Compactness gives the counterexample for this $g$. The converse follows by applying (30r) to a bound on $\kappa_g(d)$.
+
+The opening question gives us $N$ before we choose $g$. In (30r) the same $g$ must serve across models. Neither case in the list has been established for SAT. Even a counterexample here would leave open (30p) in a different model. Both lines of (25) remain open for the original enumeration.
+
+<!-- page break -->
+
 ## 23. The length of an accepting computation
 
 Work above a first-positive stage $t$. A matching $x=G_z$ of encoded length $h\ge t$ carries the transition table of a nondeterministic machine $N$ and a binary exponent $e$. Write $A_s$ for the bit which is one if some branch of $N(x)$ accepts within $s$ steps. Fix $b\ge1$ and put

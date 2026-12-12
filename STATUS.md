@@ -24,7 +24,25 @@ $$
 
 Here $\Box_G$ means that a proof in $G$ exists. [§22j](paper/the-masters-tools.md#22j-one-transposition) gives the alternative. Seek two countable models of $S$ disagreeing on $\sigma$ with every ordinary machine that halts in the first also halting in the second. Equivalently, seek a model in which the least deciding fragment has nonstandard index. Keep $\sigma$ fixed throughout. [§22k](paper/the-masters-tools.md#22k-the-time-of-the-transposition) changes the sentence with $G$. [The bound on the deciding proof](notes/decision-time.md) records the last exchange with Fable and what enlarging $G$ buys.
 
+[§§22l–22m](paper/the-masters-tools.md#22l-two-bounds-for-the-sat-search) give an equivalent test using only programs provably total in $T$. At the least contradiction proof $d$, one finite fragment supplies a bound on the formula lengths to inspect at each Levin clock. The next fragment supplies a bound on the exponents to try. [The working note](notes/two-search-bounds.md) gives the two races in detail. The open step is to prove (30n) in $S$ for one fixed index, or obtain one of the following models.
+
+* In $S+\neg\sigma$ one clock has its first miss beyond every $T$-provably total bound $g(d,k)$.
+* In $S+\sigma$ a single $T$-provably total $g$ bounds the first miss of **every** clock $k\le b(d)$, for every $T$-provably total $b$, in the same model. A working clock then lies beyond all those intervals. That last inequality alone is insufficient by §22g.
+
 This criterion concerns **reordering** two proofs while the receiver still reads the original $\theta$. A receiver reading its own new sentence requires (30l) too. Actual completeness on standard proofs adds the independence condition in §22j. None of these reorderings establishes (25) for the original search.
+
+## Which halts must the models share?
+
+In a countable $N\models S$ take $I_N$ to consist of the integers bounded by some $b(d)$ with $b$ provably total in $T$. Let $\mathcal E(N)$ record the standard machines halting on blank input within $I_N$. [§22n](paper/the-masters-tools.md#22n-which-halts-occur-in-the-initial-segment) constructs a countable $P\models S$ whose entire halting record is $\mathcal E(N)$. Thus for a negative answer to (30k) it suffices, and is necessary, to find two models of $S$ agreeing on $\mathcal E$ and disagreeing on $\sigma$. The constructed $P$ precedes both and disagrees with at least one.
+
+[§22o](paper/the-masters-tools.md#22o-a-working-clock-beyond-the-initial-segment) takes up Fable's reply. Suppose $N\models S+\sigma$ with least working exponent $k_0$ outside $I_N$. Must one $g$ as in (30p) bound first misses throughout $I_N$? A counterexample exists if and only if one of two situations occurs.
+
+* There are $P\preceq_h N$ satisfying $S+\sigma$ with $k_0^P\in I_P$ and $k_0^N\notin I_N$.
+* There is a $P\models S+\sigma$ with $k_0^P\notin I_P$ and $\mathcal H(P)=\mathcal E(P)$.
+
+Neither case is known for the fixed SAT search. Equation (30r) tests a single $g$ across all models. Keep that quantifier separate from choosing $g$ after $N$ is given.
+
+The proofs in §§22l–22o use reflection for each fixed fragment, the Levin search equivalence and compactness. They have not been formalized in Lean. The searches in (30n) use the least contradiction proof inside $S$. Under consistency no standard input supplies it.
 
 ## Two places to check a proposed shortcut
 
