@@ -202,11 +202,13 @@ Write $T=\mathrm{ZFC}$ and $\sigma=(\mathsf P=\mathsf{NP})$. Independence of $\s
 
 ## 6. What reaches the receiver
 
-> *Doing*
+> *Catching up*
 >
-> “If only it were over, done, without the awful doing of it.”
+> “What do you think you’ll answer?”
 >
-> — Iris Murdoch, *The Nice and the Good* (1968).
+> “I shall have to wait until I catch up with it,” said Winnie-the-Pooh.
+>
+> — A. A. Milne, [*Winnie-the-Pooh*, Chapter III](https://www.gutenberg.org/cache/epub/67098/pg67098-images.html) (1926).
 
 On the twelve-mark dial of *Back Where?* a payment of $j$ advances the hand $j$ marks. Each visit to 0 after departure gives a tick, including a visit on the last step. Each payment ends with an acknowledgement, home at 0 and away elsewhere. These are the only reports. Start at 3 or 4. A lap of three payments $(6,4,2)$ gives the same record from either mark. The tick falls on the second payment and its acknowledgement is away from home. On a lap $(8,2,2)$, a start at 3 gives a tick on the second payment, which ends away. A start at 4 gives a tick on the first payment, which ends at home. Each lap restores its initial mark. Thus the latter observation may be made after any number of the former laps.
 
@@ -333,12 +335,6 @@ Have $g$ copy $e$ until it sees a proof of $U_g\to C$, when it enters a silent l
 <!-- page break -->
 
 ## 9. One tape for all the clocks
-
-> *Mystery*
->
-> “Let him also say what this mysterious 3.14159... really is, which comes in at every door and window, and down every chimney, calling itself the circumference to a unit of diameter.”
->
-> — Augustus De Morgan, A Budget of Paradoxes, vol. II (1872), p. 214; in the discussion of circle-squaring.
 
 Let $E$ be a total decider for a graph language. List the clocked candidates of §5, starting at zero. Test the first candidate against $E$ on successive graph inputs. On its first error, emit a signal and start testing the next candidate from the first input. Run one instruction of this search per depth $d=1,2,\ldots$ of the binary atom tree in *The Watched Pot*. Write $D_E$ for the set of depths at which a signal is emitted. If the least correct candidate has index $i$, there are exactly $i$ signals. If every candidate errs, each is reached and refuted in finite time. Thus $D_E$ is finite precisely when $L(E)\in\mathsf P$.
 
@@ -2872,6 +2868,12 @@ Compare the inverse $r_{k+1}=(r_k^2-1)/k$ for Ramanujan's radical in §38b. Alon
 
 ## 31g. Where did the walker start?
 
+> *Affect/Effect*
+>
+> “Don't be mean. We don't have to be mean. 'Cause, remember: no matter where you go... there you are.”
+>
+> — Earl Mac Rauch, *The Adventures of Buckaroo Banzai Across the 8th Dimension* (1984).
+
 Keep the starting corner on square two fixed and hidden. Restore the labels $1,2,3,4$ of §31e. In group $n$ let $z_n$ be the probability that both programs err on the same walk. Give one receiver the limiting mean of the rounded readings and another the limiting mean of the exact readings. By (39f) the first gets $\Gamma$. Write $Z$ for what the second gets.
 
 Let $\xi$ be the density of the ones in $x_n$. We have $0<\xi\le1/4$ since some machine halts and $U_0$ loops. The digits of $\xi$ decide self-input halting. Write $p(i)$ for the probability of exit $i$ from the hidden corner.
@@ -2964,12 +2966,6 @@ The same proof permits a mark computed from the history at the cut. It suffices 
 
 ## 32b. One bit kept for a later parity
 
-> *Economy*
->
-> “To not perform computations is the most efficient way to realize them”
->
-> — Oscar Gustafsson, Linköping University, [academic profile](https://liu.se/en/medarbetare/oscgu95).
-
 Suppose the whole question $v$ is disclosed after the cut and one bit of $u$ can be retained. The data remain available for further probes. For every exact receiver and every $r$, §32a gives
 $$
        \Pr(\text{at most }r\text{ further probes})
@@ -2989,11 +2985,11 @@ Giving the tables by circuits changes the last construction. For circuits $A,B$ 
 
 ## 32c. When the bit is written
 
-> *Affect/Effect*
+> *Doing*
 >
-> “Don't be mean. We don't have to be mean. 'Cause, remember: no matter where you go... there you are.”
+> “If only it were over, done, without the awful doing of it.”
 >
-> — An exchange in *The Adventures of Buckaroo Banzai Across the 8th Dimension* (1984). Screenplay by Earl Mac Rauch.
+> — Iris Murdoch, *The Nice and the Good* (1968).
 
 Take the formulas of §32b. Both strings are available from the start. Let an exact deterministic solver publish $z_n$ first on a write-once output, with each input probe reading one field. At the instant of publication, fix the reads so far. They certify the answer precisely when, in every pair $(u_i,v_i)$, they include a zero or both ones. Otherwise the product in one pair can be made either zero or one while all the readings and all other pairs stay fixed. The solver would publish the same bit on two inputs of opposite parity.
 
@@ -3750,6 +3746,12 @@ The chain and each deletion give the same all-zero record from launch onward exa
 
 ## 38b. One stopping time or all of them
 
+> *Mystery*
+>
+> “Let him also say what this mysterious 3.14159... really is, which comes in at every door and window, and down every chimney, calling itself the circumference to a unit of diameter.”
+>
+> — Augustus De Morgan, [*A Budget of Paradoxes*](https://www.gutenberg.org/cache/epub/26408/pg26408-images.html), 2nd ed. (1915), vol. II, p. 214.
+
 Start the angle halving of §38a at $\pi/4$. At angle $\pi/2^n$, $n\ge2$, the normalized excess is $2/C_n-1$, where
 $$
             C_n=2\cos(\pi/2^n),\qquad C_1=0,\qquad C_{n+1}=\sqrt{2+C_n}.
@@ -4045,7 +4047,7 @@ The finer precision will matter for exchanges. In §48 with $h=1$ take one repre
 
 > *Heads and Tails*
 >
-> Indiana Jones: "Belloq's staff is twelve inches short"
+> Indiana Jones: “Belloq’s staff is too long.”
 >
 > Indiana Jones and Sallah (together): “They’re digging in the wrong place!!”
 >
