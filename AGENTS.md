@@ -1,5 +1,7 @@
 # Working on Martingale
 
+By default, work directly on `main` and build on the commits already there. After verifying and committing changes on `main`, push them with `git push origin main` unless the user asks to keep them local.
+
 Read [STATUS.md](STATUS.md) before continuing the argument. Start with §§7–8a, 16, 22 and 22j–22k for proof order, §§32d–32g for the clock game, or §§43–44 for the distinction between a lost computation and a lost answer. Use [CHECKS.md](CHECKS.md) to see which claims have been checked and which are hypotheses.
 
 The [Markdown manuscript](paper/the-masters-tools.md) is authoritative. Its PDF is generated. Each numbered section occupies a page. Keep the title, byline, author's lean, epigraphs and author’s own passages intact unless asked to change them. Write the mathematics for a colleague, with the calculation on the page. Keep the existing inline citations and give page or theorem numbers where useful. The sources under `paper/components/` preserve the supplied pieces and are not assembled at build time.

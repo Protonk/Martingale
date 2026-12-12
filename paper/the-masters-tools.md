@@ -3255,13 +3255,30 @@ For an ordinary clique CNF use a fixed cardinality encoding of $\sum_v s_v=k$ an
 
 ## 49. Exchanges in a terminal set
 
-On the family of §48 write $b(A)=b_k(G[A])$ and $\tau_h=42h-7/8$. Here and in §50 we may query any subset of the original labels, including vertices already deleted.
+On the family of §48 write $b(A)=b_k(G[A])$, $m=|A|$ and $\lambda=\lambda(G[A])$. Here and in §50 we may query any subset of the original labels, including vertices already deleted. The cutoff $\tau_h=42h-7/8$ is halfway between $42h-1$ and $42h-3/4$.
 
-Every induced value is $\lambda=a+b'\sqrt5$ with integers $0\le a\le42h$ and $0\le b'\le20h$. Homomorphisms in both directions allow one representative per occupied type. A proper pentagon support contributes zero, one or two. Each part takes the larger of its clique count and its pentagon sum. The join adds these values, and padding isolates can raise zero to one. For $z=8a-336h+7$, the integer $z^2-320(b')^2$ is odd and $|z-8b'\sqrt5|\le(336+160\sqrt5)h$. Thus $|\lambda-\tau_h|\ge[8(336+160\sqrt5)h]^{-1}$. For $|A|\ge42h$ the error in §46 is smaller than this gap. For $|A|<42h$ we have $\lambda\le42h-1$. Thus every query gives the exact comparison, independently of the labelling. [Knuth, *The Sandwich Theorem*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v1i1a1)
+Homomorphisms in both directions allow one representative per occupied type. A pentagon contributes $\sqrt5$ if full and zero, one or two otherwise. Each part takes the larger of its clique count and its pentagon sum. The join adds these values, and isolates can raise zero to one. Thus $\lambda=a+c\sqrt5$ for nonnegative integers $a,c$ with $5c\le u=\min(m,100h)$. [Knuth, *The Sandwich Theorem*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v1i1a1)
 
-At $h=1$, take ten full pentagons, an edge in each of nine others and a singleton in the last, using one representative per occupied type. A deletion from a full pentagon leaves $21+9\sqrt5$, below $\tau_1$ by $1/[8(161+72\sqrt5)]$.
+Take a nearest midpoint $t=(2j+1)/8$ between consecutive quarters. Put $z=8a-2j-1$. Then $|z+8c\sqrt5|\le1$, so $|z-8c\sqrt5|\le1+16c\sqrt5<8(u+1)$. Since $z^2-320c^2$ is odd,
+$$
+        |\lambda-t|=\frac{|z^2-320c^2|}{8|z-8c\sqrt5|}
+                    >\frac1{64(u+1)}\ge\frac1{64(m+1)}.
+$$
+The gap exceeds sixteen times the error allowance in §46. On every induced subgraph the approximation rounds to the same quarter as $\lambda$. Thus $b(A)=1$ exactly when that quarter is at least $42h-3/4$.
 
-Write $x+72s\sqrt5=(161+72\sqrt5)^r$ for $r\ge1$. In $s$ parts take $9s$ full pentagons, $a-11s$ edges and $22s-a$ singletons, where $a=42s-(x+7)/8$. Multiplication preserves $x\equiv1\pmod8$, and the norm equation $x^2-5(72s)^2=1$ gives $160s<x\le161s$. Thus at least one edge is available. The deficit is
+To check that $(1025/1024)^{1535/1024}$ rounds to $1025/1024$ in binary16, John Gustafson raises both midpoint inequalities to the 1024th power and clears denominators. He compares three integers of about $17\,000$ bits apiece. [Gustafson, *The Minefield Method*, §V, pp. 6–7](https://groups.google.com/group/unum-computing/attach/457d4f2e58e27/MinefieldMethod-IEEE.pdf?part=0.1.1&view=1#page=6)
+$$
+            2049^{1024}\cdot2048^{511}<2050^{1535}<2051^{1024}\cdot2048^{511}.
+$$
+For the 67 vertices of §46, squaring leaves us one integer short of the boundary.
+$$
+       21+9\sqrt5<41+\tfrac18
+       \quad\Longleftrightarrow\quad 5\cdot72^2<161^2
+       \quad\Longleftrightarrow\quad 25\,920<25\,921.
+$$
+The same value occurs after a terminal deletion. At $h=1$ take ten full pentagons, an edge in each of nine others and a singleton in the last, one representative per occupied type. Delete a vertex from a full pentagon. The remaining path contributes two.
+
+To keep the difference equal to one, write $x+72s\sqrt5=(161+72\sqrt5)^r$ for $r\ge1$. In $s$ parts take $9s$ full pentagons, $a-11s$ edges and $22s-a$ singletons, where $a=42s-(x+7)/8$. Multiplication preserves $x\equiv1\pmod8$, and the Pell equation $x^2-5(72s)^2=1$ gives $160s<x\le161s$. Thus at least one edge is available. The deficit is
 $$
              \epsilon_s=\tau_s-(a+9s\sqrt5)=(x-72s\sqrt5)/8=1/[8(x+72s\sqrt5)].
 $$
@@ -3275,15 +3292,16 @@ $$
                          \quad\hbox{for some }v\in J .
 \tag{56}
 $$
+
+<!-- page break -->
+
+## 50. Recovering the clique from the exchanges
+
 One trial uses $O(n^2)$ queries. If $J$ contains a pentagon vertex, all $14h$ representatives of its type are marked by exchange. It contains at most one representative of a type, since deleting a duplicate preserves the value. It contains no isolate, and $|J|\ge k$.
 
 For $h=1$, take one representative of each type in fourteen pentagons and of two adjacent types in five others. These 80 vertices have value $10+14\sqrt5$. Every deletion takes the value below the cutoff. The exchanges mark 95 of the 100 pentagon types and no clique vertex. The five unmarked types lie opposite the five chosen edges.
 
 The probability that $R$ omits a whole type is at most $\delta_h=100h(1-p)^{14h}$. When all types occur, their representatives include the join of pentagons used in (54), so $b(R)=1$. The expected number of represented types in $J$, counting zero on an unsuccessful trial, is at least $k(1-\delta_h)-kp$, since at most $|R\cap U|$ of its vertices belong to $U$. The graph automorphisms act transitively on pentagon vertices, and the sampling and priority order respect this action. Each such vertex is therefore marked with probability at least $42(1-\delta_h-p)/100$, greater than $3/8$ for sufficiently large $h$.
-
-<!-- page break -->
-
-## 50. Recovering the clique from the exchanges
 
 Put $M=20\sqrt5$. Consider a part containing no member of $R\cap U$ and at least two pentagon vertices of $J$. After any one deletion from $J$ a pentagon vertex remains in that part. Inserting one vertex of its $K_{42}$ leaves the local value unchanged, since that vertex is disjoint from the pentagon side. Equations (52) and (56) therefore leave every clique vertex in this part unmarked.
 
