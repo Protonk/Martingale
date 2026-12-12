@@ -130,3 +130,49 @@ Warning's theorem also diagnoses a difficulty. In a batch confined to marks at o
 The open step remains to force more than $t$ common errors **in the model** under $e_+(t)$, or produce a model with at most $t$. Infinitely many are required for the first line of (25).
 
 **Finite checks.** With Sage's Python I checked (1) directly against the crossing sets of all 37,701 ordered pairs of units for $2\le m\le64$, and (2) on all 4,160 pairs of binary edge lists for $m=3,4$. I checked the divisor filter through $N=99$ and the first ambiguous set sizes through $N=16$ by grouping subsets by their proper-divisor counts.
+
+## The Jeep Problem
+
+There is a batch for [§24a](../paper/the-masters-tools.md#24a-one-common-error-per-failed-clock) on which the triangle products have the required sign. The successive increases in the vertex term give the crossing numbers of the Jeep Problem, including the change when the jeep has to return.
+
+Work under $e_+(t)$. Take the first $N$ marks of the blank-input machine, keeping their instruction numbers $s_i$. Label the spokes of a star with the distinct graphs $X(\varphi_i,t+s_i)$. On spoke $i$ the two programs agree, so the error pair is $(z_i,z_i)$. Here $z_i=1$ exactly when that trial advances the clock. Include each spoke at the mark, before the exhaustive test for that trial. Earlier outcomes determine which trial comes next. Put $q=\sum_i z_i$.
+
+Choose $a=0$ or $1$. For $a=1$ add a single spoke on which only the first program errs. Take a matching beyond the sign for an immediate rejector with exponent different from $e_0$. Then $K=1$ and the programs disagree. Name the program giving zero first.
+
+Put the centre first in the vertex order. Extend the edge arrays by zero between leaves to use (2). These zeros are bookkeeping, with no further graph queries. The vertex term $P$ and triangle term $C$ are
+
+$$
+ P=(q+a)q+q,\qquad C=q(N-q),\qquad P+C=(N+1+a)q .
+$$
+
+The centre contributes $(q+a)q$ and the leaves contribute $q$. Two ordinary spokes contribute $(z_i-z_j)^2$ through their triangle. A triangle using the extra spoke contributes $(1-z_i)(-z_i)=0$. Every triangle product is nonnegative.
+
+If a trial succeeds or its formula is unsatisfiable, $P$ stays put. On the $r$th common error it increases by
+
+$$
+ r(r+1+a)-(r-1)(r+a)=2r+a .
+$$
+
+The intervening trials have disappeared from this difference. In the total $(N+1+a)q$ they are still present. On a hit the triangle term increases by precisely the number of earlier trials that did not advance the clock.
+
+### The cut the jeep crosses
+
+Give the jeep unit capacity, unit fuel cost per unit distance, free caches and $q+a$ tankfuls at the base. For $a=0$ it must return. For $a=1$ it finishes at the far end. Take $q$ outward and return excursions and the optional final outward journey. The number of passes across the first interval is $2q+a$. The two factors at the centre of the star count the outward and homeward passes.
+
+For each $r\ge1$, extend the optimal plan for $r-1+a$ tanks by putting a new base a distance $h=1/(2r+a)$ behind the old one. Shuttle $r+a-1$ times to the old base and back, leaving $1-2h$ each time. Go out once more. For a return journey reserve $h$ at the old base for the last trip home. The fuel available to run the old plan is exactly
+
+$$
+ (r+a-1)(1-2h)+(1-h)-(1-a)h=r-1+a .
+$$
+
+For the converse, at an interior cut with more than $r-1+a$ tankfuls consumed beyond it, at least $r+a$ outward passages are necessary. All but $a$ of them have to come back. Thus the interval over which the remaining consumption falls by one tankful, from $r+a$ to $r-1+a$, has length at most $1/(2r+a)$. For $a=1$ the final tank gives at most one further unit. This yields the classical optimal outward distance
+
+$$
+ L_a(q)=a+\sum_{r=1}^q\frac1{2r+a}.
+$$
+
+See [Zhao and Ben-Israel, Theorem 1](https://benisrael.net/JEEP.pdf#page=5) and [§5, Fig. 4](https://benisrael.net/JEEP.pdf#page=10). With three common errors the return radius is $1/2+1/4+1/6=11/12$. Adding the unpaired spoke gives one-way range $1+1/3+1/5+1/7=176/105$.
+
+**The order matters.** The next common error buys an interval at the *base* of the old trip. A driver setting out from a fixed base before knowing how many intervals will be needed faces a different problem. Compare [Korf, *A Jeep Crossing a Desert of Unknown Width* (2022)](https://doi.org/10.1080/00029890.2022.2051404). Here even the arrival of the next tank is in question. The signs of the triangle products are settled on the star, but $P>t(t+1+a)$ is still exactly $q>t$. This construction supplies no lower bound on $q$.
+
+I checked both versions on all 2,046 binary lists with their choice of $a$ through $N=9$, and checked the fuel balance with rational arithmetic through $r=64$.
