@@ -34,6 +34,8 @@ For §§12i.16–12i.17 it verifies all nine rows of the two tables, including t
 
 For §§17–19 it verifies the eighteen-vertex colouring and the four greedy failures. It enumerates every perfect matching of the Fisher graphs of the tetrahedron, the complete bipartite graph of order six and the Petersen graph, checking (27) and constructing a colouring for each even complement. The first ternary cover of the tetrahedron is connected, has 108 vertices and girth nine, and inherits a proper three-edge-colouring.
 
+For §22w the calculation assigns each of the eight subsets of three halting tests one of three states (absent, false, true). On all 6,561 assignments it enumerates the alternating chains starting true and recovers every realized truth value by the parity of the initial halts. For §22x it checks the missing unit vector against every binary $t$ by $(t+1)$ table for $1\le t\le4$. These checks cover the finite choices. The diagonal construction and the proof that $m+1$ proposals are sometimes necessary are in the manuscript.
+
 For (31) the calculation tests the one- and two-step computation formulas for all 64 three-state transition tables with an absorbing accepting state. For (33) it checks which error is returned and how many graphs are queried on every table supported on the first eight inputs.
 
 For §§28–30 it differentiates the polynomial map, checks the three velocities in the fibre and substitutes both card exchanges as rational functions. It tests all six variable renamings of the three-witness formula, the first eight harmonic crossings and their positive overshoot records, and the dyadic round counts for all 256 patterns on the first eight lengths.
@@ -136,7 +138,7 @@ For §22j, `ProofOrder.transposed_block` checks the first sign and preservation 
 
 For §22k, `Halting.finite_timeouts` checks the simultaneous timeout for each finite list, given correctness of completed simulations, closure under bounded simulation and exclusion of a single uniformly correct test. The model constructions, compactness arguments, elementary extensions, arithmetization and implementation of the proof enumerations in §§22e–22k are in the manuscript.
 
-The arguments in §§22l–22r, including the extraction criterion, the arithmetic end-extension and the comparison of the first proof with the first passing clock, have no Lean verification. The implication from (30s) to (30u) for the fixed SAT search is open.
+The arguments in §§22l–22x, including the extraction criterion, the comparison of the first proof with the first passing clock, the chains of arithmetic end-extensions and the two derivability criteria, have no Lean verification. Both the implication from (30s) to (30u) and the elimination of the reply in (30z) remain open for the fixed SAT search.
 
 For §§23–25, Lean checks the two kinds of computation error, the common-error equivalence given the compiler and padding properties, and the finite-table argument given a finite set covering the queries outside the prescribed family. For (34) it checks the transfer of a bounded miss from the delayed program to the original solver. The computability equivalence and the construction of the delay are proved in §27.
 

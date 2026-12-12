@@ -742,6 +742,39 @@ def check_first_cubic_cover():
     print("First ternary cover of K4: 108 vertices, girth 9, inherited three-edge-colouring")
 
 
+def check_alternating_records():
+    """§22w. A mask records the subset of three machines seen to halt."""
+    for labels in product((None, False, True), repeat=8):
+        records = [x for x in range(8) if labels[x] is not None]
+        rank = dict.fromkeys(records, 0)
+        # Strict inclusion increases the mask, and a chain has at most four terms.
+        for length in range(1, 5):
+            for chain in combinations(records, length):
+                if any(x & y != x for x, y in zip(chain, chain[1:])):
+                    continue
+                if any(labels[x] != (j % 2 == 0) for j, x in enumerate(chain)):
+                    continue
+                for x in records:
+                    if chain[-1] & x == chain[-1]:
+                        rank[x] = length
+        for x in records:
+            halts = [any(y & x == y and rank[y] >= j for y in records) for j in range(1, 5)]
+            assert halts == [j <= rank[x] for j in range(1, 5)]
+            assert sum(halts) % 2 == labels[x]
+    print("Alternating ranks recover all realized labels on 6,561 families of three-test records")
+
+
+def check_missing_unit_vectors():
+    """§22x. Each row must fail on some graph, possibly a rejected graph."""
+    for t in range(1, 5):
+        vectors = [tuple(int(i == j) for i in range(t + 1)) for j in range(t + 1)]
+        for rows in product(product((0, 1), repeat=t + 1), repeat=t):
+            j = next(j for j, vector in enumerate(vectors) if vector not in rows)
+            for row in rows:
+                assert row[j] == 0 or sum(row) > 1
+    print("One accepted graph defeats every row on all t by (t+1) binary tables through t = 4")
+
+
 def computation_formula(successors, steps):
     """One state per row, starting in state zero and ending in the absorbing accept state."""
     width = len(successors)
@@ -1936,6 +1969,8 @@ if __name__ == "__main__":
     check_rook_coefficients()
     check_fisher_matchings()
     check_first_cubic_cover()
+    check_alternating_records()
+    check_missing_unit_vectors()
     check_computation_windows()
     check_last_query()
     check_lady_branches()
