@@ -42,6 +42,10 @@ In a countable $N\models S$ take $I_N$ to consist of the integers bounded by som
 
 Neither case is known for the fixed SAT search. Equation (30r) tests a single $g$ across all models. Keep that quantifier separate from choosing $g$ after $N$ is given.
 
+[Two failed attacks on SAT and a successful construction for finite automata](notes/three-attacks.md) give a comparison with Kowalczyk's initial segments. Write $D_i=F_i(d,0)$. For each fixed standard $i$ the next fragment proves totality of the program returning $1+\max\{D_i(p)+1,F_i(p,D_i(p)+1)\}$, where $D_i(p)=F_i(p,0)$. Thus $F_i(d,D_i+1)<D_{i+1}$ in $S$. Locating actual first misses remains open. The note gives separate consistency tests for the two cases above.
+
+On the separation side, can failure of (30o) for every standard $i$ always be witnessed for arbitrarily large $i$ by a model of $A$ and a passing $k\le D_{i+1}$? The proof of §22m allows unrestricted $k$. [Two applications of the extension in §22g](notes/three-attacks.md#can-the-exponent-in-30o-be-bounded-too) give a negative answer for an abstract nested primitive recursive miss test. Its first misses equal $2^{k+1}$ throughout every $I_N$, yet one exponent beyond the segment can have a first miss exceeding every $g(d,k)$. The example specifies the miss test directly. The question for the fixed SAT search remains open.
+
 The proofs in §§22l–22o use reflection for each fixed fragment, the Levin search equivalence and compactness. They have not been formalized in Lean. The searches in (30n) use the least contradiction proof inside $S$. Under consistency no standard input supplies it.
 
 ## Two places to check a proposed shortcut
