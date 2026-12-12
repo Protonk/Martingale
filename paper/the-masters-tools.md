@@ -2,7 +2,7 @@
 
 Adam (adam@adampunk.com)
 
-**Author's lean.** $\mathsf P=\mathsf{NP}$ is independent of ZFC.
+**Abstract:** Build two machines on the same tape. One must describe itself; the other must certify the description. Let either go first. What can the first machine settle before the other gets a move?
 
 ## For~~e~~word
 
@@ -196,7 +196,7 @@ Indeed, a correct polynomial-time decider admits one of the clocks. Conversely, 
 
 For comparison, let a machine enumerate ZFC proofs and halt upon finding a proof of $0=1$. Its palette admits a reproducing plane exactly when ZFC is consistent. The reduction and the tree argument are formalizable in ZFC. By Gödel's second incompleteness theorem, consistency of ZFC suffices for the unprovability in ZFC of existence for this particular palette. If ZFC is arithmetically sound, it cannot prove nonexistence either.
 
-Write $T=\mathrm{ZFC}$ and $\sigma=(\mathsf P=\mathsf{NP})$. The author's lean says $T\nvdash\sigma$ and $T\nvdash\neg\sigma$. For the particular palette just described the question is whether a proof of a contradiction ever appears. In (7) the quantifier ranges over all clocked deciders for the one language $L_p$.
+Write $T=\mathrm{ZFC}$ and $\sigma=(\mathsf P=\mathsf{NP})$. Independence of $\sigma$ from $T$ would mean $T\nvdash\sigma$ and $T\nvdash\neg\sigma$. For the particular palette just described the question is whether a proof of a contradiction ever appears. In (7) the quantifier ranges over all clocked deciders for the one language $L_p$.
 
 <!-- page break -->
 
@@ -2843,6 +2843,12 @@ If waiting is free Alice can signal at $6d$ on every input and attain the value 
 <!-- page break -->
 
 ## 32g. One answer
+
+> *Magic*
+>
+> “I thought, in any event, that the line itself would be easy to see. I was wrong.”
+>
+> — Julian Dibbell, “The Chinese Game Room: Play, Productivity, and Computing at Their Limits,” *Artifact*, vol. 2, no. 2 (2008), [p. 83](https://scholarworks.iu.edu/journals/index.php/artifact/article/download/3950/3629#page=2).
 
 Leave the graph of §32d unchanged. Alice has only to give the sign product of the shorter cycle. There is no signal and she need never name the cycle. In particular she can dispense with the comparison if she finds that the two products agree.
 

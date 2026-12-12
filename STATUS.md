@@ -1,6 +1,6 @@
 # Where the argument stands
 
-[The manuscript](paper/the-masters-tools.md) gives a conditional independence theorem for one presentation of a language. The author's lean about $\mathsf P=\mathsf{NP}$ remains open.
+[The manuscript](paper/the-masters-tools.md) gives a conditional independence theorem for one presentation of a language. Whether $\mathsf P=\mathsf{NP}$ is independent of ZFC remains open.
 
 ## The unchanged enumeration
 
@@ -25,6 +25,8 @@ By nesting this would defeat every exponent through $t$. Under consistency, $T+E
 Fable found neither a proof nor a model. [§24a](paper/the-masters-tools.md#24a-one-common-error-per-failed-clock) shows that an exponent of order $t/\log t$ already suffices for every colouring formula used before the sign. At exponent $t$ any miss for large $t$ gives a matching past the sign without padding. The diagonal calculation in (31) still gives only a computation cut short.
 
 Use the padding instead to count instructions. For the fixed pair in (32a), each failed exponent gives exactly one common error. Under $e_+(t)$ the open step is to prove in $T$ that the pair has at least $t+1$ distinct common errors, or to build a model with at most $t$. The full positive implication requires unboundedly many in the model. Varying the pair on the same family of matchings can make infinitude express any $\Pi^0_2$ sentence. The question concerns the particular pair running the fixed SAT search.
+
+[Counting the errors two answers have in common](notes/common-errors.md) compares this problem with crossing counts, Ramanujan sums and signed counts in geometry. On a finite batch of distinct inputs indexed by the edges of a complete graph on $m$ vertices, nonnegative triangle products and a vertex inner product above $mt$ would suffice. Neither has been established for the fixed pair. A batch confined to one exponent admits at most one common error, which rules out multiplying a single hit by a low-degree argument within that batch.
 
 ## The fixed fragment question
 
