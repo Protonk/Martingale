@@ -40,21 +40,27 @@ In a countable $N\models S$ take $I_N$ to consist of the integers bounded by som
 * There are $P\preceq_h N$ satisfying $S+\sigma$ with $k_0^P\in I_P$ and $k_0^N\notin I_N$.
 * There is a $P\models S+\sigma$ with $k_0^P\notin I_P$ and $\mathcal H(P)=\mathcal E(P)$.
 
-Neither case is known for the fixed SAT search. Equation (30r) tests a single $g$ across all models. Keep that quantifier separate from choosing $g$ after $N$ is given.
+Neither case is known for the fixed SAT search. Equation (30r) tests a single $g$ across all models. [§22r](paper/the-masters-tools.md#22r-the-first-proof-of-equality) shows when choosing $g$ after $N$ is given leads to a single bound across models.
 
 [Two failed attacks on SAT and a successful construction for finite automata](notes/three-attacks.md) give a comparison with Kowalczyk's initial segments. Write $D_i=F_i(d,0)$. For each fixed standard $i$ the next fragment proves totality of the program returning $1+\max\{D_i(p)+1,F_i(p,D_i(p)+1)\}$, where $D_i(p)=F_i(p,0)$. Thus $F_i(d,D_i+1)<D_{i+1}$ in $S$. Locating actual first misses remains open. The note gives separate consistency tests for the two cases above.
 
 On the separation side, can failure of (30o) for every standard $i$ always be witnessed for arbitrarily large $i$ by a model of $A$ and a passing $k\le D_{i+1}$? The proof of §22m allows unrestricted $k$. [Two applications of the extension in §22g](notes/three-attacks.md#can-the-exponent-in-30o-be-bounded-too) give a negative answer for an abstract nested primitive recursive miss test. Its first misses equal $2^{k+1}$ throughout every $I_N$, yet one exponent beyond the segment can have a first miss exceeding every $g(d,k)$. [Fable's elapsed-time construction](notes/three-attacks.md#the-cost-of-checking-the-abstract-test) makes the test polynomial in the binary input lengths while preserving the exact offset between $F_i$ and $D_{i+1}$ in this example. Uniformity over [all contradiction proofs](notes/three-attacks.md#varying-the-contradiction-proof) would already be equivalent to unrestricted (30o). The question for fixed SAT clocks at the least proof remains open.
 
-The proofs in §§22l–22o use reflection for each fixed fragment, the Levin search equivalence and compactness. They have not been formalized in Lean. The searches in (30n) use the least contradiction proof inside $S$. Under consistency no standard input supplies it.
+The proofs in §§22l–22r use reflection for each fixed fragment, the Levin search equivalence and compactness. They have not been formalized in Lean. The searches in (30n) use the least contradiction proof inside $S$. Under consistency no standard input supplies it.
 
 ## What does each successful computation consume?
 
 In [§36](paper/the-masters-tools.md#36-the-cost-of-choosing-a-trial) the examiner knows how many distinct words the program gets right. For SAT count consecutive successes on satisfiable strings in length order. A $T$-provably total threshold at $(d,k)$ after which $S$ guarantees that **some** clock works is equivalent to unrestricted (30o). Counting alone supplies no threshold.
 
-[Which clock can we name?](notes/naming-a-clock.md) asks whether the threshold can also guarantee a particular replacement $h(d,k)$ with $h$ provably total in $T$. Assuming (30o), this is possible precisely when there are no countable $P,N\models B$ with the arithmetic of $P$ an initial segment of that of $N$ and every exponent of $P$ failing in $N$. Such a replacement would give one $g$ for all models in §22o. The two existing examples separate the proof obligations for other searches.
+[§22p](paper/the-masters-tools.md#22p-which-clock-can-we-name) gives the guarantee of existence as (30s). Under this hypothesis fix a finite $G\subset T$ with $B\vdash\Box_G\sigma$. Can we announce a particular replacement exponent $h(d,k)$ before the test? Fable's equivalent question (30u) asks for a $T$-provably total program extracting a working clock from **any** $G$-proof of $\sigma$ and the least contradiction proof $d$, with correctness proved in $T$.
 
-The open step for SAT is whether $B\vdash\Box_G\exists k\,W(k)$ for one fixed finite $G\subset T$ would imply $B\vdash\exists k\,\Box_{G'}W(\dot k)$ for some larger fixed $G'$. Equivalently, under that hypothesis can both models retain equality while the least working exponent moves above every old integer? These are arguments on paper. The numerical suite does not check the model constructions.
+[§22q](paper/the-masters-tools.md#22q-when-every-old-clock-fails) gives the alternative under (30s). Seek a countable $P\models B$ in which no standard finite fragment proves $W$ at any numeral of $P$. Equivalently, $P$ admits an arithmetic end-extension $N\models B$ in which **every** exponent of $P$ fails. The [working note](notes/naming-a-clock.md) gives the version with $\sigma$ adjoined to the fragments and two examples separating the proof obligations for other searches.
+
+Equation (30w) in [§22r](paper/the-masters-tools.md#22r-the-first-proof-of-equality) uses (30s) alone. In any $N\models B$, some first-miss bound works throughout $I_N$ exactly when the least $G$-proof code $\pi_0$ for $\sigma$ lies outside $I_N$. In that event the fixed $g$ of (30s) works. Thus under (30s) a counterexample to the question in §22o requires exactly $\pi_0\in I_N$ and $k_0\notin I_N$. The stronger (30u) would rule this out. Whether (30s) holds and whether it implies (30u) for the fixed SAT search both remain open.
+
+## When must the intermediate answers be ready?
+
+[§§38b–38c](paper/the-masters-tools.md#38b-one-stopping-time-or-all-of-them) compare the half-angle iteration with John D. Cook's question about Ramanujan's radical. With rational constants and free field operations, keeping all exact answers available through $N$ costs $N-1$ square roots for the former and $\Theta(N^2)$ for the latter. The latter rounds to 3 on the quarter grid from the seventh term on. The degree argument applies to exact values and gives no lower bound for a SAT clock.
 
 ## Two places to check a proposed shortcut
 

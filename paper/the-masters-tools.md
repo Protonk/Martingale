@@ -1927,6 +1927,122 @@ The opening question gives us $N$ before we choose $g$. In (30r) the same $g$ mu
 
 <!-- page break -->
 
+## 22p. Which clock can we name?
+
+Before trying clock $k$ of §10, write down a length $g(d,k)$. Count by exhaustive search the $q$ satisfiable strings through that length. Try them in length order, breaking ties lexicographically. What can we conclude after $q$ verified answers?
+
+Put $R_g(p,k)=\neg M(k,g(p,k))$. Here $g,h$ are programs provably total in $T$. Consider first the guarantee
+$$
+            S\vdash\forall k\;\bigl(R_g(d,k)\to\sigma\bigr).
+ \tag{30s}
+$$
+In $A$ we have $q\ge1$ and at most $q-1$ trials can succeed before the first miss. After $q-1$ successes we can name the string certain to fail. Observing the miss costs one more call, as in §36. Obtaining $g$ is the difficulty. By domination in §22l, (30s) for some $g$ is equivalent to unrestricted (30o) for some standard $i$.
+
+Equivalently, for some fixed finite $G\subset T$ we have $B\vdash\Box_G\sigma$. Indeed in $B$ a working clock passes. The completed test, the check that $d$ is the least contradiction proof and the discharged derivation of (30s) give a proof of $\sigma$ in a fixed fragment. Conversely race a $G$-proof of $\sigma$ against a miss as in §22l. Only the positive half of (30k) is needed for this race.
+
+Let $e$ run the last test of §22f, finding $d$ and halting at the first passing clock. Thus $S\vdash\sigma\leftrightarrow H_e$. The two traces certifying $\neg\operatorname{Con}(T)$ and $H_e$ in a model of $B$ can both have nonstandard length.
+
+Assume (30s) and fix such a $G$ containing the proof of $\sigma\leftrightarrow\exists k\,W(k)$. Can we write down a second clock before the trials and guarantee
+$$
+             S\vdash\forall k\;\bigl(R_g(d,k)\to W(h(d,k))\bigr)?
+ \tag{30t}
+$$
+The second clock may differ from $k$. Write $\mathrm{LC}(p)$ for the test that $p$ is the least $T$-proof of contradiction. Fable suggested taking the proof of equality itself as an input.
+
+**Proposition.** For the given $g$, (30t) for some $h$ is equivalent to each of the following.
+
+1. For some fixed finite $G\subseteq G'\subset T$, $B\vdash\exists k\,\Box_{G'} W(\dot k)$. The dot inserts the numeral for $k$ in the proved sentence.
+2. For some $b$ provably total in $T+\sigma$, $B\vdash W(b(d))$.
+3. For some $f$ provably total in $T$,
+   $$
+    T\vdash\forall\pi,p\;\bigl(\mathrm{Prf}_G(\pi,\sigma)\land\mathrm{LC}(p)
+                                      \to W(f(\pi,p))\bigr).
+    \tag{30u}
+   $$
+
+Given (30t), certify a passing test in $B$ as above, including the computation of $h(d,k)$. The resulting proof in $G'$ names the exponent, giving 1. To obtain 2 from 1, return zero unless the input proves a contradiction in $T$. Otherwise search $G'$-proofs in code order for a numeral instance of $W$ and return its exponent. In $T+\sigma$ the valid input permits the use of $B$, so the search terminates. Reflection for $G'$ on $W$ with a parameter gives correctness.
+
+Given 2, check both premises of (30u). Return zero on failure and otherwise run $b(p)$. Reflection for $G$ supplies $\sigma$ on this branch, so $T$ proves termination. Finally, given 3, return zero unless $\mathrm{LC}(p)$ and $R_g(p,k)$ hold. Then (30s) gives $\sigma$, so $B$ supplies a $G$-proof. Find the first such $\pi$ and return $f(\pi,p)$. This proves totality of $h$ in $T$ and gives (30t).
+
+<!-- page break -->
+
+## 22q. When every old clock fails
+
+> *Lifetimes*
+>
+> “Life is what happens to us while we are making other plans.”
+>
+> — Allen Saunders, *Reader’s Digest*, January 1957
+
+Suppose $P\models B$. Can we extend its arithmetic as an initial segment of the arithmetic of another $N\models B$ so that
+$$
+                N\models\neg W(a)\qquad\text{for every }a\in\mathbb N^P\,?
+ \tag{30v}
+$$
+Both models say that a polynomial clock works. Take one that works in $P$. In $N$ it still gives a verified answer on every old satisfiable formula. Its first miss comes after **every length in $P$**. Even the least working exponent of $N$ exceeds every integer of $P$.
+
+**Proposition (Fable).** Under (30s), a given countable $P\models B$ admits such an extension if and only if in $P$ no standard finite fragment of $T$ proves $W$ at any numeral of $P$.
+
+Indeed a proof in a fixed fragment persists in $N$, where reflection for that fragment keeps the clock working. For the converse let $V_i$ consist of the axioms of $T$ through index $i$, together with $G$ and a fixed finite base proving nesting of the clocks. For every standard $i$,
+$$
+                 P\models\forall a\,\neg\Box_{V_i}W(\dot a).
+$$
+By overspill take a nonstandard $z$ in $P$ with the same property. Work inside $P$. The theory
+$$
+                 V_z+\{\,\neg W(\bar n):n\in\mathbb N\,\}
+$$
+is consistent. Otherwise $V_z$ proves a finite disjunction of instances $W(\bar n)$. Take the largest numeral. By nesting, $V_z$ proves $W$ at that numeral. An empty disjunction gives a contradiction and hence a proof of $W(0)$. Both possibilities were excluded in choosing $z$.
+
+Apply completeness inside $P$ and take a countable model $N$. Externally $N$ satisfies all standard axioms of $T$. As in §22g, the numeral map embeds the old integers as an initial segment. Substitution in the fixed formula $W$ gives (30v). The old $d$ persists. So does the $G$-proof of $\sigma$ supplied in $P$ by the hypothesis of §22p. Reflection for $G$ in $N$ gives $\sigma$. This is where we keep equality in the extension.
+
+Thus (30t) holds for some $h$ exactly when no such pair exists. If condition 1 of §22p fails for every $G'$, compactness gives one $P$ satisfying the displayed exclusion for every standard $i$. The largest fragment covers each finite list. In the other direction a proof naming an exponent in $P$ rules out (30v).
+
+Compare (30f). Failure of condition 2 of §22p gives, in one model of $B$, $b(d)<k_0$ for every $b$ provably total in $T+\sigma$. Again use compactness, taking the maximum for a finite list. This time all the programs terminate in the model by hypothesis. The programs in (30f) may use $\neg\sigma$ in proving termination.
+
+For $K'$ the extension in §22g realizes (30v) with decider indices in place of exponents. The negative first sign persists and both models say that a polynomial decider exists. The new contradiction proof uses only axiom indices below the old minimum. The new $q$ therefore exceeds every old integer, and $k_{K'}\ge q$. Every old decider now has an error.
+
+<!-- page break -->
+
+## 22r. The first proof of equality
+
+Keep (30s) and the fixed $G$ of §22p. In $N\models B$ let $\pi_0$ be the least code of a $G$-proof of $\sigma$. How far apart can the first passing clock $\kappa_g(d)$, the first proof $\pi_0$ and the first working clock $k_0$ be?
+
+**Proposition.** In each such $N$, with $u$ ranging over standard programs provably total in $T$,
+$$
+ \bigl(\exists u\;\kappa_u(d)\notin I_N\bigr)
+ \quad\longleftrightarrow\quad \pi_0\notin I_N
+ \quad\longleftrightarrow\quad \kappa_g(d)\notin I_N .
+ \tag{30w}
+$$
+The first quantifier is external. In particular, under (30s), if the question opening §22o has an affirmative answer with $u$ chosen after $N$, the **one $g$ in (30s)** works in all those models.
+
+On $(p,k)$ return zero unless $\mathrm{LC}(p)$ and $R_g(p,k)$ hold. Otherwise find the first $G$-proof of $\sigma$ in code order and return its code. Call this program $a$. On the search branch (30s) gives $\sigma$ and $B$ supplies the proof. We stop before trying to extract a clock from it.
+
+In the other direction, given $(\pi,p)$, check the two premises of (30u). Return zero on failure. Otherwise try $k=0,1,\ldots$ until $R_u(p,k)$ holds and return $k$. Call this program $c_u$. Reflection for $G$ gives $\sigma$ on the search branch, so a working clock passes even this arbitrary test. Both $a$ and $c_u$ are provably total in $T$. In $N$,
+$$
+         a(d,\kappa_g(d))=\pi_0,\qquad
+         c_u(\pi_0,d)=\kappa_u(d)\le k_0 .
+$$
+By closure of $I_N$, if $\kappa_g(d)$ is inside, so is $\pi_0$. If $\pi_0$ is inside, every $\kappa_u(d)$ is inside. Taking $u=g$ completes (30w). By §22m an outside $\kappa_u(d)$ means precisely that $u$ bounds the first misses throughout $I_N$.
+
+Consequently the counterexample sought in §22o under (30s) is exactly a model of $B$ with
+$$
+                         \pi_0\in I_N,\qquad k_0\notin I_N .
+$$
+Equation (30u) would exclude it since $k_0\le f(\pi_0,d)$. It would also give (30r) directly. For each $b$ use $b'(p)=\max_{k\le b(p)}h(p,k)$ in (30t).
+
+In §22q every named polynomial SAT searcher that works in $P$ must fail in $N$ if (30v) holds. Indeed its code and clock give a Levin exponent in $P$ by the simulation of §10. A surviving searcher would keep that exponent working.
+
+Self-reduction can shorten individual formulas. Even a new conjunction of positive units reduces to the empty conjunction by setting the variables to one. But trying all restrictions from $n$ variables down to $m$ costs $2^{n-m}$ trials. Take strings of bit length $L\le(n+2)^c$ with $c\ge1$. For old $m,c,k$ and $n$ beyond the old integers,
+$$
+                2^{n-m}>(n+2)^{(c+1)k}\ge (L+2)^k .
+$$
+The threshold for the first inequality can already be computed in $P$. Thus the exhaustive reduction cannot extend an old polynomial time bound this far.
+
+For ordinary SAT we do not know whether (30s) implies (30u). The proof $\pi$ may itself be nonstandard. Can we prove in $T$ that from $\pi$ and $d$ we can compute a working exponent? Both directions of (25) remain open.
+
+<!-- page break -->
+
 ## 23. The length of an accepting computation
 
 Work above a first-positive stage $t$. A matching $x=G_z$ of encoded length $h\ge t$ carries the transition table of a nondeterministic machine $N$ and a binary exponent $e$. Write $A_s$ for the bit which is one if some branch of $N(x)$ accepts within $s$ steps. Fix $b\ge1$ and put
@@ -2985,6 +3101,73 @@ $$
  u_m=2\sqrt{\lambda_m(1+\lambda_m)}\sim 2^{-(m+1)/2},\qquad \lambda_m=2^{-(m+3)}.
 $$
 The chain and each deletion give the same all-zero record from launch onward exactly when $\eta\ge u_m$. Suppose instead that the receiver gets the numerical value of $q$ with arbitrary additive error in $[-\varepsilon,\varepsilon]$. The two orbits admit an identical record exactly when $2\varepsilon\ge u_m$. Their intervals of possible readings then overlap at every step. For $2\varepsilon<u_m$, a formula $D$ on $m$ variables is satisfiable exactly when its launch reading exceeds $u_m/2$. Computing the normalized launch height from the clauses to $m/2+O(1)$ fractional bits would therefore decide SAT.
+
+<!-- page break -->
+
+## 38b. One stopping time or all of them
+
+Start the angle halving of §38a at $\pi/4$. At angle $\pi/2^n$, $n\ge2$, the normalized excess is $2/C_n-1$, where
+$$
+            C_n=2\cos(\pi/2^n),\qquad C_1=0,\qquad C_{n+1}=\sqrt{2+C_n}.
+$$
+One more square root gives the next answer. John D. Cook asks how much work can be shared in computing all the successive truncations of [Ramanujan’s nested radical](https://www.johndcook.com/blog/2013/09/13/ramanujans-nested-radical/). Put
+$$
+ x_{n+1,n}=1,\qquad x_{j,n}=\sqrt{1+jx_{j+1,n}}\quad(j=n,\ldots,2),\qquad R_n=x_{2,n}.
+$$
+Here $R_3=\sqrt{1+2\sqrt{1+3}}=\sqrt5$. To get $R_4$ we replace $1+3$ by $1+3\sqrt5$. The new operation comes at the other end.
+
+First let the receiver ask in advance for the exact value at $N$. Now let him call a halt at any $n\le N$, with the answer at $n$ due immediately. If he waits until $N$, every earlier answer must have been available in turn. Start with rational constants, allow the four field operations and nonnegative square roots, and count only square roots. Keep any intermediate results and allow computation in advance. The minimum counts are
+$$
+\begin{array}{c|cc}
+ & \text{last value alone} & \text{all values through }N\\ \hline
+ C & N-1 & N-1\\
+ R & N-1-\mathbf1_{\{N+1\text{ a square}\}} & \Theta(N^2).
+\end{array}
+\tag{45a}
+$$
+Take $N\ge2$. Each square root at most doubles the degree of the field obtained over $\mathbb Q$. For $C_N$ iterate $X\mapsto X^2-2$ from $X$ a total of $N-1$ times. The polynomial vanishes at $C_N$, reduces to $X^{2^{N-1}}$ modulo two and has constant term $\pm2$. Eisenstein gives the degree. The iteration for $C_n$ attains both counts.
+
+For $R_n$ the first root is $\sqrt{n+1}$. If $n+1=a^2$ it is free and the next radicand is $(a-1)(a^2+a-1)$. The factors are coprime and the second lies strictly between consecutive squares. Once a root $x$ doubles the degree, changing its sign fixes the preceding field and makes the next radicand $1+jx$ negative. Thus this radicand cannot be a square in the current real field. Each subsequent root doubles the degree. The output recovers every inner value by $x_{j+1,n}=(x_{j,n}^2-1)/j$. Section 38c counts the roots for all rows together.
+
+Already $R_4$ and $R_5$ together cost seven roots. Write $T_j(X)=(X^2-1)/j$ and $P_n(X)=(T_n\circ\cdots\circ T_2)(X)-1$. Then $P_n(R_n)=0$. For the sum $Z=R_4+R_5$ the resultant of $P_4(Y)$ and $P_5(Z-Y)$ in $Y$ is [irreducible of degree 128](../experiments/turnpike.py#L1507). The pair $C_4,C_5$ costs four.
+
+For a receiver rounding to quarters as in §49, the answer is 3 from $R_7$ on. Indeed $u_j=x_{j,n}/(j+1)$ satisfies
+$$
+ u_j^2=u_{j+1}+\frac{1-u_{j+1}}{(j+1)^2},\qquad
+             3(n+2)^{-1/2^{n-1}}\le R_n<3.
+$$
+From $u_{n+1}=1/(n+2)$ we have $\sqrt{u_{j+1}}\le u_j<1$, giving the bound and the limit 3. Each extra layer strictly increases the result. To locate the crossing, start at the midpoint $t_2=23/8$ and run the inverse $t_{j+1}=(t_j^2-1)/j$. All five steps have positive inputs and give $1<t_7<2$. The two tails at that position are $1$ and $\sqrt8$, so $R_6<23/8<R_7$. The quadratic bound concerns exact outputs.
+
+<!-- page break -->
+
+## 38c. How many square roots can be shared?
+
+The separate costs in (45a) cannot simply be added. For instance $R_3$ supplies the first root for $R_4$. We find many rows in which every root after the first must be paid for, even if all first roots are free.
+
+We use one fact about adjoining square roots to a real field $F$. If $b$ is nonsquare and $(u+v\sqrt b)^2\in F$ with $u,v\in F$, then $uv=0$. Thus an element of $F$ becoming a square on adjoining several roots differs from a product of their radicands by a square in $F$, by induction. If no nonempty product is a square, adjoining $s$ roots gives degree $2^s$ and their signs can be changed independently. Indeed the $2^s$ products of distinct roots form a basis and each sign change respects multiplication.
+
+Allow every element of $K=\mathbb Q(\sqrt p:p\le N+1,\ p\text{ prime})$ for free. In particular $K$ contains every $\sqrt{n+1}$. Select the rows $3\le n\le N$ with $n+1$ nonsquare and $d_n=n^2-n-1$ divisible by a prime $p_n>2N$. It occurs just once since $d_n<N^2$, and in no other row since $d_n-d_m=(n-m)(n+m-1)$.
+
+The second radicands $A_n=1+(n-1)\sqrt{n+1}$ of the selected rows have no nonempty product square in $K$. Suppose such a product were square. Choose a participating row $n$ and a prime $p$ occurring to odd power in $n+1$. Change the sign of $\sqrt p$ alone. This reverses $\sqrt{n+1}$ and possibly some other first roots. Multiply the product by its image. Unchanged rows give squares. Each changed row contributes
+$$
+               A_n\bigl(1-(n-1)\sqrt{n+1}\bigr)=-n d_n .
+$$
+The product of these rational factors would be square in $K$. Yet $p_n$ occurs to odd power. Multiplying by any product of the primes used to form $K$ leaves that exponent odd.
+
+Now adjoin the second roots together, then the third roots of the rows still running, and so on. At each further step change the sign of one participating root $x$ from the preceding step. In a proposed square product this makes just one factor $1+jx$ negative. Hence the independent sign changes are available again. Each output recovers its whole row. For the set $D$ of selected rows we obtain
+$$
+       [K(R_n:n\in D):K]=2^{\sum_{n\in D}(n-2)} .
+$$
+At $N=100$ the [57 selected rows](../experiments/turnpike.py#L1507) alone require at least 3317 roots. The entire list $C_1,\ldots,C_{100}$ costs 99.
+
+It remains to count the rows. The product of all $d_n$ for $3\le n\le N$ has logarithm $2N\log N+O(N)$. Since $4d_n=(2n-1)^2-5$, only primes $p\equiv\pm1\pmod5$ besides 5 occur, by quadratic reciprocity. The two simple roots lift uniquely to each power $p^a$. Also $25\nmid d_n$. Thus the contribution of primes through $2N$ is at most
+$$
+  2N\sum_{\substack{p\le2N\\p\equiv\pm1\pmod5}}\frac{\log p}{p-1}
+          +O(N)=N\log N+O(N).
+$$
+Each root class contributes at most $N/p^a+1$ terms. Summing the extra $\log p$ over powers through $N^2$ costs $O(\log N)$ per prime. Use [Petrow, Theorems 4.4–4.5, (4.2)](https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf#page=30) for the prime count and sum. Replacing $1/p$ by $1/(p-1)$ changes the sum by $O(1)$.
+
+Primes above $2N$ therefore contribute at least $N\log N-O(N)$, at most $2\log N$ per row. Dropping $O(\sqrt N)$ square exceptions leaves $s=|D|=\Omega(N)$. Thus $\sum_{n\in D}(n-2)\ge s(s+1)/2$. Computing each row separately gives the quadratic upper bound.
 
 <!-- page break -->
 
