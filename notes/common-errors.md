@@ -98,6 +98,86 @@ This is the switching phenomenon in discrete tomography. Compare [Hajdu and Tijd
 
 For the programs in §24a the disagreement mask is available too. If we already knew both total error counts on a finite batch, (36) would give its common count immediately. The six-address example varies the mask. It tests what the separate periodic records remember on their own.
 
+### Two chords with the same intervals
+
+Fable suggested reading (3) beside David Lewin's [*Re: Intervallic Relations between Two Collections of Notes* (1959), p. 299](https://doi.org/10.2307/842856). Seat the twelve notes on a circle. For each step $h$ count the pairs that go from a note of $A$ to a note of $B$ in $h$ steps. This is Lewin's interval function. See also [Yust on Lewin's two notes of 1959–60](https://open.bu.edu/server/api/core/bitstreams/2d176a34-bcfc-4130-b462-373a31f73055/content#page=3).
+
+On a circle of size $N$ write $I_{A,B}(h)=\#\{(a,b)\in A\times B:b-a\equiv h\bmod N\}$. The entry at zero answers our question. For $q,d\mid N$,
+
+$$
+ C_q=\sum_{h=0}^{N-1} I_{A,B}(h)c_q(h),\qquad
+ \frac1d\sum_{q\mid d} C_q=\sum_{d\mid h} I_{A,B}(h)
+ \quad(0\le h<N).
+$$
+
+The first equality uses the evenness of $c_q$. The second follows from (3). Starting with $d=N$ and subtracting the entries already accounted for at larger multiples of $d$ recovers precisely the totals grouped by $\gcd(h,N)$. Even the whole list of orders can lose the direction of a step.
+
+Try the [Z-related pair in Mandereau and others, Fig. 1](https://doi.org/10.1080/17459737.2011.608819). Let $A=\{0,1,4,6\}$ and $B=\{0,1,3,7\}$. Here are the directed counts, starting at zero.
+
+$$
+ \begin{aligned}
+ I_{A,A}=I_{B,B}&=(4,1,1,1,1,1,2,1,1,1,1,1),\\
+ I_{A,B}&=(2,2,1,2,0,0,2,2,1,2,0,2).
+ \end{aligned}
+$$
+
+These are circular cousins of [Bloom's rulers](../paper/the-masters-tools.md#1-a-ruler-with-four-realizations). The gaps round the two circles are $1,3,2,6$ and $1,2,4,5$, so no rotation or reflection takes one set to the other. Even if each player reports **every** interval within their own chord, changing the second chord from $A$ to $B$ cuts the common count from four to two without changing either report. The [two rulers made by the jeep](jeep.md) have the opposite property. Even one positive distance identifies both marks and the ruler.
+
+### Two readings that go to zero
+
+Fable's other suggestion was D. Menchoff (Menshov), “Sur l'unicité du développement trigonométrique,” *C. R. Acad. Sci. Paris* **163** (1916), 433–436. There is a trigonometric series with some nonzero coefficients which converges to zero outside a closed set of measure zero. The exception matters. Convergence to zero **everywhere** on the circle forces every coefficient to vanish. See [Kechris and Louveau, pp. 1–2](https://assets.cambridge.org/97805213/58118/excerpt/9780521358118_excerpt.pdf#page=2). Even deciding which closed exceptional sets still force uniqueness is non-Borel, by [Kaufman and Solovay, in Kechris, Theorem 18.1](https://pma.caltech.edu/documents/5627/uniqueness.pdf#page=46). The rank in [§22w](../paper/the-masters-tools.md#22w-one-signal-at-each-extension) counts alternations on a finite list of halting tests. That argument gives no such classification.
+
+On the positive **integers** Ramanujan gives us zero at every address. We can recover the common count from two such zeros if we multiply early enough.
+
+Fix finite sets $A,B$ of nonnegative integers. For $s\ge1$ put
+
+$$
+ F_Q(A,s)=\sum_{a\in A}\sum_{q=1}^Q\frac{c_q(s+a)}q,\qquad
+ L_Q=\operatorname{lcm}(1,\ldots,Q).
+$$
+
+At each fixed $s$ both $F_Q(A,s)$ and $F_Q(B,s)$ tend to zero by [Ramanujan, §7, (7.4)](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=9). He uses a consequence of the prime number theorem. Everything needed for the following finite calculation is in (3).
+
+Multiply at the **same** $s$ and average over one period. Now allow every $q\le Q$, using the actual integer differences in $C_q$.
+
+$$
+ E_Q=\frac1{L_Q}\sum_{s=1}^{L_Q}F_Q(A,s)F_Q(B,s)
+     =\sum_{q=1}^Q\frac{C_q}{q^2}. \tag{4}
+$$
+
+Indeed write each $c_q$ as the sum of powers of the primitive $q$th roots. Two roots survive the average exactly when their product is one. They have the same order and leave the power with exponent $a-b$.
+
+Read this average at successively shorter cutoffs and put $S_0=0$. Grouping the terms by $d=rq$ gives
+
+$$
+ \begin{aligned}
+ S_Q&=\sum_{r=1}^Q\frac{E_{\lfloor Q/r\rfloor}}{r^2}
+      =\sum_{d=1}^Q\frac1{d^2}\sum_{q\mid d}C_q\\
+    &=\sum_{d=1}^Q\frac{\#\{(a,b)\in A\times B:d\mid a-b\}}d\\
+    &=H_Q\,|A\cap B|+
+      \sum_{\substack{a\in A,\ b\in B\\a\ne b}}
+      \ \sum_{\substack{d\mid |a-b|\\d\le Q}}\frac1d ,
+ \end{aligned} \tag{5}
+$$
+
+where $H_Q=\sum_{d=1}^Q1/d$. For each unequal pair this is the finite divisor sum behind [Ramanujan, (5.1)](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=6) at exponent one. **An equal pair has difference zero. Every positive integer divides it.** Once $Q$ exceeds every separation,
+
+$$
+ \boxed{\quad Q(S_Q-S_{Q-1})=|A\cap B|.\quad} \tag{6}
+$$
+
+For the six addresses above, $S_3=17/3$ in both rows. From $Q=4$ on, the first row gives $2H_Q+2$ and the second stays at $71/12$. At the fifth step the increases are $2/5$ and zero. Each common address adds $1/(2Q)$ to **half** the sum at step $Q$, exactly the next interval for a [jeep coming home](#the-cut-the-jeep-crosses).
+
+Even the single average (4) retains the answer in the limit. Let $D_Q=\sum_{q\le Q}\varphi(q)/q^2$ be its value for $A=B=\{0\}$. By (5), $H_Q\le\zeta(2)D_Q$. For $h\ne0$, Möbius inversion of (3) gives $|c_q(h)|\le\sum_{d\mid |h|}d$. Thus all unequal pairs together contribute a bounded amount to (4), while each equal pair contributes $D_Q$. It follows that
+
+$$
+ \lim_{Q\to\infty}\frac{E_Q}{D_Q}=|A\cap B|.
+$$
+
+Taking the pointwise limit first would give the receiver two identically zero functions. In (6) the receiver uses only finite records. Increasing $Q$ tests the **same** errors at more moduli. On the star below a further tank requires a **new** common error. The two uses of the harmonic series leave that distinction intact.
+
+**Check.** I computed the full periods in (4) in Sage's Python for $1\le Q\le10$ and the 171 unordered pairs with repetition from the sixteen subsets of $\{0,1,2,3\}$ and the two chords. All 1,710 means agreed with the sum over orders, and (5) agreed with the direct congruence counts.
+
 ## Where the literature takes the count
 
 ### When a count forces a witness
@@ -176,3 +256,5 @@ See [Zhao and Ben-Israel, Theorem 1](https://benisrael.net/JEEP.pdf#page=5) and 
 **The order matters.** The next common error buys an interval at the *base* of the old trip. A driver setting out from a fixed base before knowing how many intervals will be needed faces a different problem. Compare [Korf, *A Jeep Crossing a Desert of Unknown Width* (2022)](https://doi.org/10.1080/00029890.2022.2051404). Here even the arrival of the next tank is in question. The signs of the triangle products are settled on the star, but $P>t(t+1+a)$ is still exactly $q>t$. This construction supplies no lower bound on $q$.
 
 I checked both versions on all 2,046 binary lists with their choice of $a$ through $N=9$, and checked the fuel balance with rational arithmetic through $r=64$.
+
+[One depot identifies the trip](jeep.md) gives the exact number of depot sites for all supplies through a given size. [When the next tank may never arrive](jeep.md#when-the-next-tank-may-never-arrive) keeps the base fixed and releases a tank at each common error. One schedule comes within $\log 2$ of the optimal return radius at every prefix.
