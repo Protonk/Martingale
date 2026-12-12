@@ -2503,6 +2503,14 @@ For a list of substituted terms guaranteed to include an error, the same questio
 
 ## 26. The last query
 
+> *Ending*
+>
+> “I am glad you are here with me. Here at the end of all things, Sam.”
+>
+> — **Frodo Baggins**, in J. R. R. Tolkien, *The Return of the King*, Book VI, Chapter 3, “Mount Doom” (1955).
+>
+> Editor's note: Sam is still 82 pages from supper.
+
 The positive trace gives a sequence of distinct matchings $y_1,y_2,\ldots$ outside $S$ with $K(y_i)=1$. Use the machine that rejects immediately, give it an exponent different from $e_0$, and increase the padding beyond $t$. Fix a search through pairs $(\varphi,a)$ for a satisfiable formula missed by $w$. Count one tick per instruction of the search, starting at one, and let $s_w$ be its first reporting tick or $\infty$ if it never reports.
 
 On turn $i$ ask the candidate for its bit at $y_i$. If it gives zero, return $y_i$. Otherwise take one step of the search. On finding a missed formula, return its matching $X(\varphi,j)$ padded past $t$. Every finite table of §25 receives a genuine $K$-error. Indeed, either the formula is found or the procedure reaches a $y_i$ outside the table. This supplies the bit-query procedure of §25 for every $\pi,w$.
