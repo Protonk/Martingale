@@ -1059,6 +1059,16 @@ Every two of the four reports occur together. Their marks must be distinct. Yet 
 
 ## 12i.17. One bit and a random choice
 
+> *Lucking out*
+>
+> GUILDENSTERN: There is an art to the building up of suspense.
+>
+> ROSENCRANTZ: Heads.
+>
+> GUILDENSTERN: Though it can be done by luck alone.
+>
+> — Tom Stoppard, *Rosencrantz and Guildenstern Are Dead* (1967), Act I.
+
 Allow just two marks in §12i.16. Fix the question and the member before drawing the random bits. Minimize the greatest probability of error over these choices. Call the three and four marks already constructed colours. Each table realizes every pair of its reports, giving the lower bound below. Conversely, on the whole family the listener can compute the colour and the receiver can compute the two distinct possible colours. Thus the same bound is attained on the whole family.
 
 In the resulting problem the listener knows $i\in\{1,\ldots,m\}$ and sends a bit. The receiver is given an unordered pair containing $i$ and must name $i$. The least errors are
@@ -1491,6 +1501,12 @@ In (30b) the length of the returned proof is unrestricted. The question is wheth
 <!-- page break -->
 
 ## 22c. The two signs
+
+> *Art*
+>
+> “the enemy's will to encounter us may be fatally weakened by the magic alone.”
+>
+> — R. G. Collingwood, *The Principles of Art* (1938), Chapter IV, “Art as Magic,” pp. 66–67.
 
 For each fixed sentence $D$ we construct a family $B_w$ for which $T$ proves
 $$
