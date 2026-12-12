@@ -48,6 +48,10 @@ On the separation side, can failure of (30o) for every standard $i$ always be wi
 
 The proofs in §§22l–22o use reflection for each fixed fragment, the Levin search equivalence and compactness. They have not been formalized in Lean. The searches in (30n) use the least contradiction proof inside $S$. Under consistency no standard input supplies it.
 
+## What does each successful computation consume?
+
+In [§36](paper/the-masters-tools.md#36-the-cost-of-choosing-a-trial) the examiner knows how many distinct words the program gets right. Each new success reduces the remaining count by one. That information comes from the promise. The next question is whether the fixed SAT search admits a quantity whose initial bound and decrease on successive successes can be proved from the hypotheses of §22, without assuming a first miss. We are waiting for Fable's reply on the bounded exponent in (30o).
+
 ## Two places to check a proposed shortcut
 
 * In [§44](paper/the-masters-tools.md#44-which-absent-edges-enter-a-clique-test) every accepting trace on a certain clique can be destroyed by one insertion. Every one-edge enlargement is accepted. Identify which **answer** is lost and which alternatives remain available.
