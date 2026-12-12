@@ -107,6 +107,58 @@ But $\ell<v<3u-2$. This proves distinctness.
 
 For $N=4$ I tried all 4,096 subsets of the twelve proposed sites. Work back from the destination with a requirement of zero. Across a gap of length $h$, if the next site requires $f$, take the least integer $j\ge1$ satisfying $j-(2j-a)h\ge f$. The new requirement is $f+(2j-a)h$. If no $j$ suffices, that gap is impassable. In all 32,768 tests the optimum was attained exactly when the subset included every prescribed site for that trip.
 
+## Two centres for the same grid
+
+The two rulers occur on a square lattice of one-ohm resistors. For a one-way trip put the centre at a vertex. For a return trip move it to the centre of a face.
+
+Let $S_j$ be the vertices at Manhattan distance $j+1-a$ from the chosen centre, for $0\le j\le n$. Thus $S_0$ is one vertex when $a=1$ and the four corners of a face when $a=0$. Wire each of $S_0$ and $S_n$ into a terminal. Use only the grid inside the outer diamond. Let $C_j$ be the edges from $S_{j-1}$ to $S_j$, oriented outwards.
+
+| Centre | Edges in $C_j$ | First three counts |
+| --- | ---: | ---: |
+| Vertex | $8j-4$ | $4,12,20$ |
+| Face | $8j$ | $8,16,24$ |
+
+At a vertex centre the first cut has four edges. For $j>1$ there are $4(j-1)$ points on $S_{j-1}$. Each has two outward edges, with a third on each of the four axes. At a face centre the absolute coordinate offsets are positive half-integers summing to $j$. There are $j$ choices in each quadrant and each point has two outward edges.
+
+Short together the vertices of each intermediate layer too, as in [Doyle and Snell, *Random Walks and Electric Networks*, §2.2.3](https://www.cs.cmu.edu/afs/cs/academic/class/15859n-f16/RelatedWork/DoyleSnell.pdf#page=75). The vertex count is theirs. In either case $N_j=|C_j|=4(2j-a)$ resistors are now in parallel. With one ampere through the network the voltage drop from layer $k$ to layer $n$ is
+
+$$
+          \sum_{j=k+1}^{n}\frac1{N_j}
+                 =\frac{D_a(n)-D_a(k)}4=\frac{x_a(n,k)}4.
+$$
+
+So one exact positive voltage drop in this circuit identifies the centre and both layers by the distance result above. At the $r$th common error on the [star](common-errors.md#the-jeep-problem) the new cut is $j=r+a$. Its $4(2r+a)$ edges are four times the increase of the vertex term. For the one-way trip the first four edges were already present.
+
+### What did the shorting cost?
+
+Leave the intermediate layers intact. Let $R_a(n)$ be the resistance between the two terminals and $I_e$ the current on edge $e$ for one ampere sent outwards. Orient edges within a layer arbitrarily and count each edge once. Their set is $B$. The sum of currents on each cut is one. Thus
+
+$$
+ \boxed{\displaystyle
+ R_a(n)-\frac{D_a(n)}4=
+ \sum_{j=1}^n\sum_{e\in C_j}\left(I_e-\frac1{N_j}\right)^2
+ +\sum_{e\in B} I_e^2 .}
+$$
+
+Indeed $\sum_e I_e^2=R_a(n)$, since multiplying each edge current by its voltage drop and collecting terms at each vertex leaves just the terminal voltage difference. Expanding the squares subtracts $1/N_j$ on cut $j$. This gives the full error in applying the jeep calculation before shorting.
+
+There is equality at $n=1,2$ by symmetry. For $n\ge3$ equality would give equal current on every edge of a cut and zero within layers. On $S_2$ about a vertex, an axial point has one inward and three outward edges, while a diagonal point has two of each. About a face, the points with offsets $(1/2,5/2)$ and $(3/2,3/2)$ have respectively one and two inward edges, both with two outward edges. Neither pair can conserve the proposed currents at both points. For example,
+
+$$
+   4R_1(3)=\frac{11}{7}>\frac{23}{15}=D_1(3),\qquad
+   4R_0(3)=\frac{13}{14}>\frac{11}{12}=D_0(3).
+$$
+
+### What is guaranteed to return?
+
+After shorting, discard loops and let the walker choose uniformly among incident edges, counting parallel edges separately. By [Doyle and Snell, §1.3.4](https://www.cs.cmu.edu/afs/cs/academic/class/15859n-f16/RelatedWork/DoyleSnell.pdf#page=42) the probability of reaching the outer terminal before the first return to the inner one is the effective conductance divided by the initial degree. Its reciprocal is $(2-a)D_a(n)$. This is also the expected number of visits to the inner terminal before escape, counting the initial visit. For the intact intermediate layers the reciprocal is $4(2-a)R_a(n)$.
+
+The vertex bound proves recurrence on the plane as $n$ grows. Inside any fixed finite diamond the walk almost surely reaches the boundary or returns, since from every interior point a bounded path to a terminal has positive probability. The chance of reaching the boundary first tends to zero. To get the **upper** logarithmic bound on resistance as well, send a unit flow through one quadrant. Start at the vertex or the nearest corner of the face in that quadrant. On the $j$ points of its $(j-1)$st diagonal, numbered $k=0,\ldots,j-1$, split the incoming $1/j$ in proportions $(j-k)/(j+1)$ and $(k+1)/(j+1)$ to points $k$ and $k+1$ of the next diagonal. Each receives $1/(j+1)$. The energy across cut $j$ is at most $1/j$ since no current exceeds $1/j$ and they sum to one. [Thomson's principle](https://www.cs.cmu.edu/afs/cs/academic/class/15859n-f16/RelatedWork/DoyleSnell.pdf#page=50) gives $R_a(n)\le H_n$.
+
+There is an important distinction for [§31d](../paper/the-masters-tools.md#31d-when-the-count-settles). The planar walk has a computable deadline for **any prescribed positive risk** of being late. Compute the rational fraction of paths still out after each successive length and stop when it falls below that risk. Recurrence proves termination. No finite deadline has risk zero. The question for the SAT clock is whether even one verified miss exists.
+
+**Checks.** In Sage's Python I counted the first 64 cuts about each centre and solved the unshorted voltage equations over the rationals through $n=8$ for both. The squared deviations gave the resistance difference in all 16 cases.
+
 ## When the next tank may never arrive
 
 On the [star of marked inputs](common-errors.md#the-jeep-problem) a common error releases one tankful. No one promises another error. Give the driver a fixed base, require a return, and allow any choice of depot sites. After each release the driver can make a finite trip, possibly with many shuttles, or wait at base. Finish these moves before reading the next trial. The receiver records the farthest point **already visited** when the driver is home again. Let $V(q)$ be that record after $q$ releases. Someone who knew when the supply would stop could wait and attain $R(q)=D_0(q)=H_q/2$.

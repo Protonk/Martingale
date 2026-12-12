@@ -2651,6 +2651,12 @@ A computable $q(m)$ with $\alpha_w\ge2^{-q(m)}$ for every positive $\alpha_w$ at
 
 ## 31. States before the first miss
 
+> *Pressure*
+>
+> “You have two minutes to design a maze that it takes one minute to solve.”
+>
+> — Dom Cobb, in Christopher Nolan, *Inception* (2010).
+
 Read the binary words $1,10,100,\ldots$ in a deterministic machine. Write $q_k$ for the state after a one followed by $k$ zeroes, so $q_{k+1}=\delta(q_k)$ for a single transition $\delta$. Mark some states. For a solver $w$ require the mark at $q_k$ to agree with the bit $a_k$ of (37) through the first miss, inclusive. If there is no miss, require agreement at every $k$. Count only the states on this orbit, starting just after the leading one.
 
 The least possible count is
@@ -2818,6 +2824,90 @@ $$
 Indeed $y_n$ changes permanently to one if the indicated error is confirmed, by (32a). Only finitely many groups then precede the change. If $y_n$ stays zero, the group count is $2x_n$ and §31b applies. In either case at most six positions in a window lie in incomplete groups. Since $U_0$ loops, the series in (39e), including its factor of a half, is at most $1/8$. Its separated digits decide self-input halting, so it is noncomputable.
 
 Thus under $e_+(t)$ even proving that $\Gamma$ is computable would force the $(t+1)$st common error of §24a. The table shows what that error would settle. It gives no reason why the second program must ever change its choice.
+
+<!-- page break -->
+
+## 31f. Which exit did they use?
+
+Take three squares numbered $0,1,2$. Join corresponding corners of consecutive squares. The four corners of square zero are the four exits, labelled by the graphs of one group in §31e. A walker starts at an undisclosed corner of square two, chooses uniformly among the neighbours at each step and stops on reaching an exit.
+
+The receiver gets one probability, rounded to the nearest quarter as in §49. We can read it as a voltage. For a set $S$ of exits put one volt on $S$ and zero on the other exits, with a one-ohm resistor on each edge. The voltage at the start is the probability of leaving by $S$. Both functions average their neighbours and agree at the exits, so their difference can have neither a positive maximum nor a negative minimum. [Doyle and Snell, *Random Walks and Electric Networks*, §1.3.2](https://www.cs.cmu.edu/afs/cs/academic/class/15859n-f16/RelatedWork/DoyleSnell.pdf#page=34)
+
+Let $A$ be the adjacency matrix of a square and $v_j$ the four voltages on square $j$. Then
+$$
+ (4I-A)v_1=v_0+v_2,\qquad (3I-A)v_2=v_1,\qquad
+ v_2=(11I-7A+A^2)^{-1}v_0 .
+$$
+Write $p_j$ for the exit law from a given corner on square $j$. Read the exits cyclically starting with the one facing the walker. Multiplication gives
+$$
+ \begin{array}{c|rrrr}
+ &\text{facing}&\text{next}&\text{opposite}&\text{previous}\\ \hline
+ 319\,p_1 &137&66&50&66\\
+ 319\,p_2 &97&77&68&77
+ \end{array}
+$$
+On square two only the first entry exceeds $1/4$ after division. Hence for **every** choice of $S$ and start,
+$$
+ \left|p_2(S)-\frac{|S|}{4}\right|
+ \le\frac{97}{319}-\frac14=\frac{69}{1276}<\frac18 .
+ \tag{39f}
+$$
+The rounded answer tells us exactly how many exits we selected. Even asking about every subset tells us nothing about the starting corner.
+
+Let the two programs err on sets $E,F$ of two exits each. Give both programs **the same exit**. The rounded probability that both err is $|E\cap F|/4$. Multiply by four and take parity to read $y_n$ of §31e. Give them independent walks from the same corner. Each error probability lies between $5/11$ and $6/11$, so the product always rounds to $1/4$. The two separate readings always round to $1/2$.
+
+It matters that the receiver reads the probability. The eight interior equations supply it exactly. A single walk supplies only the exit it used.
+
+Move one square closer, facing exit 1. In §31e the common set can be $\{1\}$ or $\{2,4\}$. The first now has probability $137/319$ and the second $132/319$. One common error looks more likely than two, and both readings round to a half. Moving back a square makes the count exact.
+
+How delicate is the inverse? Take squares $0$ through $d$ and start on the last one. For an eigenvector of $A$ with eigenvalue $4-s$, the factor taking the last voltage back to the boundary is $B_d$, where
+$$
+ B_0=1,\qquad B_1=s-1,\qquad B_{j+1}=sB_j-B_{j-1}.
+$$
+These are the end and interior equations read backwards. The constant, the two independent differences of opposite corners and the alternating pattern have $s=2,4,6$ respectively. At depth two the factors are $1,11,29$. The last grows as a constant times $(3+2\sqrt2)^d$.
+
+Compare the inverse $r_{k+1}=(r_k^2-1)/k$ for Ramanujan's radical in §38b. Along the exact solution $r_k=k+1$ its derivative from $r_2$ to $r_N$ is $\prod_{k=2}^{N-1}\frac{2(k+1)}k=N2^{N-3}$. This measures local sensitivity. Section 38b counts square roots for the finite truncations.
+
+<!-- page break -->
+
+## 31g. Where did the walker start?
+
+Keep the starting corner on square two fixed and hidden. Restore the labels $1,2,3,4$ of §31e. In group $n$ let $z_n$ be the probability that both programs err on the same walk. Give one receiver the limiting mean of the rounded readings and another the limiting mean of the exact readings. By (39f) the first gets $\Gamma$. Write $Z$ for what the second gets.
+
+Let $\xi$ be the density of the ones in $x_n$. We have $0<\xi\le1/4$ since some machine halts and $U_0$ loops. The digits of $\xi$ decide self-input halting. Write $p(i)$ for the probability of exit $i$ from the hidden corner.
+
+If $y_n$ stays zero the common set is empty or $\{2,4\}$. Thus $Z=(p(2)+p(4))\xi$. Opposite corners give identical readings **in every group**. If $y_n$ changes to one the common set thereafter is $\{1\}$ for $x_n=0$ and $\{4\}$ for $x_n=1$. The finite past drops out and
+$$
+                   Z=p(1)+(p(4)-p(1))\xi .
+$$
+Substitute the four rotations of the last row of §31f.
+$$
+ \begin{array}{c|cc}
+ \text{corner facing}&319Z\text{ without a change}&319Z\text{ after a change}\\ \hline
+ 1&154\xi&97-20\xi\\
+ 2&165\xi&77-9\xi\\
+ 3&154\xi&68+9\xi\\
+ 4&165\xi&77+20\xi
+ \end{array}
+ \tag{39g}
+$$
+The first column of values is at most $165/4$ and the second exceeds $68$. In the second column the four ranges are disjoint. In increasing order they name corners $3,2,4,1$. Thus **one exact mean identifies the starting corner after the change** and then gives $\xi$ by subtraction and division.
+
+For each fixed corner $Z$ is noncomputable in either case. Yet after the change every rounded reading is exactly $1/4$. Rounding before averaging removes the information about which of two exits carried the common error. It preserves the count.
+
+Even rounding $Z$ itself to the nearest eighth gives $1/4$ exactly when the change occurs. Indeed the two columns lie on opposite sides of $3/16$, and $97/319<5/16$.
+
+Can a finite average certify this? Put $Z_N=(z_1+\cdots+z_N)/N$. Until the change only multiples of four can contribute, since $U_0$ loops. If the change comes at $s$, every term from $s$ on is at least $68/319$. Thus
+$$
+       Z_N\le \frac{165}{4\cdot319}<\frac3{16}
+          \quad(N<s),\qquad
+       Z_{9s}\ge\frac89\cdot\frac{68}{319}>\frac3{16}.
+$$
+Without a change the first bound holds forever. For **each** fixed starting corner, $T$ therefore proves under $e_+(t)$ that the following three assertions are equivalent.
+$$
+        \neg W(t),\qquad Z>\frac3{16},\qquad \exists N\; Z_N>\frac3{16}.
+$$
+A crossing certifies the change. Whether one must come remains the question of §24a.
 
 <!-- page break -->
 
