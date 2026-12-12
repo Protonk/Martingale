@@ -146,7 +146,7 @@ For §22k, `Halting.finite_timeouts` checks the simultaneous timeout for each fi
 
 The arguments in §§22l–22x, including the extraction criterion, the comparison of the first proof with the first passing clock, the chains of arithmetic end-extensions and the two derivability criteria, have no Lean verification. Both the implication from (30s) to (30u) and the elimination of the reply in (30z) remain open for the fixed SAT search.
 
-For §§23–25, Lean checks the two kinds of computation error, the common-error equivalence given the compiler and padding properties, and the finite-table argument given a finite set covering the queries outside the prescribed family. For (34) it checks the transfer of a bounded miss from the delayed program to the original solver. The computability equivalence and the construction of the delay are proved in §27.
+For §§23–25, Lean checks the two kinds of computation error, the common-error equivalence (32) given the compiler and padding properties, and the finite-table argument given a finite set covering the queries outside the prescribed family. The exhaustive search bound, the count (32a) and the coding of $\Pi^0_2$ sentences in §24a are proved in the manuscript. For (34) Lean checks the transfer of a bounded miss from the delayed program to the original solver. The computability equivalence and the construction of the delay are proved in §27.
 
 For §§29–30, Lean checks the finite-class extension of the table argument, the parity and integer counts in (36), and the first paying round for any least missed length. Section 30 gives the convergence proof for the ratio in (38).
 
