@@ -3,7 +3,7 @@
 from collections import Counter
 from functools import cache
 from itertools import combinations, count, islice, permutations, product
-from math import comb, factorial, prod
+from math import comb, factorial, gcd, isqrt, prod
 
 
 A = (0, 1, 4, 10, 12, 17)
@@ -1938,6 +1938,100 @@ def check_pell_deletions():
     print("Pell terminal sets and both deletion costs checked at the first 15 sizes")
 
 
+def check_brocot_clock():
+    # §6a. A pin at x in the slot [y, y+1] moves the load only at contact.
+    def strokes(*moves):
+        x = y = 0
+        for move in moves:
+            x += move
+            y = max(x - 1, min(y, x))
+            yield x, y
+
+    assert list(strokes(2, -1, 1)) == [(2, 1), (1, 1), (2, 1)]
+    assert list(strokes(-1, 2, 1)) == [(-1, -1), (1, 0), (2, 1)]
+
+    # Stop each path when the next sum would exceed the bound.
+    bound = 128
+    pending = [(1, 1, (2,))]
+    pairs = set()
+    records = Counter()
+    while pending:
+        a, b, record = pending.pop()
+        assert (a, b) not in pairs and record[-1] == a + b
+        pairs.add((a, b))
+        records[record] += 1
+        for x, y in ((a + b, b), (a, a + b)):
+            if x + y <= bound:
+                pending.append((x, y, record + (x + y,)))
+    assert pairs == {(x, h - x) for h in range(2, bound + 1)
+                     for x in range(1, h) if gcd(x, h) == 1}
+    assert all(n == (1 if len(r) == 1 else 2) for r, n in records.items())
+    assert len({(x + y, x + 2*y) for x, y in pairs}) == len(pairs)
+    print(f"Brocot clock: {len(pairs)} pairs through sum {bound}, two histories per nonempty stroke record")
+
+
+def check_count_polynomials():
+    # §38d. Interpolation at 0 and d+1 positive nodes gives an error lower
+    # bound. Exhibit a polynomial meeting the largest bound on the whole grid.
+    from sage.all import QQ, PolynomialRing
+    ring = PolynomialRing(QQ, 'x')
+    x = ring.gen()
+
+    def weights(nodes):
+        return sum(prod(QQ(b) / abs(a - b) for b in nodes if b != a)
+                   for a in nodes)
+
+    for n in (2, 4, 8):
+        t = (n + 1 - 2*x) / (n - 1)
+        previous, current = ring.one(), t
+        for d in range(1, n):
+            nodes = min(combinations(range(1, n+1), d+1), key=weights)
+            error = 1 / (1 + weights(nodes))
+            p = ring.lagrange_polynomial([(a, (-1)**i * error) for i, a in enumerate(nodes)])
+            assert p(0) == 1 - error and all(abs(p(j)) <= error for j in range(1, n+1))
+            continuous = 1 / (1 + current(0))
+            assert error == continuous if d == 1 else error < continuous
+            if (n, d) == (4, 2):
+                assert 6*p == x*x - 5*x + 5 and 50*continuous == 9
+            previous, current = current, 2*t*current - previous
+    print("Exact polynomial errors on all positive counts for 2, 4 and 8 assignments")
+
+
+def check_pell_records():
+    # §49a. Scan positive deficits with odd numerator, even allowing every
+    # quarter midpoint. The comparison is exact since c increases strictly.
+    records = [(1, 0)]
+    for c in range(1, 1_000_001):
+        x = 2 * ((isqrt(320*c*c) + 1) // 2) + 1
+        a, b = records[-1]
+        if (x - a)**2 < 320*(c - b)**2:
+            records.append((x, c))
+
+    x, c = 1, 0
+    earlier, chebyshev = 1, 161
+    sizes = []
+    for r in range(1, 16):
+        x, c = 161*x + 2880*c, 9*x + 161*c
+        assert x == chebyshev and x*x - 320*c*c == 1 and x % 8 == 1
+        earlier, chebyshev = chebyshev, 322*chebyshev - earlier
+        if r <= 3:
+            assert records[r] == (x, c)
+        h = (x + 23 + 335) // 336
+        sizes.append(h)
+        a = 42*h - (x + 23)//8
+        edges = 9 if r == 1 else 0
+        singles = a - 2*edges
+        assert 0 <= a < 42 and singles >= 0 and c+1 + edges + singles <= 20*h
+        threshold = 32*42*h - 28
+        assert theta_above_cutoff(a, c+1, threshold)
+        assert not theta_above_cutoff(a+2, c, threshold)
+        assert not theta_above_cutoff(a-1, c+1, threshold)
+    assert len(records) == 4 and sizes[:3] == [1, 155, 49681]
+    assert 23*1993 - 191*240 == -1 and 23*1883 - 191*240 == -2531
+    assert 40*56*41*261 == 22960*6*6*29
+    print("Odd numerators through a million pentagon counts and the first 15 minimum sizes checked")
+
+
 if __name__ == "__main__":
     from exceptional_vertices import check_family_examples, check_four_cards
     from port_tables import check_port_tables
@@ -1950,6 +2044,7 @@ if __name__ == "__main__":
     realizations = census()
     check_small_diameters()
     arithmetic(realizations)
+    check_brocot_clock()
     check_graphs(realizations)
     check_products(realizations)
     check_sibling_swaps()
@@ -1994,6 +2089,7 @@ if __name__ == "__main__":
     check_newton_returns()
     check_radical_lists()
     check_marked_rows()
+    check_count_polynomials()
     check_graph_choice_strings()
     check_clique_choices()
     check_clique_edge_budget()
@@ -2002,3 +2098,4 @@ if __name__ == "__main__":
     check_first_discard()
     check_terminal_exchanges()
     check_pell_deletions()
+    check_pell_records()

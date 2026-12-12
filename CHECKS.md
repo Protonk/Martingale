@@ -4,6 +4,8 @@
 
 The calculation enumerates the normalized realizations of Bloom's ruler and all distance profiles through diameter eleven. It evaluates the atom addresses and triangular gates and follows every initial setting to a repeated description on every labelled graph of four vertices. It compares the complete distance lists for all products of up to three rulers. On all 256 swap schedules through depth eight it checks (12) by direct tape subtraction and recovers the schedule from the payload digits and first zero runs of §10. For (15) it checks every payload address, the first quarter-density prefix and both joins at the far end of the exchange for halt depths one through eight.
 
+For §6a it checks both orders of the strokes in the slotted drive. It enumerates all 5,021 reachable denominator pairs through sum 128, checks that each nonempty stroke record of sums has two histories, and distinguishes each pair by its sum and the next sum after a left stroke.
+
 For §§12–14 it enumerates the loopless permutation digraphs through order four and the fixed ruler descriptions at two inputs in (20). It checks all partial terminal assignments through four inputs and the multiplicity of every rook monomial in the shifted permanent through the four-by-four board.
 
 For §12a it enumerates the arc placements and complete cycle covers of the eight- and nine-vertex pairs. It compares the two polynomials after each indicated deletion and computes the coefficients 24 and 25 directly from the placements. The function `check_oriented_covers` gives the adjacency lists for the twelve-vertex pair without directed 2-cycles, checks the four bipartite components and enumerates all sixteen covers on each side.
@@ -70,6 +72,8 @@ For §38a it checks both Newton steps on rational triangles and enumerates the m
 
 For §§38b–38c it checks irreducibility and degree for both radical lists through $n=9$. Eliminating $R_4$ gives an irreducible polynomial of degree 128 for $R_4+R_5$. Rational comparisons place the first rounding to 3 on the quarter grid at $R_7$. Factoring $n^2-n-1$ for $3\le n\le N$ at $N=5,100,1000$ gives $2,57,620$ selected rows and sums of $n-2$ equal to $5,3317,345779$. The independence of the successive square roots and the asymptotic count are proved in the manuscript.
 
+For §38d it checks the interpolation bound at every possible choice of positive counts for two, four and eight assignments. For each degree from one up to one less than the number of assignments it checks that a polynomial attains the strongest bound on the grid, and compares this error with the interval optimum.
+
 For §§42–44 it checks both signed CNFs on every four-vertex graph, ordered triangle candidate and two-colouring. It checks all 524,288 sound tables accepting the bare triangles and all 64 deletion masks on the bare-triangle circuit. It checks the capped clique search and its excess-edge bound on every six-vertex graph for each clique size from three to six.
 
 For §§45–47 it checks all 32,768 two-colour pair tables on six optional edges, all 40,320 priority orders before and after closing the pentagon, and every two-vertex deletion on the joined graphs at clique sizes 3, 6, 9 and 12. The last two checks evaluate the theta cutoff from the exact values on induced subgraphs of these examples.
@@ -77,6 +81,8 @@ For §§45–47 it checks all 32,768 two-colour pair tables on six optional edge
 For §47a it compares all 512 deletion sets on the nine-vertex pair and all 16,384 on the pair with two pentagons. It checks which first deletions conceal the winning searcher from every later test, which leave identical labelled graphs, and which clause disappears from each nine-vertex clique formula in §48a.
 
 For §46 it checks the two allowed perturbations on the 67-vertex set and the deletion of a twin. For (56) it checks every deletion and replacement type at an 80-vertex terminal set in the graph of §48 with one part. The exchanges mark 95 of the 100 pentagon types and leave all 42 clique vertices unmarked. For the first fifteen Pell sizes it checks the norm equation, terminal score and both single-vertex deletion costs in §49. The probability and query bounds for arbitrary size are proved in §§48–50.
+
+For §49a the calculation compares the least odd numerator above each of the first million positive multiples of $8\sqrt5$ by squaring integers. The only improvements over the initial gap of one occur at 9, 2,898 and 933,147. It checks the first fifteen sizes for the construction, its capacity, the cutoff comparisons and the Chebyshev recurrence. The proof that no smaller size attains each new record is in the manuscript.
 
 ## Reproducing the calculations
 
