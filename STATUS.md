@@ -58,6 +58,10 @@ $$
 
 With a deadline, a fixed fragment can verify the trace and prove that silence through the deadline implies $W(t)$. Conversely race a proof in $G$ against the advance at clock $t$, returning immediately on an invalid trace. Reflection for $G$ makes the race sound. Failure of this condition would give an arithmetic end-extension between models of $T+E_+$ in which clock $t$ works in the first model and fails in the second. A positive answer still leaves the decisive step of excluding a silent run through the deadline.
 
+Fable's [single-model criterion](notes/one-reading.md#one-reading) asks whether a first miss at $t$ can lie beyond every $T$-provably total bound on $t$ in one model of $T+E_+$. This remains open. Either a proof that $t$ always works there or a proof that it always fails would give a conditional deadline.
+
+There is a further question if we vary the clock. Suppose each standard $T$-provably total program $b$ has a separate conditional deadline for $b(t)$. In a model where $t$ works, must the **least** working exponent equal $f(t)$ for some such program $f$? By [the last failed clock](notes/one-reading.md#the-last-failed-clock) this is exactly what is needed to cover every $j\le t$ by one deadline. [Successive halvings](notes/one-reading.md#a-clock-between-the-names) give a negative answer for an abstract nested test, even with a common fragment certifying the working named clocks. The example deliberately reads totality proofs. The question for the fixed SAT search is open.
+
 ### Counting common errors on the jeep trip
 
 [Counting the errors two answers have in common](notes/common-errors.md) compares this problem with crossing counts, Ramanujan sums and signed counts in geometry. For a fixed finite batch, [two readings that go to zero](notes/common-errors.md#two-readings-that-go-to-zero) recover the common count when multiplied and averaged over a period before taking the pointwise limit. The resulting harmonic sum can grow on a single common error.
