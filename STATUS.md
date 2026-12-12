@@ -66,11 +66,19 @@ Equation (30w) in [§22r](paper/the-masters-tools.md#22r-the-first-proof-of-equa
 
 [§§22w–22x](paper/the-masters-tools.md#22w-one-signal-at-each-extension) give graph programs which $T$ proves accept at most $m$ graphs and which require exactly $m+1$ proposals. Under consistency they reject every standard input. The [working note](notes/one-more-try.md) gives an abstract test requiring exactly two proposals and explains why $K'$ defeats every fixed number.
 
-The next test for the **fixed SAT search** is whether (30z) implies (30u). Can the player dispense with the examiner's single reply? Under (30s), if a pair as in (30v) exists, must there be a chain of two such steps, possibly starting elsewhere? The graph examples leave this question and both directions of (25) open.
+[§22y](paper/the-masters-tools.md#22y-which-halts-must-change) gives the exact count. Winning in $s$ proposals is equivalent to fixing at most $s-1$ standard machines so that every step $P\rightsquigarrow N$ adds a halt on the list. Equivalently [one of $s$ possibly partial machines](notes/one-more-try.md#what-changed-at-the-step) provably halts with a working exponent, with the disjunction proved in $B_G$. [§22z](paper/the-masters-tools.md#22z-when-a-step-repeats) gives Fable's criterion for indefinite repetition. No fixed number wins exactly when some step adds no standard halt at all. Equivalently, some countable model of $B_G$ admits an initial self-embedding of its arithmetic with image below $k_0$. Under (30s) the second case of §22o would suffice. These are proofs on paper.
 
-## When must the intermediate answers be ready?
+The next test for the **fixed SAT search** is whether (30z) implies (30u). Can the player dispense with the examiner's single reply? Under (30s), if a pair as in (30v) exists, must there be a chain of two such steps, possibly starting elsewhere? Equivalently, can there be a pair and yet one fixed standard machine acquiring a new halt across every pair? A yes to this last question would separate (30z) from (30u). Both directions of (25) remain open.
+
+## What can be recovered from a reading?
+
+[§6a](paper/the-masters-tools.md#6a-what-the-clock-keeps) uses the two denominator updates from Brocot's gear calculation. Their working pair recovers every stroke in order. A final sum $H$ alone allows $\varphi(H)$ histories. All the sums together allow two histories after at least one stroke, distinguished by the next left update. This realizes (8) without a separate record of the initial order.
 
 [§§38b–38c](paper/the-masters-tools.md#38b-one-stopping-time-or-all-of-them) compare the half-angle iteration with John D. Cook's question about Ramanujan's radical. With rational constants and free field operations, keeping all exact answers available through $N$ costs $N-1$ square roots for the former and $\Theta(N^2)$ for the latter. The latter rounds to 3 on the quarter grid from the seventh term on. The degree argument applies to exact values and gives no lower bound for a SAT clock.
+
+[§38d](paper/the-masters-tools.md#38d-which-errors-count) gives the exact least worst error of a degree-bounded polynomial reporting whether the supplied count of satisfying assignments is zero. For $N=2^m$ with $m\ge1$, every degree bound $d\ge2$ permits strictly smaller error on the actual counts than on $\{0\}\cup[1,N]$. The Chebyshev polynomial is optimal on the latter domain. This leaves the cost of obtaining the count open.
+
+[§49a](paper/the-masters-tools.md#49a-when-does-the-next-value-fit) sharpens the order estimate in §49 to the exact least deficit after a terminal deletion for every $h$. The $r$th record first fits in $\lceil(\mathcal T_r(161)+23)/336\rceil$ parts. The first three sizes are 1, 155 and 49,681. The argument uses the particular family of §48.
 
 ## Two places to check a proposed shortcut
 

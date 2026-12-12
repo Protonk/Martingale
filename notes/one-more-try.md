@@ -132,3 +132,20 @@ At the other extreme, the construction for $K'$ in [§22g](../paper/the-masters-
 * Adler, Grohe and Kreutzer solved that union problem. Their general method uses an effective logical description on each bounded-treewidth class and a bound on the treewidth needed to witness nonmembership by a subgraph. They can then decide whether a proposed obstruction list omits anything. See [Definition 2.2 and Lemma 3.1](https://www.cs.ox.ac.uk/people/stephan.kreutzer/Publications/08-soda.pdf#page=5) and [Theorem 5.2](https://www.cs.ox.ac.uk/people/stephan.kreutzer/Publications/08-soda.pdf#page=9).
 
 **Question for Fable.** For ordinary SAT, does (2) imply (30u)? Equivalently, under (30s), if there is a pair as in (30v), must there be a chain of two such steps, possibly starting elsewhere? The marker example shows why a proof must use more than nesting.
+
+## What changed at the step?
+
+Fable's reply leaves the implication open. [§22y](../paper/the-masters-tools.md#22y-which-halts-must-change) counts the machines whose halting answers must change and gives Fable's test for two steps. [§22z](../paper/the-masters-tools.md#22z-when-a-step-repeats) gives the criterion for repeating a single step indefinitely.
+
+There is another way to count the proposals, suggested by Fable's compactness argument. Let $R_e(t,k)$ say that the standard machine $e$ on blank input halts at step $t$ with output $k$. For a fixed standard $s\ge1$, winning in $s$ proposals is equivalent to finding $s$ machines for which
+$$
+          B_G\vdash\bigvee_{j=1}^s\exists t,k\,
+                       \bigl(R_{e_j}(t,k)\land W(k)\bigr).
+$$
+Given a winning strategy, machine $j$ finds $z_*=(\pi_0,d)$ by the searches in §22y. It runs the strategy with the examiner always searching lengths in order for the first miss. It halts with proposal $j$ as soon as that proposal is made. In $B_G$ each unsuccessful proposal has a first miss. If all $s$ proposals failed, their first misses would contradict (1). These machines may be partial.
+
+Conversely, on a valid input $z$, simulate the list in rounds, one instruction per unfinished machine, taking simultaneous halts in list order. Propose each output in turn. After each verified miss, some machine with a working output is still to be heard from. Thus $T$ proves termination of the search for the next output on every valid history. On invalid inputs or histories return zero. This proves (1) with programs provably total in $T$.
+
+In particular there are two exact counts when a finite strategy exists. If $s$ is the minimum number of proposals, $s$ is the minimum number of machines in this disjunction, and $s-1$ is the minimum number of machines needed to detect every step by a new halt.
+
+Changing the primitive recursive miss test while preserving $W(k)$ provably in $T$ leaves the minimum unchanged. Given a verified reply for the new test, search for the first reply for the old test. The equivalence proves termination on this branch. The two first missed lengths can differ. Matching the cost of checking a reply also leaves open the question about ordinary SAT.

@@ -226,6 +226,37 @@ Choose a Rosser sentence $R_T=\forall j\,r_T(j)$ with a primitive recursive matr
 
 <!-- page break -->
 
+## 6a. What the clock keeps
+
+Can a clock keep the order of two strokes in the very parts that do the work?
+
+Let a pin at $x$ drive a slotted bar. The slot runs from $y$ to $y+1$. The bar stays put until the pin pushes one end of the slot. Start with $x=y=0$. Give the pin two successive strokes, two teeth forward and one back, in either order. Read the hand at $x$ after both. Then advance the pin one tooth and observe how far it drives the bar. [A model of backlash](https://www.mathworks.com/help/simulink/slref/backlash.html)
+$$
+ \begin{array}{c|cc|cc}
+  \text{order}&(x,y)\text{ after one}&\text{after both}&\text{after the advance}&
+              \text{travel on the advance}\\ \hline
+  +2,-1 &(2,1)&(1,1)&(2,1)&0\\
+  -1,+2 &(-1,-1)&(1,0)&(2,1)&1
+ \end{array}
+$$
+The hand reads one either way. Which end of the slot touches the pin determines whether the next stroke drives the load. **That stroke also erases the distinction.** A receiver arriving after it sees the same two positions.
+
+How much longer can the working parts keep a distinction? Achille Brocot needed a wheel driven by a pinion turning once in 23 minutes. The wheel should turn once in 191 minutes. Starting at $8:1$ and $9:1$, he adds corresponding terms to obtain $17:2$, then adds $8:1$ again to get $25:3$. At each insertion the signed remainders $23p-191q$ add too. The error in minutes for $p:q$ is $(23p-191q)/q$. [Brocot, *Calculation of Gear Trains by Approximation* (1860), translated by John G. Kirk, pp. 4–6](https://www.hsn161.com/HSN/BrocotByKirk.pdf#page=3)
+
+Keep just the denominators of the two bounding ratios. Let the clockmaker choose which end to replace at each stroke. Start at $(1,1)$ and display the sum.
+$$
+          L(a,b)=(a+b,b),\qquad R(a,b)=(a,a+b).
+$$
+Read the strokes from left to right. Both $LR$ and $RL$ give the complete display $2,3,5$. One leaves $(2,3)$ and the other $(3,2)$. Give both the stroke $L$. The displays now read **8 and 7**.
+
+The working pair retains the whole order. The larger entry was the last one changed. Subtract the smaller to undo that stroke. This recovers a unique history for every coprime positive pair, since subtraction preserves the greatest common divisor and stops at equality.
+
+With only the last sum $H$ disclosed there are therefore $\varphi(H)$ possible pairs, one for each $0<b<H$ coprime to $H$. The next $L$ distinguishes them all, since it displays $H+b$. With the whole sequence of readings disclosed after at least one stroke, exactly two histories remain. The last two readings $K,H$ give the unordered pair $\{K,H-K\}$. Interchanging left and right throughout preserves every reading. [Pairs through sum 128](../experiments/turnpike.py#L1941)
+
+For (8) start with the orders $LR$ and $RL$. Run one instruction of $C$ per round. Until a halt is detected, replace the smaller entry by the sum and report the new sum alone. The pairs remain mirror images. On detecting the halt replace the left entry in both. The sums differ at that round. No separate record of the order is needed.
+
+<!-- page break -->
+
 ## 7. Two presentations of the circuit language
 
 Fix the graph encoding of §2, rejecting malformed strings. A program specifies a language by its accepted strings. Membership of this language in $\mathsf P$ means that *some* polynomial-time machine decides it. Hartmanis and Hopcroft used a search through proofs to construct an oracle for which the relativized $\mathsf P=\mathsf{NP}$ question is independent. The same method applies here to an ordinary graph language.
@@ -2273,6 +2304,78 @@ For SAT we still ask whether (30z) implies (30u). Under (30s), if a pair as in (
 
 <!-- page break -->
 
+## 22y. Which halts must change?
+
+> *Counting*
+>
+> “Change is a thing you can count on.”
+>
+> — Miley Cyrus, “Younger Now” (2017). Written by Miley Cyrus and Oren Yoel.
+
+In §22w we arranged for a new signal at each step. Return to SAT. Can we name a machine in advance whose answer to the halting question must change when all the old clocks fail?
+
+**Proposition.** The player wins in $s$ proposals exactly when there is a list $L$ of at most $s-1$ standard machines on blank input such that
+$$
+      P\rightsquigarrow N\quad\Longrightarrow\quad
+      L\cap\bigl(\mathcal H(N)\setminus\mathcal H(P)\bigr)\ne\varnothing .
+$$
+Use the game of §22t and the steps of §22u. Given a winning strategy, search in code order for the least $G$-proof of $\sigma$ and the least $T$-proof of contradiction. Play on $z_*=(\pi_0,d)$. After each proposal $k$ try $n=0,1,\ldots$ until $M(k,n)$ holds. Give the player this first missed length $r(k)$. Machine $j$ halts on finding reply $j$, for $1\le j<s$.
+
+Suppose we get $q$ replies in $P$. Then $q<s$ and the next proposal works there. In $N$ the same two proofs are still first, the same replies are still least and the same computations give the next proposal. It fails in $N$. Thus we get at least $q+1$ replies there, still fewer than $s$. Machine $q+1$ has changed its answer.
+
+Conversely each step uses up at least one member of $L$. A halt persists, so no member can serve twice. There is no chain of $s$ steps. Apply §22u.
+
+In particular (30z) is equivalent to **one fixed halting question changing its answer at every step**. For the programs $a,b$ of (30z) the question is whether $a(z_*)$ ever misses. That clock works in every source $P$. An old miss at $n$ would leave the old exponent $b(z_*,n)$ working in $N$. In every target $N$ the first miss is beyond all the integers of $P$. A fixed fragment can now name a working clock in $N$ by verifying the two proofs, the miss and the computations and applying (30z).
+
+Replace $b(z,n)$ by $\max_{i\le n}b(z,i)$. By nesting this loses nothing. For valid $z$ on which $a(z)$ fails, the whole demand of (30z) is now the single bound
+$$
+                        k_0\le b\bigl(z,r(a(z))\bigr)
+$$
+proved in $T$. Every legal reply is at least this first missed length. When $a(z)$ works, $r(a(z))$ is undefined and there is no demand on $b$.
+
+Fable gives a test for two steps in a single countable $N\models B_G$. With $k_0$ its least working exponent, require
+$$
+        f(z_*)<k_0,\qquad h\bigl(z_*,r(f(z_*))\bigr)<k_0
+$$
+for all standard $f,h$ provably total in $T$. The first inequalities ensure the indicated lengths exist. In a chain ending at $N$ the first model computes the first proposals and the middle model supplies their first misses and computes the second proposals. All fail in $N$. Conversely these inequalities defeat any two programs on the displayed replies. Apply §22u again. The first inequalities alone characterize the existence of one step.
+
+<!-- page break -->
+
+## 22z. When a step repeats
+
+Suppose every finite list of machines can miss a change of clocks. Can we find a single step which changes no halting answer at all?
+
+**Proposition (after Fable).** The following are equivalent for the fixed $G$ of §22t.
+
+1. No fixed standard number of proposals suffices.
+2. Some $P\rightsquigarrow N$ has $\mathcal H(P)=\mathcal H(N)$.
+3. In some countable $N\models B_G$ every integer uniquely specified by a parameter-free $\Sigma^0_1$ formula of arithmetic lies below $k_0$.
+4. In some countable $N\models B_G$ there is an initial embedding of its arithmetic into itself with
+   $$
+                       j(\mathbb N^N)<k_0^N .
+   $$
+
+**From 1 to 2.** Use two sorts for the models, with a map on their integers as in §22v. Require a step and agreement on the halting of each standard machine on blank input. By §22y every finite list of agreements is possible, since a halt in $P$ persists in $N$. Compactness gives the pair. Take a countable model.
+
+**From 2 to 3.** Search pairs of integers in code order for a value and a witness to its specification. If the value exists in $N$, the machine halts there. It therefore halts in $P$. The completed computation persists, so its output is an old integer. Every old integer is below $k_0^N$.
+
+**From 3 to 4.** We can use that very $N$. We need to prescribe an upper bound on the image in the embedding theorem of §22e. [Bahrami and Enayat, Theorem 3.3](https://arxiv.org/pdf/1703.02588#page=13) give this version. See also [Bahrami, Theorem 2.3](https://arxiv.org/pdf/2204.11284#page=5).
+
+Use the arithmetic of $N$ on both sides, with distinguished elements zero and bound $k_0^N$. It satisfies PA and is nonstandard since $d$ exists and $T$ is consistent. The standard integers form a proper cut closed under exponentiation. The two standard systems agree. It remains to check, for each standard $i$ and bounded formula $\delta$, that
+$$
+          \exists x\,\delta(i,0,x)\quad\Longrightarrow\quad
+          \exists x<k_0\,\delta(i,0,x).
+$$
+If a witness exists, the least one is specified by a bounded formula. Write the numeral for $i$ into it and apply 3.
+
+**From 4 to 1.** Take copies of $N$ and use $j$ between successive arithmetics. Each image exponent fails in the next copy. This gives chains of every length by repeating the very same step. Only the arithmetics are embedded.
+
+In particular, under (30s) the second case of §22o already suffices for 3. Make the machine searching for a value wait as many steps as its output before halting. If $\mathcal H(N)=\mathcal E(N)$, that output belongs to $I_N$. If $k_0$ is outside, the entire embedded arithmetic can fit below it.
+
+For SAT we still have to decide whether exactly two proposals can be necessary. By §22y this asks whether there can be a step and yet one standard machine which first halts across **every** step.
+
+<!-- page break -->
+
 ## 23. The length of an accepting computation
 
 Work above a first-positive stage $t$. A matching $x=G_z$ of encoded length $h\ge t$ carries the transition table of a nondeterministic machine $N$ and a binary exponent $e$. Write $A_s$ for the bit which is one if some branch of $N(x)$ accepts within $s$ steps. Fix $b\ge1$ and put
@@ -3401,6 +3504,46 @@ Primes above $2N$ therefore contribute at least $N\log N-O(N)$, at most $2\log N
 
 <!-- page break -->
 
+## 38d. Which errors count?
+
+Chebyshev studied how nearly a linkage could carry a point along a straight line. His linkage in [Piessens, *Applications of Chebyshev polynomials*, pp. 193–195, Figs. 1–2](https://stewart.sdsu.edu/Career_Historic/BirthOfNA-Nov2009-document.pdf#page=207) does so approximately. The [Peaucellier–Lipkin linkage, Figs. 6–7](https://pi.math.cornell.edu/~dtaimina/MAA/MAA.htm) gives an exact straight segment. The polynomial question has an exact answer even when the least error is positive.
+
+Write $\mathcal T_d(\cos u)=\cos(du)$. For $d\ge1$ the [monic polynomial of least maximum absolute value](https://dlmf.nist.gov/18.38.i) on $[-1,1]$ is $2^{1-d}\mathcal T_d$. At $\cos(j\pi/d)$ for $0\le j\le d$ it takes the two extreme values alternately. A strictly better monic polynomial would differ from it by a polynomial of degree at most $d-1$ with at least $d$ roots.
+
+Return to the excess $\rho$ of §38. Put $N=2^m$ with $m\ge1$. A receiver gets $t=N\rho$, the number of satisfying assignments. Before seeing it he chooses a real polynomial of degree at most $d$ to report the bit $[t=0]$. Charge him the largest absolute error. Every count occurs. For each assignment to exclude, write a clause false just there.
+
+First charge for zero and **every real** $t\in[1,N]$. The least charge and an optimal polynomial are
+$$
+ E=\frac1{1+\mathcal T_d((N+1)/(N-1))},\qquad
+ p(t)=E\,\mathcal T_d\left(\frac{N+1-2t}{N-1}\right).
+$$
+The error at zero is $-E$. At the $d+1$ successive extrema starting at one it alternates from $+E$. A strict improvement would require $d+1$ roots of the difference.
+
+**On the actual counts the least charge is strictly smaller for every $d\ge2$.** The second extremum
+$$
+        t_1=1+\tfrac{N-1}{2}\bigl(1-\cos(\pi/d)\bigr)
+$$
+is missing. Put $Q_j(X)=2\mathcal T_j(X/2)$. These start at $2,X$ and satisfy $Q_{j+1}=XQ_j-Q_{j-1}$. Thus $Q_d+2$ is monic integral and vanishes at $2\cos(\pi/d)$. If $t_1$ were integral,
+$$
+          2-2\cos(\pi/d)=4(t_1-1)/(N-1)
+$$
+would be a rational algebraic integer, hence an integer. Since $N-1$ is odd it would be divisible by four. Yet it lies in $(0,2]$.
+
+At most $d+1$ counts including zero now attain the largest error. Interpolate its sign there by a polynomial of degree at most $d$. Subtract a small positive multiple. Every extreme error shrinks and the remaining finite list has slack.
+
+For $d\ge N$ interpolation gives zero error. For $d<N$ the least charge $e$ on the counts satisfies, with integer $j_i$,
+$$
+       \frac1e=1+\min_{1\le j_0<\cdots<j_d\le N}
+                  \sum_{i=0}^d\prod_{k\ne i}\frac{j_k}{|j_i-j_k|}.
+$$
+Take an optimal $q$. Bounded values at $d+1$ points bound the coefficients, giving existence by compactness. Then $1-e\le q(0)$ and interpolation bounds $q(0)$ above by $e$ times any displayed sum. The extreme errors must alternate on $d+2$ counts. Otherwise put a root between successive runs of like signs among the extremes and use the product of these linear factors, suitably signed, for the same small correction. The list starts at zero with negative error, since otherwise $q$ has at least $d+1$ roots. The remaining signs match the alternating interpolation weights at zero, giving equality.
+
+At $N=4,d=2$ the charge falls from $9/50$ to $1/6$. The polynomial $(t^2-5t+5)/6$ attains the latter, with alternating errors at $0,1,2,4$ proving optimality. [Exact calculations](../experiments/turnpike.py#L1973) · [Paturi on approximate degree, pp. 468–469](https://cseweb.ucsd.edu/~paturi/myPapers/pubs/Paturi_1992_stoc.pdf#page=1)
+
+The count was supplied to the receiver. We have charged nothing for obtaining it from the clauses.
+
+<!-- page break -->
+
 ## 39. The two runs on the same restriction
 
 > *Before the witness*
@@ -3708,6 +3851,45 @@ $$
 Completing one edge to a full pentagon gains $\sqrt5-2>\epsilon_s$. Each deletion now costs $\sqrt5-2$ or one. The set is terminal and deletion from any full pentagon gives deficit $\epsilon_s$.
 
 The sizes $s_r=F_{12r}/144$ begin $1,322,103683$ and satisfy $s_{r+1}=322s_r-s_{r-1}$, with $s_0=0$. For the largest $s_r\le h$, adjoin $h-s_r$ whole clique parts. Each adds 42 to both score and cutoff and loses one upon deletion. Terminality persists and $h<322s_r$. At every size the least deficit after a terminal deletion is therefore $\Theta(1/h)=\Theta(n^{-1/2})$. [Pell denominators, A001076](https://oeis.org/A001076) · [A253368](https://oeis.org/A253368)
+
+Return to Brocot's wheel in §6a. Adding $(191,23)$ to $(83,10)$ repeatedly keeps $23p-191q=-1$. Thus the entry after $1802:217$ in [Table 8, p. 7](https://www.hsn161.com/HSN/BrocotByKirk.pdf#page=6) should read $1993:240$. The printed $1883:240$ gives $-2531$. Brocot wants to know which products can be factored into wheels and pinions that fit. How many parts do we really need for the second Pell value?
+
+<!-- page break -->
+
+## 49a. When does the next value fit?
+
+In [Brocot's train for Mercury, pp. 9–10, note 21](https://www.hsn161.com/HSN/BrocotByKirk.pdf#page=8), $5718/65$ is closer to $87.96926$ than his chosen $22960/261$. Try a limit of sixty teeth per gear. The reduced numerator $5718=6\cdot953$ requires a prime too large for any wheel. The other ratio fits, with Kirk's adjustment to the pinions,
+$$
+                 \frac{22960}{261}=\frac{40\cdot56\cdot41}{6\cdot6\cdot29}.
+$$
+Our second value fits in **155 parts**. Section 49 used 322.
+
+**Proposition.** Write $x_r+8c_r\sqrt5=(161+72\sqrt5)^r$, so $c_r=9s_r$. For $r\ge1$ put
+$$
+         h_r=\left\lceil\frac{x_r+23}{336}\right\rceil,\qquad
+         (h_1,h_2,h_3)=(1,155,49681).
+$$
+For $h_r\le h<h_{r+1}$ the least deficit $\tau_h-\lambda(J-v)$ over all terminal $J$ and $v\in J$ is exactly $(x_r-8c_r\sqrt5)/8$.
+
+**Fitting the value.** At $h=h_r$ put $c_r+1$ full pentagons in the $20h$ places and supply an integer contribution
+$$
+                    a=42h-(x_r+23)/8,\qquad 0\le a\le41 .
+$$
+At $h=1$ use the nine edges and singleton of §49. Thereafter $c_r<42h/\sqrt5<19h$, leaving at least $h\ge155$ places for singletons. At $h=155$ take 2,899 full pentagons and 27 singletons. Deleting from a full pentagon gives $a+2+c_r\sqrt5$ as required. The deficit is less than $\sqrt5-2$, the least deletion cost, so the set is terminal. Pad by whole clique parts as before.
+
+**Excluding a better value.** In a terminal set each occupied part uses only one side, since a vertex on the weaker side could be deleted. No duplicate or isolate survives. A partly occupied pentagon must be an edge or a singleton, since anything more can be reduced without loss. With no full pentagon the deficit is at least $1/8$. Otherwise the cheapest deletion is from a full one. It leaves value $a+2+c\sqrt5$ with $a,c\ge0$. Put $X=336h-23-8a$, so the deficit is $(X-8c\sqrt5)/8$.
+
+Suppose $0<X-8c\sqrt5<x_r-8c_r\sqrt5$. Divide out the known unit by writing
+$$
+          Y+8D\sqrt5=(X+8c\sqrt5)(x_r-8c_r\sqrt5).
+$$
+Here $Y,D$ are integers and $Y$ is odd. The product is positive and its conjugate $Y-8D\sqrt5$ lies strictly between zero and one. Thus $D\ge1$. For $1\le D\le8$ we have $18D-1<8D\sqrt5<18D$, so the only possible $Y$ is even. Hence $D\ge9$ and $Y\ge161$. Multiplying back gives
+$$
+     336h-23\ge X=x_rY+320c_r D\ge161x_r+2880c_r=x_{r+1},
+$$
+contrary to $h<h_{r+1}$.
+
+The integers $x_r$ are precisely $\mathcal T_r(161)$ of §38d. Both sequences start at $1,161$ and obey $x_{r+1}=322x_r-x_{r-1}$. [The first million counts](../experiments/turnpike.py#L2000)
 
 We compare the probabilities of marking a clique vertex and a pentagon vertex. Include each label independently in $R$ with probability $p=1/1024$. If $b(R)=0$, mark nothing. Otherwise use a uniform random priority order to delete vertices from $R$ until the remaining set $J$ satisfies (52). Mark every member of $J$. For each $x\in V(G)\setminus J$, including $x\notin R$, mark it if
 $$
