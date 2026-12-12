@@ -14,7 +14,15 @@ $$
 
 Each would give one half of independence under consistency. A fixed finite fragment $F$ suffices to verify individual traces. By [(30)](paper/the-masters-tools.md#22-a-refutation-and-its-first-stage), $E_+$ is equivalent in $T$ to a refutation of $F+\theta$. Given such a refutation and **any** polynomially clocked SAT searcher, can $T$ prove that the search for a satisfiable formula the searcher misses terminates? A refutation can yield a proof of failure without supplying a failure.
 
-## Next question
+## The question now with Fable
+
+Keep the first-positive stage $t$ of [§22s](paper/the-masters-tools.md#22s-how-many-candidates-survive) and use that very integer as the exponent of the fixed Levin search. Can we prove
+$$
+             T\vdash\forall t\,\bigl(e_+(t)\to\exists n\,M(t,n)\bigr)?
+$$
+By nesting this would defeat every exponent through $t$. Under consistency, $T+E_+$ is consistent by (11b) and its first stage exceeds every standard integer. A positive answer would therefore exclude a $T$-proof of $W(\bar k)$ for any standard $k$. Larger exponents in the model would still have to be handled for the first line of (25). A negative answer gives a model of $T$ with $e_+(t)$ and $W(t)$, hence $T\nvdash\neg\sigma$.
+
+## The fixed fragment question
 
 Work in $S=T+\neg C$. Does some **fixed** sufficiently strong finite fragment $G$ of $T$ satisfy
 

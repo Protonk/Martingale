@@ -442,6 +442,14 @@ Use (15) for two programs, each halting exactly when the first proof found has i
 
 ## 12. Two cycle covers
 
+> *Coordination*
+>
+> “The parties to the bargain are determined not by an organization chart\
+> but by the character of the issues at hand.”
+>
+> — Donald Chisholm, *Coordination Without Hierarchy: Informal Structures*\
+> *in Multiorganizational Systems* (University of California Press, 1989), [p. 12](https://publishing.cdlib.org/ucpressebooks/public/book/coordination-without-hierarchy-informal-structures-in-multiorganizational-systems.html#:~:text=The%20parties%20to%20the%20bargain,issues%20at%20hand).
+
 Claude's proof of Valiant's conjecture uses a tensor for which the rank across a cut is known exactly. A wire carrying $q$ symbols has matrix $I_q$ when read from its two ends. Two crossing wires have full rank across either cut separating their respective ends. The proof splits their product into terms whose ranks can be small on different cuts. Its §2.5 supplies a test for carrying this operation to Boolean inputs. The polynomial $x^2-x$ vanishes at both possible inputs, although its degree-one part is $-x$. Taking a homogeneous part therefore depends on which polynomial represents the Boolean function. [Claude, §§2.2 and 2.5, Proposition B.2](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/vp-vnp/paper.pdf)
 
 OpenAI's 23 November proof asks whether a fixed tensor identity can strictly shorten the wires between specified terminals. Without such an identity it obtains a lower bound from cuts. Given one, it uses the saving to replay a purported small circuit inside the computation whose coefficient the circuit is to obtain. The replay adds one to that coefficient. For an existence question the corresponding operation is $b\mapsto 1\lor b$, which has the fixed point $1$. A Boolean diagonal can use negation. A polynomial-time map $g$ with $G\in L_p\leftrightarrow g(G)\notin L_p$ exists precisely when $\mathsf{NP}=\mathsf{coNP}$, by the completeness in (3). [OpenAI, §§1–3 and 6](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf)
