@@ -1,0 +1,173 @@
+[
+  {
+    "title": "The Watched Pot",
+    "file": "references/papers/the-watched-pot.pdf",
+    "sha256": "9e9b2fe4a0a53bdd7dbae92c3e25e17f4035910e5ab87d6cd1a4ba709feaa225"
+  },
+  {
+    "title": "One Silent Gate",
+    "file": "references/papers/one-silent-gate.pdf",
+    "sha256": "3f20c9226ad6789467e4b46105d5056a2eed93aebe5da1d7a23d01429fea5086"
+  },
+  {
+    "title": "Would An Alien Count in Tens?",
+    "file": "references/papers/would-an-alien-count-in-tens.pdf",
+    "sha256": "207807eb18e45a21bf39bd3115c3b2d963b8d1e4b1f0e3966438efc6f06d8c71"
+  },
+  {
+    "title": "It hath no bottom",
+    "file": "references/papers/it-hath-no-bottom.pdf",
+    "sha256": "bc281a2901f1a71400d54019520f4390402349ab6158405afddfa2cb0ef46f4b"
+  },
+  {
+    "title": "How Far Must We Go to Report a Return?",
+    "file": "references/papers/report-a-return.md",
+    "sha256": "3a2a2c43a256032abe7210919c6ceabeb55b4a56b2b340bef73ae45fd0721711"
+  },
+  {
+    "title": "Landfall (single paper)",
+    "file": "references/papers/landfall.pdf",
+    "sha256": "529d77adc0a0bf88a4257c06e763bc9544ee07f6dea5382514ea99693500b6e8",
+    "source": "https://adampunk.com/documents/landfall.pdf"
+  },
+  {
+    "title": "Landfall (collected papers)",
+    "source": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf",
+    "sha256": "5d88bafe21a27b104e1a6344298ac9e6d31bbe2526d4b87853cab0f60353cd50"
+  },
+  {
+    "title": "What a Return Remembers",
+    "source": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md",
+    "sha256": "a6e5fecb0ed87ccb862dd9e03274a9fc40ab4bf093fa0c1f11257ea8bbcf3794"
+  },
+  {
+    "title": "There and Back Again",
+    "source": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md",
+    "sha256": "33b1e65530c742dc641c3b27875bae8056fd31df2c5e62bde3dcabd50e1db6d3"
+  },
+  {
+    "title": "What can Dido take home?",
+    "source": "https://raw.githubusercontent.com/Protonk/swirl/3c9f6105b74e753f82a7c1c23510ac1719b11fb7/NOTEBOOK.md",
+    "sha256": "93b041d56491eec1563434f4705d1c6096f979ddfcdb262355557baef1cda63b"
+  },
+  {
+    "title": "Pseudo-Chebyshev nodes",
+    "source": "https://raw.githubusercontent.com/Protonk/wedoincircles/6a215d98692fc066fc6683216d93f06f3f2a497a/corners/PSEUDO-CHEBYSHEV-NODES.md",
+    "sha256": "44acd3f2a58ce9ba3870cd99ba3ccb443b07619ab7e1ebd26f118f9756c69102"
+  },
+  {
+    "title": "The Schönhage–Strassen calculation",
+    "source": "https://raw.githubusercontent.com/Protonk/wedoincircles/6a215d98692fc066fc6683216d93f06f3f2a497a/fft/SCHOENHAGE-STRASSEN-COCYCLE-TRANSLATION.md",
+    "sha256": "9b516acdb0adde9748a37c01abba2114da3bf2d303f938a0b1b1560bc265d3eb"
+  },
+  {
+    "title": "The thick sweep",
+    "source": "https://raw.githubusercontent.com/Protonk/wedoincircles/6a215d98692fc066fc6683216d93f06f3f2a497a/n-gons/counting/THICK-SWEEP.md",
+    "sha256": "a4162b087d366ee2c411c1d12713e70123a4a74bc565d61edf529061b7bc4c9f"
+  },
+  {
+    "title": "Polygon count",
+    "source": "https://raw.githubusercontent.com/Protonk/wedoincircles/6a215d98692fc066fc6683216d93f06f3f2a497a/n-gons/counting/verify_psi_fracture.py",
+    "sha256": "4a3ed78948089e6921e7722c145b5b5d2bb2b49a023e4b2e693d808dc84e0ec9"
+  },
+  {
+    "title": "Affine and logarithmic observations",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/31a38737133c3ce5a435378deafdaae31af81e7e/notes/affine-and-logarithmic.md",
+    "sha256": "5d9f7d0188c6a63fb34dab86bd61843dffaa3746e04a0475cc8d4f9dbc9d96ad"
+  },
+  {
+    "title": "Closed diagrams",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/notes/closed-diagrams.md",
+    "sha256": "1c240b0c4347aba1360843ba3f533becc41ce52c9859b83fa52fb384b6073a02"
+  },
+  {
+    "title": "Back Where?",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf",
+    "sha256": "83a1398b1507ef7b472f925baa9465c582bbf547ab29087f4b530d53b4e12f06"
+  },
+  {
+    "title": "VP and VNP (Anthropic)",
+    "source": "https://raw.githubusercontent.com/anthropics/formal-math/6bb031d7ecd6f25331359cd20e5d4333f389da9b/vp-vnp/paper.pdf",
+    "sha256": "882f5eefb1e067cc8c99ddfe660c10d1d67f9fcee7b69364bd0bab06c0c1f97c"
+  },
+  {
+    "title": "VP and VNP (OpenAI)",
+    "source": "https://raw.githubusercontent.com/openai/math/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/VP-and-VNP-are-different-November-23-2026/paper.pdf",
+    "sha256": "a5c07d8591d5d5cd93620c429e4ba4f9e86cf0ff5b6c3a5f213d36edcd94e811"
+  },
+  {
+    "file": "scripts/reading_copy.py",
+    "source": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/reading_copy.py",
+    "sha256": "61d446398d62e1c4183cc5798e50bbcf365a8bf1e986b7b0c9a96f50eed3cffe"
+  },
+  {
+    "file": "formal/Widdershins/Closure.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Closure.lean",
+    "sha256": "a7f666cd1c365e6095935c21bd315b8b9700a1fcc1335590ae4c9ecaca6d87ab"
+  },
+  {
+    "file": "formal/Widdershins/Completion.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Completion.lean",
+    "sha256": "8d824c0e76056c74feed1638ef5f9e6534df90e11c9d9bc2c1769688d21ba225"
+  },
+  {
+    "file": "formal/Widdershins/CreditSession.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/CreditSession.lean",
+    "sha256": "4e8ed72c453815cab6d7ad26303acd381faa9620324a155631f497ee896bf5a0"
+  },
+  {
+    "file": "formal/Widdershins/Dial.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Dial.lean",
+    "sha256": "4921f11e31309655680a7cc81de1bf7f2a18aeb06b6bb93eac9fd89954fad9b4"
+  },
+  {
+    "file": "formal/Widdershins/Grid.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Grid.lean",
+    "sha256": "c7bdf815ce4a2c9395015d36360c93d6db40075be0bd44b1be3f60d6e9aace0b"
+  },
+  {
+    "file": "formal/Widdershins/HarmonicCells.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/HarmonicCells.lean",
+    "sha256": "874b54db575113e32d7b6e5192e5ca96053e49f130681936c8f4f450a860a8b8"
+  },
+  {
+    "file": "formal/Widdershins/HarmonicHome.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/HarmonicHome.lean",
+    "sha256": "723da5fdad46b5e22fabee78b5d369acec95399b6e77ef882054c38f58783759"
+  },
+  {
+    "file": "formal/Widdershins/HarmonicSession.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/HarmonicSession.lean",
+    "sha256": "78108cf0423596c61e0588fb851eeb2930378a8a8275fdbc380620904c7d6dfb"
+  },
+  {
+    "file": "formal/Widdershins/HarmonicWire.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/HarmonicWire.lean",
+    "sha256": "80190d6a21794aeb9882ddf9b457483b6c600d350784f3bcb721106e25fcd551"
+  },
+  {
+    "file": "formal/Widdershins/Home.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Home.lean",
+    "sha256": "98db05080e7e931d899c1f5a4c9ae833b16c48ecc1f1730bbfde67b90936323a"
+  },
+  {
+    "file": "formal/Widdershins/ReciprocalBlock.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/ReciprocalBlock.lean",
+    "sha256": "579b218451989fe529891f20ff0fd32ecfa10c1a8ce74a2056013264888f64fd"
+  },
+  {
+    "file": "formal/Widdershins/Spokes.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Spokes.lean",
+    "sha256": "31ccbe2462151cef2a25066e3b74ef9b936922ba59dc30d368b52b7b6fe17c1f"
+  },
+  {
+    "file": "formal/Widdershins/Tiles.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Tiles.lean",
+    "sha256": "de87da1783de22c96e006276548138fa0987e5754ace5ddf9987d0c1a6535b0d"
+  },
+  {
+    "file": "formal/Widdershins/Wheel.lean",
+    "source": "https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/formal/Widdershins/Wheel.lean",
+    "sha256": "0d78008b7b1fc1651a83133f586eab6ca27083904ecd1ac769278057f23fad20"
+  }
+]

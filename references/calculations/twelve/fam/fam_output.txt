@@ -1,0 +1,102 @@
+### final_n10.txt  (./fam 10 2)
+n=10: single-arc structures=119, with admissible X=9, passing the pair-count condition=1; (D,X) built=56
+   opposite Hamiltonicity=12; of those, successively: same rook polynomial=0, also for every named single deletion=0, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   regardless of Hamiltonicity, successively: same rook polynomial=32, also for every named single deletion=0, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):
+   of the pairs equal for all |S|<=2: D' isomorphic to D=0, to the converse of D=0, to neither=0
+
+### final_n11.txt  (./fam 11 2)
+n=11: single-arc structures=119, with admissible X=9, passing the pair-count condition=1; (D,X) built=256
+   opposite Hamiltonicity=32; of those, successively: same rook polynomial=16, also for every named single deletion=0, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   regardless of Hamiltonicity, successively: same rook polynomial=96, also for every named single deletion=0, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):
+   of the pairs equal for all |S|<=2: D' isomorphic to D=0, to the converse of D=0, to neither=0
+
+### final_n12.txt  (./fam 12 2)
+n=12: single-arc structures=363, with admissible X=134, passing the pair-count condition=13; (D,X) built=5838
+   opposite Hamiltonicity=1278; of those, successively: same rook polynomial=104, also for every named single deletion=0, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   regardless of Hamiltonicity, successively: same rook polynomial=3362, also for every named single deletion=1344, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):  1: 280/0/0  2: 632/0/0  3: 288/0/0  4: 144/0/0
+   of the pairs equal for all |S|<=2: D' isomorphic to D=0, to the converse of D=0, to neither=0
+
+### final_n13.txt  (./fam 13 2)
+n=13: single-arc structures=363, with admissible X=134, passing the pair-count condition=13; (D,X) built=31330
+   opposite Hamiltonicity=5566; of those, successively: same rook polynomial=1824, also for every named single deletion=32, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 30 of the 78 named pairs differ, in 32 tested pairs; one of them, ham=1 ham'=0: D: 0>2,4 1>6,9 2>5,3 3>6,0 4>12,5 5>2,0 6>3,7 7>9,8 8>10,1 9>7,10 10>8,11 11>12,1 12>4,11 | D': 0>3,5 1>6,9 2>5,0 3>6,2 4>12,0 5>2,4 6>3,7 7>9,8 8>10,1 9>7,10 10>8,11 11>12,1 12>4,11
+   regardless of Hamiltonicity, successively: same rook polynomial=18342, also for every named single deletion=5032, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):  1: 1696/0/0  2: 2096/0/0  3: 792/0/0  4: 448/0/0
+   of the pairs equal for all |S|<=2: D' isomorphic to D=0, to the converse of D=0, to neither=0
+
+### final_n14.txt  (./fam 14 2)
+n=14: single-arc structures=958, with admissible X=848, passing the pair-count condition=91; (D,X) built=452053
+   opposite Hamiltonicity=109160; of those, successively: same rook polynomial=15786, also for every named single deletion=34, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 9 of the 91 named pairs differ, in 8 tested pairs; one of them, ham=1 ham'=0: D: 0>2,5 1>8,11 2>6,3 3>7,4 4>8,0 5>13,6 6>2,7 7>3,0 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>5,1 | D': 0>4,7 1>8,11 2>6,0 3>7,2 4>8,3 5>13,0 6>2,5 7>3,6 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>5,1
+   regardless of Hamiltonicity, successively: same rook polynomial=224549, also for every named single deletion=65733, all |S|<=2 through sets of size 2=160, through size 4=160, all |S|<=2 in full=160
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):  1: 18329/0/0  2: 30728/64/64  3: 11928/0/0  4: 4648/96/96  5: 96/0/0  6: 4/0/0
+   of the pairs equal for all |S|<=2: D' isomorphic to D=160, to the converse of D=160, to neither=0
+
+### final_n15.txt  (./fam 15 2)
+n=15: single-arc structures=958, with admissible X=848, passing the pair-count condition=91; (D,X) built=2656191
+   opposite Hamiltonicity=490892; of those, successively: same rook polynomial=80408, also for every named single deletion=1604, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 9 of the 105 named pairs differ, in 16 tested pairs; one of them, ham=1 ham'=0: D: 0>2,5 1>8,11 2>6,3 3>7,4 4>8,0 5>14,6 6>2,7 7>3,0 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>14,1 14>5,13 | D': 0>4,7 1>8,11 2>6,0 3>7,2 4>8,3 5>14,0 6>2,5 7>3,6 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>14,1 14>5,13
+   regardless of Hamiltonicity, successively: same rook polynomial=1252053, also for every named single deletion=307531, all |S|<=2 through sets of size 2=256, through size 4=256, all |S|<=2 in full=256
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):  1: 105803/0/0  2: 138608/192/192  3: 45288/0/0  4: 17144/64/64  5: 672/0/0  6: 16/0/0
+   of the pairs equal for all |S|<=2: D' isomorphic to D=256, to the converse of D=256, to neither=0
+
+### final_n16_p0.txt  (./fam 16 2, run in two halves with PART)
+n=16: single-arc structures=2283, with admissible X=1882, passing the pair-count condition=231; (D,X) built=15580960
+   opposite Hamiltonicity=3387780; of those, successively: same rook polynomial=470918, also for every named single deletion=1712, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 11 of the 120 named pairs differ, in 20 tested pairs; one of them, ham=1 ham'=0: D: 0>2,5 1>8,10 2>6,3 3>7,4 4>14,0 5>15,6 6>2,7 7>3,0 8>12,9 9>11,1 10>14,11 11>9,12 12>8,13 13>15,1 14>4,10 15>5,13 | D': 0>4,7 1>8,10 2>6,0 3>7,2 4>14,3 5>15,0 6>2,5 7>3,6 8>12,9 9>11,1 10>14,11 11>9,12 12>8,13 13>15,1 14>4,10 15>5,13
+   regardless of Hamiltonicity, successively: same rook polynomial=6098422, also for every named single deletion=1401690, all |S|<=2 through sets of size 2=864, through size 4=864, all |S|<=2 in full=864
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):  1: 410616/0/0  2: 672530/512/512  3: 222276/0/0  4: 90196/352/352  5: 4824/0/0  6: 1248/0/0
+   of the pairs equal for all |S|<=2: D' isomorphic to D=864, to the converse of D=864, to neither=0
+
+### final_n16_p1.txt  (./fam 16 2, run in two halves with PART)
+n=16: single-arc structures=2283, with admissible X=1812, passing the pair-count condition=214; (D,X) built=14408728
+   opposite Hamiltonicity=3113414; of those, successively: same rook polynomial=415410, also for every named single deletion=1874, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 9 of the 120 named pairs differ, in 24 tested pairs; one of them, ham=1 ham'=0: D: 0>2,5 1>8,11 2>6,3 3>7,4 4>8,0 5>14,6 6>2,7 7>3,0 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>15,1 14>5,15 15>14,13 | D': 0>4,7 1>8,11 2>6,0 3>7,2 4>8,3 5>14,0 6>2,5 7>3,6 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>15,1 14>5,15 15>14,13
+   regardless of Hamiltonicity, successively: same rook polynomial=5664752, also for every named single deletion=1307656, all |S|<=2 through sets of size 2=192, through size 4=192, all |S|<=2 in full=192
+   by number of bidirected paths joining X to Y (rook polynomials of D and all D-v equal / through sets of size 2 / all |S|<=2 in full):  1: 399090/0/0  2: 610794/192/192  3: 218376/0/0  4: 75628/0/0  5: 2872/0/0  6: 896/0/0
+   of the pairs equal for all |S|<=2: D' isomorphic to D=192, to the converse of D=192, to neither=0
+
+### fam_n17_p0.txt  (./fam 17 0, run in two halves with PART)
+n=17: single-arc structures=2283, with admissible X=1882, passing the pair-count condition=231; (D,X) built=97415747
+   opposite Hamiltonicity=16260434; of those, successively: same rook polynomial=2288970, also for every named single deletion=20618, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 11 of the 136 named pairs differ, in 8 tested pairs; one of them, ham=1 ham'=0: D: 0>2,5 1>8,11 2>6,3 3>7,4 4>11,0 5>15,6 6>2,7 7>3,0 8>14,9 9>16,10 10>12,1 11>4,12 12>10,13 13>16,14 14>8,15 15>5,1 16>9,13 | D': 0>4,7 1>8,11 2>6,0 3>7,2 4>11,3 5>15,0 6>2,5 7>3,6 8>14,9 9>16,10 10>12,1 11>4,12 12>10,13 13>16,14 14>8,15 15>5,1 16>9,13
+
+### fam_n17_p1.txt  (./fam 17 0, run in two halves with PART)
+n=17: single-arc structures=2283, with admissible X=1812, passing the pair-count condition=214; (D,X) built=89345117
+   opposite Hamiltonicity=14933506; of those, successively: same rook polynomial=2163470, also for every named single deletion=23618, all |S|<=2 through sets of size 2=0, through size 4=0, all |S|<=2 in full=0
+   nearest misses with opposite Hamiltonicity (rook polynomials of D and every D-v equal): 9 of the 136 named pairs differ, in 32 tested pairs; one of them, ham=1 ham'=0: D: 0>2,5 1>8,11 2>6,3 3>7,4 4>8,0 5>14,6 6>2,7 7>3,0 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>16,1 14>5,15 15>14,16 16>15,13 | D': 0>4,7 1>8,11 2>6,0 3>7,2 4>8,3 5>14,0 6>2,5 7>3,6 8>4,9 9>11,10 10>12,1 11>9,12 12>10,13 13>16,1 14>5,15 15>14,16 16>15,13
+
+### outside check, check_family.py at n = 10, 11, 12
+n=10 census: 2442 classes in the family
+   unchanged pair counts: 28 (class, X) pairs in 14 classes; opposite Hamiltonicity in 8
+   unchanged rook polynomials, |S|<=1: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   unchanged rook polynomials, |S|<=2: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   unchanged R_(D-S), |S|<=2: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   rook recurrence against direct count on 5 random deletions: agree
+   fam.c dump: 56 tested pairs (56 distinct); rechecked here (family, X admissible, pair counts, both Hamiltonicity flags, stage reached): 56 agree, 0 disagree
+   classes reaching 'pair counts': census 14, fam.c 14, identical sets: True
+   classes reaching 'rook polynomials, |S|<=1': census 0, fam.c 0, identical sets: True
+   classes reaching 'rook polynomials, |S|<=2': census 0, fam.c 0, identical sets: True
+n=11 census: 9241 classes in the family
+   unchanged pair counts: 80 (class, X) pairs in 40 classes; opposite Hamiltonicity in 12
+   unchanged rook polynomials, |S|<=1: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   unchanged rook polynomials, |S|<=2: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   unchanged R_(D-S), |S|<=2: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   rook recurrence against direct count on 12 random deletions: agree
+   fam.c dump: 256 tested pairs (256 distinct); rechecked here (family, X admissible, pair counts, both Hamiltonicity flags, stage reached): 256 agree, 0 disagree
+   classes reaching 'pair counts': census 40, fam.c 40, identical sets: True
+   classes reaching 'rook polynomials, |S|<=1': census 0, fam.c 0, identical sets: True
+   classes reaching 'rook polynomials, |S|<=2': census 0, fam.c 0, identical sets: True
+n=12 census: 58767 classes in the family
+   unchanged pair counts: 1600 (class, X) pairs in 800 classes; opposite Hamiltonicity in 548
+   unchanged rook polynomials, |S|<=1: 144 (class, X) pairs in 72 classes; opposite Hamiltonicity in 0
+   unchanged rook polynomials, |S|<=2: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   unchanged R_(D-S), |S|<=2: 0 (class, X) pairs in 0 classes; opposite Hamiltonicity in 0
+   rook recurrence against direct count on 302 random deletions: agree
+   fam.c dump: 5838 tested pairs (5838 distinct); rechecked here (family, X admissible, pair counts, both Hamiltonicity flags, stage reached): 5838 agree, 0 disagree
+   classes reaching 'pair counts': census 800, fam.c 800, identical sets: True
+   classes reaching 'rook polynomials, |S|<=1': census 72, fam.c 72, identical sets: True
+   classes reaching 'rook polynomials, |S|<=2': census 0, fam.c 0, identical sets: True

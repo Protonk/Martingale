@@ -1,0 +1,1564 @@
+import Widdershins.Dial
+
+namespace MastersTools
+
+open Widdershins.Dial
+
+/-- The delivered events for one restoring lap from mark 3 or 4. -/
+def dialFrame (enabled secret : Bool) :=
+  let card := if enabled then atEight else first
+  let mark : Setting := if secret then 4 else 3
+  (expand (report card mark)).flatten
+
+theorem dial_frame (enabled : Bool) :
+    dialFrame enabled false = dialFrame enabled true ↔ enabled = false := by
+  cases enabled <;> decide +kernel
+
+/-- Reordering the three excesses puts the tick on different payments. -/
+theorem reordered_triangle : ∃ card : Card, card.credits = [6, 2, 4] ∧
+    report card 3 = (2, false) ∧ report card 4 = (1, true) := by
+  exact ⟨⟨4, 6, by decide, by decide⟩, by decide +kernel⟩
+
+theorem delivered_lap (enabled secret : Bool)
+    (run : Widdershins.Continuation.Requests j (phase (if secret then 4 else 3))
+      (if enabled then atEight else first).orders log k f) :
+    (log.map Widdershins.Wheel.enriched).flatten = dialFrame enabled secret ∧
+      f = phase (if secret then 4 else 3) := by
+  obtain ⟨words, _, restored⟩ := request_lap _ _ run
+  exact ⟨congrArg List.flatten words, restored⟩
+
+theorem same_twelve_dial_stroke (j : ℕ) : (2 * j) % 12 = (14 * j) % 12 := by
+  omega
+
+/-- Pairwise coincidences in the order AB, BC, AC, followed by the optional
+seven-dial reading taken on the very same stroke. Later strokes multiply by 1. -/
+def swirlFrame (enabled secret : Bool) :=
+  let m : ℕ := if secret then 14 else 2
+  let b := (3 * m) % 12
+  let c := m % 12
+  ((decide (0 = b), decide (b = c), decide (0 = c)),
+   if enabled then some (decide (m % 7 = 0)) else none)
+
+theorem swirl_frame (enabled : Bool) :
+    swirlFrame enabled false = swirlFrame enabled true ↔ enabled = false := by
+  cases enabled <;> decide +kernel
+
+def recordThrough {α : Type} (frame : Bool → Bool → α) (enabled : ℕ → Bool)
+    (secret : Bool) (n : ℕ) : Fin n → α :=
+  fun i => frame (enabled i.val) secret
+
+theorem distinct_records_iff {α : Type} (frame : Bool → Bool → α)
+    (detect : ∀ b, frame b false = frame b true ↔ b = false) (enabled : ℕ → Bool) :
+    (∃ n, recordThrough frame enabled false n ≠ recordThrough frame enabled true n) ↔
+      ∃ i, enabled i = true := by
+  constructor
+  · rintro ⟨n, different⟩
+    by_contra never
+    apply different
+    funext i
+    apply (detect _).2
+    cases h : enabled i.val with
+    | false => rfl
+    | true => exact False.elim (never ⟨i.val, h⟩)
+  · rintro ⟨i, on⟩
+    refine ⟨i + 1, fun equal => ?_⟩
+    have entry := congrFun equal ⟨i, Nat.lt_succ_self i⟩
+    change frame (enabled i) false = frame (enabled i) true at entry
+    have off := (detect _).1 entry
+    simp [on] at off
+
+/-- A decoder has just the finite record at its disposal. -/
+theorem finite_decoder_iff {α : Type} [DecidableEq α] (frame : Bool → Bool → α)
+    (detect : ∀ b, frame b false = frame b true ↔ b = false) (enabled : ℕ → Bool) :
+    (∃ n, ∃ read : (Fin n → α) → Bool,
+      read (recordThrough frame enabled false n) = false ∧
+      read (recordThrough frame enabled true n) = true) ↔ ∃ i, enabled i = true := by
+  rw [← distinct_records_iff frame detect enabled]
+  constructor
+  · rintro ⟨n, read, low, high⟩
+    refine ⟨n, fun equal => ?_⟩
+    rw [equal, high] at low
+    contradiction
+  · rintro ⟨n, different⟩
+    refine ⟨n, fun record => decide (record = recordThrough frame enabled true n), ?_⟩
+    simp [different]
+
+/-- At stage i the enumeration may emit a proof of either sign. The first
+sign found in n steps determines the branch on inputs of length n. -/
+def firstSign (scan : ℕ → Option Bool) : ℕ → Option Bool
+  | 0 => none
+  | n + 1 =>
+    match firstSign scan n with
+    | some sign => some sign
+    | none => scan n
+
+theorem firstSign_none (scan : ℕ → Option Bool) (n : ℕ) :
+    firstSign scan n = none ↔ ∀ i < n, scan i = none := by
+  induction n with
+  | zero => simp [firstSign]
+  | succ n ih =>
+    have step : firstSign scan (n + 1) = none ↔ firstSign scan n = none ∧ scan n = none := by
+      cases h : firstSign scan n <;> simp [firstSign, h]
+    rw [step, ih]
+    constructor
+    · rintro ⟨before, last⟩ i hi
+      rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with earlier | rfl
+      · exact before i earlier
+      · exact last
+    · intro before
+      exact ⟨fun i hi => before i (Nat.lt_succ_of_lt hi), before n (Nat.lt_succ_self n)⟩
+
+def answer {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (ordinary hard : X → Bool) (x : X) : Bool :=
+  match firstSign scan (size x) with
+  | none => ordinary x
+  | some true => hard x
+  | some false => false
+
+theorem firstSign_later {scan : ℕ → Option Bool} {t n : ℕ} {sign : Bool}
+    (found : firstSign scan t = some sign) (later : t ≤ n) : firstSign scan n = some sign := by
+  have persists (k : ℕ) : firstSign scan (t + k) = some sign := by
+    induction k with
+    | zero => simpa using found
+    | succ k ih => simp [firstSign, ih]
+  obtain ⟨k, length⟩ := Nat.exists_eq_add_of_le later
+  exact length ▸ persists k
+
+theorem answer_after {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (ordinary hard : X → Bool) (x : X) {t : ℕ} {sign : Bool}
+    (found : firstSign scan t = some sign) (later : t ≤ size x) :
+    answer scan size ordinary hard x = (if sign then hard x else false) := by
+  have chosen := firstSign_later found later
+  cases sign <;> simp [answer, chosen]
+
+/-- Edgeless graphs in §8 give the arbitrarily large inputs in the hypothesis. -/
+theorem uniform_agreement_iff {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (ordinary hard : X → Bool)
+    (markers : ∀ t, ∃ x, t < size x ∧ ordinary x = true ∧ hard x = false) :
+    (∀ x, answer scan size ordinary hard x = ordinary x) ↔ ∀ i, scan i = none := by
+  constructor
+  · intro agree i
+    obtain ⟨x, large, yes, no⟩ := markers i
+    have h := agree x
+    cases e : firstSign scan (size x) with
+    | none => exact (firstSign_none scan (size x)).1 e i large
+    | some sign => cases sign <;> simp [answer, e, yes, no] at h
+  · intro never x
+    have h := (firstSign_none scan (size x)).2 (fun i _ => never i)
+    simp [answer, h]
+
+/-- The half-open interval of fractional digit positions occupied by one
+transposition in (12). Positions on the tape start at one. -/
+def levelStart (d : ℕ) := (d + 1) * 2 ^ d + 2
+def blockStart (d : ℕ) := levelStart d + d + 1
+def blockPast (d : ℕ) := levelStart d + 2 * d + 4
+
+theorem block_width (d : ℕ) : blockPast d = blockStart d + (d + 3) := by
+  unfold blockPast blockStart
+  omega
+
+theorem gap_width (d : ℕ) :
+    blockStart (d + 1) = blockPast d + ((d + 3) * (2 ^ d - 1) + 1) := by
+  have pow_pos : 1 ≤ (2 : ℕ) ^ d := Nat.succ_le_of_lt (pow_pos (by decide) d)
+  obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le pow_pos
+  unfold blockPast blockStart levelStart
+  rw [pow_succ, hk]
+  simp only [Nat.add_sub_cancel_left]
+  ring
+
+/-- An ultimately periodic binary sequence with infinitely many ones cannot
+have arbitrarily long runs of zeros arbitrarily far out. -/
+theorem not_periodic_of_gaps (bits : ℕ → Bool)
+    (ones : ∀ n, ∃ j ≥ n, bits j = true)
+    (gaps : ∀ n len, ∃ a ≥ n, ∀ k < len, bits (a + k) = false) :
+    ¬ ∃ start period, 0 < period ∧ ∀ n ≥ start, bits (n + period) = bits n := by
+  rintro ⟨start, period, positive, repeatBit⟩
+  obtain ⟨a, late, gap⟩ := gaps start period
+  have zeros (k : ℕ) : bits (a + k) = false := by
+    induction k using Nat.strong_induction_on with
+    | h k ih =>
+      by_cases early : k < period
+      · exact gap k early
+      · have earlier : k - period < k := by omega
+        have stepEq := repeatBit (a + (k - period)) (by omega)
+        have advance : a + (k - period) + period = a + k := by omega
+        rw [advance] at stepEq
+        exact stepEq.trans (ih _ earlier)
+  obtain ⟨j, after, one⟩ := ones a
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le after
+  rw [zeros k] at one
+  contradiction
+
+/-- The first map in (16), using any fixed no-instance of the ordinary language. -/
+def redirect {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ) (no x : X) : X :=
+  if firstSign scan (size x) = some false then no else x
+
+theorem redirect_correct_iff {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (ordinary hard : X → Bool) (no : X) (reject : ordinary no = false)
+    (markers : ∀ t, ∃ x, t ≤ size x ∧ ordinary x = true ∧ hard x = false) :
+    (∀ x, answer scan size ordinary hard x = ordinary (redirect scan size no x)) ↔
+      ∀ t, firstSign scan t ≠ some true := by
+  constructor
+  · intro same t pos
+    obtain ⟨x, large, yes, rejectHard⟩ := markers t
+    have chosen := firstSign_later pos large
+    simpa [answer, redirect, chosen, yes, rejectHard] using same x
+  · intro never x
+    cases h : firstSign scan (size x) with
+    | none => simp [answer, redirect, h]
+    | some sign =>
+      cases sign with
+      | false => simp [answer, redirect, h, reject]
+      | true => exact False.elim (never _ h)
+
+/-- A valid reduction with unbounded outputs on accepted inputs excludes a negative switch. -/
+theorem large_accepted_outputs {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (ordinary hard : X → Bool) (g : X → X)
+    (correct : ∀ x, ordinary x = answer scan size ordinary hard (g x))
+    (large : ∀ t, ∃ x, t ≤ size (g x) ∧ ordinary x = true) :
+    ∀ t, firstSign scan t ≠ some false := by
+  intro t neg
+  obtain ⟨x, later, yes⟩ := large t
+  have same := correct x
+  simp [answer, firstSign_later neg later, yes] at same
+
+namespace Passage
+
+/-- All possible middle words at a depth, in lexicographic order. -/
+def payloads : ℕ → List (List Bool)
+  | 0 => [[]]
+  | d + 1 => (payloads d).map (false :: ·) ++ (payloads d).map (true :: ·)
+
+def layerOnes (d : ℕ) := ((payloads d).map (fun w => w.count true + 2)).sum
+
+def priorOnes : ℕ → ℕ
+  | 0 => 1
+  | d + 1 => priorOnes d + layerOnes d
+
+theorem payload_count (d : ℕ) : (payloads d).length = 2 ^ d := by
+  induction d with
+  | zero => rfl
+  | succ d ih => simp [payloads, ih, pow_succ, Nat.mul_two]
+
+private theorem sum_add_one {X : Type} (xs : List X) (f : X → ℕ) :
+    (xs.map (fun x => f x + 1)).sum = (xs.map f).sum + xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [ih]; omega
+
+theorem layer_step (d : ℕ) : layerOnes (d + 1) = 2 * layerOnes d + 2 ^ d := by
+  let f := fun w : List Bool => w.count true + 2
+  have upper : (fun w : List Bool => (true :: w).count true + 2) = fun w => f w + 1 := by
+    funext w; simp [f]
+  simp only [layerOnes, payloads, List.map_append, List.sum_append, List.map_map, Function.comp_def]
+  rw [upper, sum_add_one, payload_count]
+  simp [f, Nat.two_mul, Nat.add_assoc]
+  omega
+
+theorem layer_and_boundary (d : ℕ) :
+    2 * layerOnes d = (d + 4) * 2 ^ d ∧ 2 * priorOnes d = (d + 2) * 2 ^ d := by
+  induction d with
+  | zero => decide
+  | succ d ih =>
+    obtain ⟨layer, prior⟩ := ih
+    rw [layer_step, priorOnes, pow_succ]
+    constructor <;> nlinarith only [layer, prior]
+
+theorem next_boundary (d : ℕ) : levelStart (d + 1) = 4 * priorOnes d + 2 := by
+  have prior := (layer_and_boundary d).2
+  simp only [levelStart, pow_succ]
+  nlinarith only [prior]
+
+/-- One new leading one suffices for every prefix of this ordinary layer. -/
+theorem above_quarter {d N ones : ℕ} (inside : N < levelStart (d + 1))
+    (leading : priorOnes d < ones) : N < 4 * ones := by
+  rw [next_boundary] at inside
+  omega
+
+/-- Ones among the first k bits of the first atom at depth D (word 1, D zeros, 10). -/
+def importedOnes (D k : ℕ) := (if 0 < k then 1 else 0) + (if D + 1 < k then 1 else 0)
+
+/-- Prefix counts for the ordinary tape before the exchange and the imported word afterward. -/
+theorem first_quarter (d : ℕ) (count : ℕ → ℕ)
+    (before : ∀ N, 0 < N → N < levelStart d → N < 4 * count N)
+    (imported : ∀ N, levelStart d ≤ N → N < levelStart d + 4 * levelStart d + 3 →
+      count N = priorOnes d + importedOnes (4 * levelStart d) (N + 1 - levelStart d)) :
+    let h := (d + 2) * 2 ^ (d + 1) + 4
+    4 * count h = h ∧ ∀ N, 0 < N → N < h → N < 4 * count N := by
+  have prior := (layer_and_boundary d).2
+  have crossing : (d + 2) * 2 ^ (d + 1) + 4 = 4 * (priorOnes d + 1) := by
+    rw [pow_succ]; nlinarith only [prior]
+  have reached : levelStart d ≤ 4 * (priorOnes d + 1) := by
+    unfold levelStart
+    nlinarith only [prior, Nat.zero_le (2 ^ d)]
+  have enough : priorOnes d + 1 ≤ levelStart d := by
+    unfold levelStart
+    nlinarith only [prior, Nat.zero_le (d * 2 ^ d)]
+  have flat (N : ℕ) (start : levelStart d ≤ N) (endAt : N ≤ 4 * (priorOnes d + 1)) :
+      count N = priorOnes d + 1 := by
+    rw [imported N start (by omega)]
+    have entered : 0 < N + 1 - levelStart d := by omega
+    have early : ¬ 4 * levelStart d + 1 < N + 1 - levelStart d := by omega
+    simp [importedOnes, entered, early]
+  dsimp only
+  rw [crossing]
+  constructor
+  · rw [flat _ reached le_rfl]
+  · intro N positive early
+    by_cases prev : N < levelStart d
+    · exact before N positive prev
+    · rw [flat _ (Nat.le_of_not_gt prev) early.le]
+      exact early
+
+end Passage
+
+namespace Terminals
+
+def bitColour (b : Bool) : Fin 3 := if b then 1 else 0
+
+/-- Three fresh vertices form a triangle; each meets its own Boolean terminal. -/
+def extendsTriangle (a b c : Bool) : Prop :=
+  ∃ i j k : Fin 3, i ≠ j ∧ j ≠ k ∧ k ≠ i ∧
+    i ≠ bitColour a ∧ j ≠ bitColour b ∧ k ≠ bitColour c
+
+theorem triangle_iff (a b c : Bool) :
+    extendsTriangle a b c ↔ ¬ (a = b ∧ b = c) := by
+  unfold extendsTriangle bitColour
+  cases a <;> cases b <;> cases c <;> decide +kernel
+
+theorem three_triangles (a b w : Bool) :
+    (extendsTriangle a b w ∧ extendsTriangle w a false ∧ extendsTriangle w b false) ↔
+      w = !(a && b) := by
+  simp only [triangle_iff]
+  cases a <;> cases b <;> cases w <;> decide
+
+/-- A pair pinned false forces both input bits true. -/
+def marked {ι : Type} (required : ι → Prop) (both : ι → ι → Prop) (i : ι) : Prop :=
+  required i ∨ (∃ j, both i j) ∨ ∃ j, both j i
+
+def meetsPins {ι : Type} (required excluded : ι → Prop) (both apart : ι → ι → Prop)
+    (ones : ι → Prop) : Prop :=
+  (∀ i, required i → ones i) ∧ (∀ i, excluded i → ¬ ones i) ∧
+    (∀ i j, both i j → ones i ∧ ones j) ∧ (∀ i j, apart i j → ¬ (ones i ∧ ones j))
+
+theorem pin_extension {ι : Type} (required excluded : ι → Prop) (both apart : ι → ι → Prop) :
+    (∃ ones, meetsPins required excluded both apart ones) ↔
+      (∀ i, excluded i → ¬ marked required both i) ∧
+      (∀ i j, apart i j → ¬ (marked required both i ∧ marked required both j)) := by
+  constructor
+  · rintro ⟨ones, req, exc, pair, sep⟩
+    have forced (i : ι) : marked required both i → ones i := by
+      rintro (h | ⟨j, h⟩ | ⟨j, h⟩)
+      · exact req i h
+      · exact (pair i j h).1
+      · exact (pair j i h).2
+    exact ⟨fun i h m => exc i h (forced i m),
+           fun i j h m => sep i j h ⟨forced i m.1, forced j m.2⟩⟩
+  · rintro ⟨exc, sep⟩
+    exact ⟨marked required both, fun _ h => Or.inl h, exc,
+           fun i j h => ⟨Or.inr (Or.inl ⟨j, h⟩), Or.inr (Or.inr ⟨i, h⟩)⟩, sep⟩
+
+end Terminals
+
+/-- The compiler from ordinary inputs emits its padded machine graph after a positive sign. -/
+def compileIfPositive {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ) (emit : X → X)
+    (x : X) : X := if firstSign scan (size x) = some true then emit x else x
+
+theorem compiler_correct_iff {X : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (ordinary hard : X → Bool) (emit : X → X)
+    (encoded : ∀ x, hard (emit x) = ordinary x) (grows : ∀ x, size x ≤ size (emit x))
+    (markers : ∀ t, ∃ x, t ≤ size x ∧ ordinary x = true) :
+    (∀ x, answer scan size ordinary hard (compileIfPositive scan size emit x) = ordinary x) ↔
+      ∀ t, firstSign scan t ≠ some false := by
+  constructor
+  · intro correct t neg
+    obtain ⟨x, large, yes⟩ := markers t
+    have chosen := firstSign_later neg large
+    simpa [compileIfPositive, answer, chosen, yes] using correct x
+  · intro never x
+    cases h : firstSign scan (size x) with
+    | none => simp [compileIfPositive, answer, h]
+    | some sign =>
+      cases sign with
+      | false => exact False.elim (never _ h)
+      | true => simp [compileIfPositive, answer, h, firstSign_later h (grows x), encoded]
+
+/-- On edgeless inputs both signed branches reject. -/
+theorem edgeless_answer (scan : ℕ → Option Bool) (length : ℕ → ℕ) (n : ℕ) :
+    answer scan length (fun _ => true) (fun _ => false) n = true ↔
+      firstSign scan (length n) = none := by
+  cases h : firstSign scan (length n) with
+  | none => simp [answer, h]
+  | some sign => cases sign <;> simp [answer, h]
+
+/-- With the first graph accepted, the one-step implication along the edgeless graphs
+is equivalent to the absence of all proof events. Index zero denotes the first graph. -/
+theorem edgeless_step_iff (scan : ℕ → Option Bool) (length : ℕ → ℕ)
+    (base : firstSign scan (length 0) = none) (unbounded : ∀ i, ∃ n, i < length n) :
+    (∀ n, answer scan length (fun _ => true) (fun _ => false) n = true →
+          answer scan length (fun _ => true) (fun _ => false) (n + 1) = true) ↔
+      ∀ i, scan i = none := by
+  simp only [edgeless_answer]
+  constructor
+  · intro step i
+    have noEvent : ∀ n, firstSign scan (length n) = none := Nat.rec base step
+    obtain ⟨n, large⟩ := unbounded i
+    exact (firstSign_none scan _).1 (noEvent n) i large
+  · intro never n _
+    exact (firstSign_none scan _).2 (fun i _ => never i)
+
+/-- The first emitted proof has a stage in the scan, with no earlier output. -/
+private theorem firstSign_witness (scan : ℕ → Option Bool) (sign : Bool) (n : ℕ) :
+    firstSign scan n = some sign →
+      ∃ t < n, scan t = some sign ∧ ∀ u < t, scan u = none := by
+  induction n with
+  | zero => simp [firstSign]
+  | succ n ih =>
+    intro found
+    cases h : firstSign scan n with
+    | none =>
+      exact ⟨n, Nat.lt_succ_self n, by simpa [firstSign, h] using found,
+        (firstSign_none scan n).1 h⟩
+    | some b =>
+      have same : b = sign := by simpa [firstSign, h] using found
+      subst b
+      obtain ⟨t, ht, emits, before⟩ := ih h
+      exact ⟨t, Nat.lt_succ_of_lt ht, emits, before⟩
+
+/-- Excluding one first sign is equivalent to finding the other strictly earlier. -/
+theorem earlier_opposite_iff (scan : ℕ → Option Bool) (sign : Bool) :
+    (∀ n, firstSign scan n ≠ some sign) ↔
+      ∀ t, scan t = some sign → ∃ u < t, scan u = some (!sign) := by
+  constructor
+  · intro excluded t emits
+    cases h : firstSign scan t with
+    | none => exact (excluded (t + 1) (by simpa [firstSign, h] using emits)).elim
+    | some b =>
+      have different : b ≠ sign := by
+        rintro rfl
+        exact excluded t h
+      have opposite : b = !sign := by cases b <;> cases sign <;> simp_all
+      obtain ⟨u, hu, found, _⟩ := firstSign_witness scan b t h
+      exact ⟨u, hu, opposite ▸ found⟩
+  · intro earlier n found
+    obtain ⟨t, _, emits, before⟩ := firstSign_witness scan sign n found
+    obtain ⟨u, hu, opposite⟩ := earlier t emits
+    rw [before u hu] at opposite
+    contradiction
+
+/-- An increasing change of clock preserves strict precedence when the other ticks are silent. -/
+theorem earlier_opposite_retimed (scan delayed : ℕ → Option Bool) (time : ℕ → ℕ)
+    (increasing : StrictMono time)
+    (events : ∀ t s, delayed t = some s ↔ ∃ u, time u = t ∧ scan u = some s) (sign : Bool) :
+    (∀ t, delayed t = some sign → ∃ u < t, delayed u = some (!sign)) ↔
+      (∀ t, scan t = some sign → ∃ u < t, scan u = some (!sign)) := by
+  constructor
+  · intro before t emits
+    obtain ⟨v, earlier, opposite⟩ := before (time t) ((events _ _).2 ⟨t, rfl, emits⟩)
+    obtain ⟨u, rfl, source⟩ := (events _ _).1 opposite
+    exact ⟨u, increasing.lt_iff_lt.mp earlier, source⟩
+  · intro before v emits
+    obtain ⟨t, rfl, source⟩ := (events _ _).1 emits
+    obtain ⟨u, earlier, opposite⟩ := before t source
+    exact ⟨time u, increasing earlier, (events _ _).2 ⟨u, rfl, opposite⟩⟩
+
+/-- Equation (25), given the three branch properties proved for K in the paper. -/
+theorem proof_order_transfer (scan : ℕ → Option Bool) (θ σ : Prop)
+    (hard : ∀ n, firstSign scan n = some true → ¬θ)
+    (finite : ∀ n, firstSign scan n = some false → θ)
+    (ordinary : (∀ n, firstSign scan n = none) → (θ ↔ σ)) :
+    (θ ↔ σ) ↔
+      (σ → ∀ t, scan t = some true → ∃ u < t, scan u = some false) ∧
+      (¬σ → ∀ t, scan t = some false → ∃ u < t, scan u = some true) := by
+  classical
+  have pos := earlier_opposite_iff scan true
+  have neg := earlier_opposite_iff scan false
+  simp only [Bool.not_true, Bool.not_false] at pos neg
+  rw [← pos, ← neg]
+  constructor
+  · intro equiv
+    exact ⟨fun yes n first => hard n first (equiv.mpr yes),
+      fun no n first => no (equiv.mp (finite n first))⟩
+  · rintro ⟨underYes, underNo⟩
+    by_cases positive : ∃ n, firstSign scan n = some true
+    · obtain ⟨n, first⟩ := positive
+      exact ⟨fun h => (hard n first h).elim, fun yes => (underYes yes n first).elim⟩
+    by_cases negative : ∃ n, firstSign scan n = some false
+    · obtain ⟨n, first⟩ := negative
+      have yes : σ := Classical.byContradiction (fun no => underNo no n first)
+      exact ⟨fun _ => yes, fun _ => finite n first⟩
+    apply ordinary
+    intro n
+    cases h : firstSign scan n with
+    | none => rfl
+    | some b =>
+      cases b with
+      | false => exact (negative ⟨n, h⟩).elim
+      | true => exact (positive ⟨n, h⟩).elim
+
+namespace ProofOrder
+
+/- In the Lindenbaum algebra x ≤ y means T proves x → y. The hypotheses here
+   are the derivability conditions and diagonal lemma, not reflection. -/
+variable {F : Type*} [BooleanAlgebra F] (box : F → F)
+    (lift : Monotone box)
+    (mp : ∀ x y, box (x ⇨ y) ⊓ box x ≤ box y)
+    (iterate : ∀ x, box x ≤ box (box x))
+    (diagonal : ∀ x, ∃ j, j = (box j ⇨ x))
+
+include lift mp iterate diagonal in
+theorem formalized_lob (d : F) : box (box d ⇨ d) ≤ box d := by
+  obtain ⟨j, fixed⟩ := diagonal d
+  have step : box j ≤ box d :=
+    (le_inf (lift fixed.le) (iterate j)).trans (mp (box j) d)
+  have reflect : (box d ⇨ d) ≤ j := (himp_le_himp_right step).trans fixed.ge
+  exact (lift reflect).trans step
+
+include lift mp iterate diagonal in
+/-- In §16a take (f,d) = (B,¬A) or (¬B,A), and bad = ¬Con(T).
+    Any proof that could be withheld forces the new enumeration to restart output. -/
+theorem release (f d bad : F) (onSwitch : f ⊓ bad ≤ d) (trigger : box d ≤ bad) :
+    box f ≤ bad := by
+  have h : f ≤ box d ⇨ d := le_himp_iff.mpr ((inf_le_inf_left f trigger).trans onSwitch)
+  exact (lift h).trans ((formalized_lob box lift mp iterate diagonal d).trans trigger)
+
+include lift mp iterate diagonal in
+/-- One of the converse bounds of (30e). A proof in the fragment is also
+    a T-proof. Reflection is used only for the fragment. -/
+theorem fragment_bound (a d hit other proof : F) (select : hit ≤ d)
+    (trigger : box d ≤ hit ⊔ other) (exclude : Disjoint a other)
+    (embed : proof ≤ box a) (reflect : proof ≤ a) : proof ≤ hit := by
+  have cut : a ⊓ (hit ⊔ other) ≤ hit := by
+    rw [inf_sup_left, disjoint_iff.mp exclude, sup_bot_eq]
+    exact inf_le_right
+  have detect := release box lift mp iterate diagonal a d (hit ⊔ other)
+    (cut.trans select) trigger
+  exact (le_inf reflect (embed.trans detect)).trans cut
+
+include lift mp iterate diagonal in
+/-- For a fixed sentence a, pos i and neg i are its two proof assertions
+    for fragment i. This avoids assuming that provability in a smaller
+    theory respects equivalence in T. The index is chosen outside T. -/
+theorem sign_interval {I : Type*} (a θ firstNeg firstPos : F) (pos neg : I → F)
+    (finite : firstNeg ≤ θ) (hard : firstPos ≤ θᶜ)
+    (positive : box θ ≤ firstNeg ⊔ firstPos) (negative : box θᶜ ≤ firstPos ⊔ firstNeg)
+    (includePos : ∀ i, pos i ≤ box a) (includeNeg : ∀ i, neg i ≤ box aᶜ)
+    (reflectPos : ∀ i, pos i ≤ a) (reflectNeg : ∀ i, neg i ≤ aᶜ)
+    (certify : firstNeg ≤ a → a ≤ firstPosᶜ →
+      ∃ i, firstNeg ≤ pos i ∧ firstPos ≤ neg i) :
+    (firstNeg ≤ a ∧ a ≤ firstPosᶜ) ↔ ∃ i, pos i = firstNeg ∧ neg i = firstPos := by
+  constructor
+  · rintro ⟨lo, hi⟩
+    obtain ⟨i, yes, no⟩ := certify lo hi
+    refine ⟨i, le_antisymm ?_ yes, le_antisymm ?_ no⟩
+    · exact fragment_bound box lift mp iterate diagonal a θ _ _ _ finite positive
+        (le_compl_iff_disjoint_right.mp hi) (includePos i) (reflectPos i)
+    · exact fragment_bound box lift mp iterate diagonal aᶜ θᶜ _ _ _ hard negative
+        (disjoint_compl_left_iff.mpr lo) (includeNeg i) (reflectNeg i)
+  · rintro ⟨i, yes, no⟩
+    exact ⟨yes.ge.trans (reflectPos i), le_compl_iff_le_compl.mp (no.ge.trans (reflectNeg i))⟩
+
+/-- The two modified sentences can differ precisely on the silent branch. -/
+theorem silent_branch (pos neg consistent a b : Prop) (silence : consistent ↔ ¬(pos ∨ neg)) :
+    ((neg ∨ (¬pos ∧ a)) ↔ (neg ∨ (¬pos ∧ b))) ↔ (consistent → (a ↔ b)) := by
+  by_cases n : neg
+  · simp [silence, n]
+  by_cases p : pos <;> simp [silence, n, p]
+
+/-- §22j. Once both end proofs are present the other emissions keep their
+    places. The four cases allow either requested sign at either end. -/
+theorem transposed_block {X : Type*} (p q : X) (middle : List X)
+    (sign : X → Option Bool) (old want : Bool) (hp : sign p = some old)
+    (hq : sign q = some (!old)) :
+    let block := if old = want then p :: (middle ++ [q]) else q :: (middle ++ [p])
+    block.Perm (p :: (middle ++ [q])) ∧ block.head?.bind sign = some want := by
+  have turn (a b : X) : (a :: (middle ++ [b])).Perm (a :: b :: middle) :=
+    List.Perm.cons a (List.perm_append_comm (l₁ := middle) (l₂ := [b]))
+  have swap := (turn q p).trans ((List.Perm.swap p q middle).trans (turn p q).symm)
+  cases old <;> cases want <;> simp [hp, hq, swap]
+
+/-- §22j. The finite decision (30k), reflection and the two branch
+    descriptions give the transfer before completeness is assumed.
+    The condition that releases held proofs is then precisely (30l). -/
+theorem release_criterion (B σ bad yes no : F)
+    (decision : bad ≤ yes ⊔ no) (positive : yes ≤ σ) (negative : no ≤ σᶜ)
+    (choice : B ⊓ bad = yes ⊓ bad) (silence : B ⊓ badᶜ = σ ⊓ badᶜ) :
+    B = σ ∧ (box B ⊔ box Bᶜ ≤ bad ↔ box σ ⊔ box σᶜ ≤ bad) := by
+  have exclude : σ ⊓ no = ⊥ :=
+    disjoint_iff.mp (le_compl_iff_disjoint_right.mp negative).symm
+  have decide : σ ⊓ bad ≤ yes := by
+    apply le_trans (inf_le_inf_left σ decision)
+    rw [inf_sup_left, exclude, sup_bot_eq]
+    exact inf_le_right
+  have agree : yes ⊓ bad = σ ⊓ bad :=
+    le_antisymm (inf_le_inf_right bad positive) (le_inf decide inf_le_right)
+  have eq : B = σ := calc
+    B = B ⊓ bad ⊔ B ⊓ badᶜ := sup_inf_inf_compl.symm
+    _ = σ ⊓ bad ⊔ σ ⊓ badᶜ := by rw [choice, agree, silence]
+    _ = σ := sup_inf_inf_compl
+  exact ⟨eq, by rw [eq]⟩
+
+end ProofOrder
+
+/-- In §12i.16 each two distinct reports are alternatives on some later question. -/
+theorem late_pair {Report Mark Question : Type*} (mark : Report → Mark)
+    (answer : Mark → Question → Bool)
+    (separate : ∀ x y, x ≠ y → ∃ q, answer (mark x) q ≠ answer (mark y) q) :
+    Function.Injective mark := by
+  intro x y same
+  by_contra h
+  obtain ⟨q, conflict⟩ := separate x y h
+  exact conflict (congrArg (fun m => answer m q) same)
+
+/-- The three possible replies of §21, with the finite graph witness represented by Q. -/
+theorem checked_reply_iff {X : Type} (scan : ℕ → Option Bool) (Q : X → Prop) :
+    (∀ t x, scan t ≠ some true ∨ (∃ u < t, scan u = some false) ∨ Q x) ↔
+      ((∃ n, firstSign scan n = some true) → ∀ x, Q x) := by
+  classical
+  constructor
+  · rintro replies ⟨n, first⟩ x
+    obtain ⟨t, _, positive, before⟩ := firstSign_witness scan true n first
+    rcases replies t x with absent | earlier | witness
+    · exact (absent positive).elim
+    · obtain ⟨u, hu, negative⟩ := earlier
+      rw [before u hu] at negative
+      contradiction
+    · exact witness
+  · intro underPositive t x
+    by_cases emits : scan t = some true
+    · by_cases first : ∃ n, firstSign scan n = some true
+      · exact Or.inr (Or.inr (underPositive first x))
+      · have excluded : ∀ n, firstSign scan n ≠ some true := fun n h => first ⟨n, h⟩
+        exact Or.inr (Or.inl ((earlier_opposite_iff scan true).1 excluded t emits))
+    · exact Or.inl emits
+
+namespace IdentityDelay
+
+/-- The push and identity-pop fragment of §20. An atom denotes the next head instruction. -/
+inductive Term where
+  | atom (label : ℕ)
+  | identity
+  | marked (label : Bool)
+  | app (head arg : Term)
+
+structure State where
+  head : Term
+  stack : List Term
+  ticks : ℕ
+  /-- Most recent marked pop first. -/
+  marks : List Bool
+
+def step : State → State
+  | ⟨.app f x, stack, t, marks⟩ => ⟨f, x :: stack, t + 1, marks⟩
+  | ⟨.identity, x :: stack, t, marks⟩ => ⟨x, stack, t + 1, marks⟩
+  | ⟨.marked b, x :: stack, t, marks⟩ => ⟨x, stack, t + 1, b :: marks⟩
+  | state => state
+
+def run : ℕ → State → State
+  | 0, state => state
+  | n + 1, state => run n (step state)
+
+def wrap : ℕ → Term → Term
+  | 0, v => v
+  | n + 1, v => .app .identity (wrap n v)
+
+theorem exact_delay (n : ℕ) (v : Term) (stack : List Term) (t : ℕ) (marks : List Bool) :
+    run (2 * n) ⟨wrap n v, stack, t, marks⟩ = ⟨v, stack, t + 2 * n, marks⟩ := by
+  induction n generalizing t with
+  | zero => simp [wrap, run]
+  | succ n ih =>
+    rw [Nat.mul_succ]
+    change run (2 * n) ⟨wrap n v, stack, t + 1 + 1, marks⟩ = _
+    rw [ih]
+    congr 1
+    omega
+
+/-- The body of the challenge after substituting the marked identities and the terminal. -/
+def challengeBody : List Bool → Term → Term
+  | [], v => v
+  | b :: w, v => .app (.marked b) (challengeBody w v)
+
+theorem exact_record (w : List Bool) (v : Term) (stack : List Term) (t : ℕ) (marks : List Bool) :
+    run (2 * w.length) ⟨challengeBody w v, stack, t, marks⟩ =
+      ⟨v, stack, t + 2 * w.length, w.reverse ++ marks⟩ := by
+  induction w generalizing t marks with
+  | nil => simp [challengeBody, run]
+  | cons b w ih =>
+    rw [List.length_cons, Nat.mul_succ]
+    change run (2 * w.length) ⟨challengeBody w v, stack, t + 1 + 1, b :: marks⟩ = _
+    rw [ih]
+    simp [List.reverse_cons, List.append_assoc]
+    omega
+
+end IdentityDelay
+
+namespace ProofComparison
+
+/-- Finite certification in §22a. The predicates count proofs and misses through
+    a length. The last rule records the construction of a proof from the finite
+    negative tests below b, discharging θ if the extension has been refuted. -/
+structure Tests (W : Type) where
+  small : W → ℕ → Prop
+  large : W → ℕ → Prop
+  miss : W → ℕ → Prop
+  refuted : Prop
+  baseCheck : ∀ w l, small w l → miss w l
+  extensionCheck : ∀ w l, large w l → ¬miss w l → refuted
+  includeProof : ∀ w l, small w l → ∃ k, large w k
+  explode : refuted → ∀ w, ∃ k, large w k
+  finish : ∀ w b, miss w b → (∀ l < b, ¬small w l) →
+    (refuted ∨ ∀ l < b, ¬large w l) → ∃ k, small w k
+
+variable {W : Type} (t : Tests W)
+
+/-- The least miss allows us to use a shorter proof in the extension even
+    when that proof does not supply the miss. -/
+theorem base_iff (w : W) : (∃ l, t.small w l) ↔ ∃ l, t.miss w l := by
+  classical
+  constructor
+  · rintro ⟨l, h⟩
+    exact ⟨l, t.baseCheck w l h⟩
+  · intro h
+    let b := Nat.find h
+    by_cases early : ∃ l < b, t.small w l
+    · obtain ⟨l, _, proof⟩ := early
+      exact ⟨l, proof⟩
+    apply t.finish w b (Nat.find_spec h) (fun l lt proof => early ⟨l, lt, proof⟩)
+    by_cases other : ∃ l < b, t.large w l
+    · obtain ⟨l, lt, proof⟩ := other
+      exact Or.inl (t.extensionCheck w l proof (Nat.find_min h lt))
+    · exact Or.inr (fun l lt proof => other ⟨l, lt, proof⟩)
+
+theorem extension_iff (w : W) :
+    (∃ l, t.large w l) ↔ (∃ l, t.miss w l) ∨ t.refuted := by
+  classical
+  constructor
+  · rintro ⟨l, proof⟩
+    by_cases found : t.miss w l
+    · exact Or.inl ⟨l, found⟩
+    · exact Or.inr (t.extensionCheck w l proof found)
+  · rintro (found | bad)
+    · obtain ⟨l, proof⟩ := (base_iff t w).mpr found
+      exact t.includeProof w l proof
+    · exact t.explode bad w
+
+theorem elimination :
+    (∀ w, (∃ l, t.large w l) → ∃ k, t.small w k) ↔
+    (t.refuted → ∀ w, ∃ k, t.miss w k) := by
+  constructor
+  · exact fun remove bad w => (base_iff t w).mp (remove w (t.explode bad w))
+  · intro separate w proof
+    apply (base_iff t w).mpr
+    exact ((extension_iff t w).mp proof).elim id (fun bad => separate bad w)
+
+/-- Even restricting the proposed length bound to common theorems rules
+    out a refutation, given the padded examples of §22b. -/
+theorem bounded_common (bound : ℕ → ℕ) (weakens : ∀ w l, t.miss w l → t.miss w (bound l))
+    (padding : t.refuted → ∃ w l, t.large w l ∧ (∃ k, t.miss w k) ∧ ¬t.miss w (bound l)) :
+    (∀ w l, t.large w l → (∃ k, t.small w k) → t.miss w (bound l)) ↔ ¬t.refuted := by
+  constructor
+  · intro estimate bad
+    obtain ⟨w, l, proof, eventually, late⟩ := padding bad
+    exact late (estimate w l proof ((base_iff t w).mpr eventually))
+  · intro consistent w l proof _
+    exact weakens w l (Classical.byContradiction fun h =>
+      consistent (t.extensionCheck w l proof h))
+
+/-- §22c. Positive and negative tests through a length in the consistent
+    theory J. A negative answer or a miss can witness the first disjunct.
+    A positive proof cuts off both the remaining witnesses and the last disjunct. -/
+structure Race where
+  miss : ℕ → Prop
+  pos : ℕ → Prop
+  neg : ℕ → Prop
+  consistent : ∀ p s, pos p → neg s → False
+  certify : ∀ s, neg s → ¬pos s → ∃ p, pos p
+  exclude : ∀ p, pos p → (∀ l < p, ¬miss l) → (∀ l < p, ¬neg l) → ∃ s, neg s
+
+theorem Race.no_negative (r : Race) (s : ℕ) : ¬r.neg s := by
+  intro h
+  obtain ⟨p, hp⟩ := r.certify s h (fun u => r.consistent s s u h)
+  exact r.consistent p s hp h
+
+theorem Race.earlier (r : Race) (p : ℕ) (h : r.pos p) : ∃ l < p, r.miss l := by
+  by_contra none
+  obtain ⟨s, hs⟩ := r.exclude p h (fun l lt u => none ⟨l, lt, u⟩)
+    (fun l _ => r.no_negative l)
+  exact r.no_negative s hs
+
+/-- The actual guarded tests can be weaker than those in J. The two
+    hypotheses about the extension express J = R unless R is refuted. -/
+theorem Race.signed_records (r : Race) (D bad fp fn rp rn : Prop) (x y : ℕ → Prop)
+    (plus : ∀ l, x l → r.pos l) (minus : ∀ l, y l → r.neg l)
+    (includePos : fp → ∃ l, r.pos l) (includeNeg : fn → ∃ l, r.neg l)
+    (finish : ∀ b, r.miss b → ¬r.pos b → fp)
+    (extendPos : rp ↔ (∃ l, r.pos l) ∨ bad)
+    (extendNeg : rn ↔ (∃ l, r.neg l) ∨ bad) :
+    (((∃ l, (r.miss l ∨ y l) ∧ ¬x l) ∨ (D ∧ ∀ l, ¬x l)) ↔ (∃ l, r.miss l) ∨ D) ∧
+    (fp ↔ ∃ l, r.miss l) ∧ ¬fn ∧ (rp ↔ (∃ l, r.miss l) ∨ bad) ∧ (rn ↔ bad) := by
+  classical
+  have first (h : ∃ l, r.miss l) : ∃ b, r.miss b ∧ ¬r.pos b := by
+    refine ⟨Nat.find h, Nat.find_spec h, ?_⟩
+    intro hp
+    obtain ⟨l, lt, early⟩ := r.earlier _ hp
+    exact Nat.find_min h lt early
+  have pos : (∃ l, r.pos l) ↔ ∃ l, r.miss l := by
+    constructor
+    · rintro ⟨p, hp⟩
+      obtain ⟨l, _, hl⟩ := r.earlier p hp
+      exact ⟨l, hl⟩
+    · intro h
+      obtain ⟨b, m, none⟩ := first h
+      exact includePos (finish b m none)
+  have neg : ¬∃ l, r.neg l := fun ⟨l, h⟩ => r.no_negative l h
+  refine ⟨?_, ?_, fun h => neg (includeNeg h), extendPos.trans (or_congr pos Iff.rfl), ?_⟩
+  · constructor
+    · rintro (⟨l, (m | n), _⟩ | ⟨d, _⟩)
+      · exact Or.inl ⟨l, m⟩
+      · exact (r.no_negative l (minus l n)).elim
+      · exact Or.inr d
+    · intro h
+      by_cases found : ∃ l, r.miss l
+      · obtain ⟨b, m, none⟩ := first found
+        exact Or.inl ⟨b, Or.inl m, fun hb => none (plus b hb)⟩
+      · exact Or.inr ⟨h.resolve_left found, fun l u => found (pos.mp ⟨l, plus l u⟩)⟩
+  · refine ⟨fun h => pos.mp (includePos h), ?_⟩
+    intro h
+    obtain ⟨b, m, none⟩ := first h
+    exact finish b m none
+  · simpa only [neg, false_or] using extendNeg
+
+end ProofComparison
+
+namespace Halting
+
+/-- §22g. q is the least proof code attaining the least maximum axiom index. -/
+theorem earlier_criterion (proof : ℕ → Prop) (height : ℕ → ℕ) (q : ℕ)
+    (valid : proof q) (low : ∀ p, proof p → height q ≤ height p)
+    (first : ∀ p, proof p → height p = height q → q ≤ p) (i : ℕ) :
+    i < q ↔ ∃ p, proof p ∧ ∀ u ≤ i, proof u → height p < height u := by
+  constructor
+  · intro hi
+    refine ⟨q, valid, fun u hu h => ?_⟩
+    exact lt_of_le_of_ne (low u h) (fun eq => hi.not_ge ((first u h eq.symm).trans hu))
+  · rintro ⟨p, hp, test⟩
+    exact lt_of_not_ge (fun h => (low p hp).not_gt (test q h valid))
+
+/-- Each of the first q clocks fails on its designated graph. -/
+theorem changed_graphs {X : Type*} (P : ℕ → X → Bool) (J : X → Bool)
+    (graph : ℕ → X) (q : ℕ) (diagonal : ∀ i < q, J (graph i) = !(P i (graph i)))
+    (k : ℕ) (works : ∃ i ≤ k, ∀ x, P i x = J x) : q ≤ k := by
+  obtain ⟨i, hik, correct⟩ := works
+  by_contra h
+  have bad := (correct (graph i)).trans (diagonal i (by omega))
+  cases e : P i (graph i) <;> simp [e] at bad
+
+/-- §22h. The order is inclusion of the observed sets of halts. Restrict
+    the ordered type to realized records. The constructed predicates wait
+    for one positive record, or for a later negative record above one. -/
+theorem difference_criterion {R : Type*} [Preorder R] (D : R → Prop) :
+    (∀ x y z, x ≤ y → y ≤ z → D x → D z → D y) ↔
+    ∃ U V : R → Prop, Monotone U ∧ Monotone V ∧ ∀ x, D x ↔ U x ∧ ¬V x := by
+  constructor
+  · intro convex
+    let U := fun x => ∃ a, D a ∧ a ≤ x
+    let V := fun x => ∃ b, U b ∧ ¬D b ∧ b ≤ x
+    refine ⟨U, V, ?_, ?_, ?_⟩
+    · rintro x y h ⟨a, ha, ax⟩
+      exact ⟨a, ha, ax.trans h⟩
+    · rintro x y h ⟨b, ub, nb, bx⟩
+      exact ⟨b, ub, nb, bx.trans h⟩
+    · intro x
+      constructor
+      · intro dx
+        refine ⟨⟨x, dx, le_rfl⟩, ?_⟩
+        rintro ⟨b, ⟨a, da, ab⟩, nb, bx⟩
+        exact nb (convex a b x ab bx da dx)
+      · rintro ⟨ux, nv⟩
+        by_contra nx
+        exact nv ⟨x, ux, nx, le_rfl⟩
+  · rintro ⟨U, V, mu, mv, eq⟩ x y z xy yz dx dz
+    exact (eq y).mpr ⟨mu xy ((eq x).mp dx).1, fun vy => ((eq z).mp dz).2 (mv yz vy)⟩
+
+/-- Under the equivalence (30i), every race terminates. Once u has
+    halted, every terminating stage in the separation case gives a miss.
+    miss k l is the bounded search through length l. -/
+theorem guarded_search (u v : ℕ → Prop) (miss : ℕ → ℕ → Prop)
+    (persists : ∀ s k, s ≤ k → u s → u k)
+    (eq : (∀ k, ∃ l, miss k l) ↔ (∃ s, u s) ∧ ¬∃ s, v s) :
+    (∀ k, ∃ l, ¬u k ∨ v l ∨ miss k l) ∧
+    ((∀ k, ∃ l, miss k l) → ∃ t, u t ∧
+      ∀ k ≥ t, ∀ l, (¬u k ∨ v l ∨ miss k l) → miss k l) := by
+  constructor
+  · intro k
+    by_cases uk : u k
+    · by_cases halt : ∃ s, v s
+      · obtain ⟨s, hs⟩ := halt
+        exact ⟨s, Or.inr (Or.inl hs)⟩
+      obtain ⟨l, hl⟩ := eq.mpr ⟨⟨k, uk⟩, halt⟩ k
+      exact ⟨l, Or.inr (Or.inr hl)⟩
+    · exact ⟨0, Or.inl uk⟩
+  · intro sep
+    obtain ⟨⟨t, ut⟩, nv⟩ := eq.mp sep
+    refine ⟨t, ut, ?_⟩
+    rintro k tk l (nu | vl | m)
+    · exact (nu (persists t k tk ut)).elim
+    · exact (nv ⟨l, vl⟩).elim
+    · exact m
+
+/-- §22i. The column at time n is the result of a finite simulation. -/
+def Settles (seen : ℕ → Bool) (event : Prop) : Prop :=
+  ∃ s, ∀ n ≥ s, seen n = true ↔ event
+
+theorem one_column (seen : ℕ → Bool)
+    (persists : ∀ a b, a ≤ b → seen a = true → seen b = true) :
+    Settles seen (∃ s, seen s = true) := by
+  by_cases h : ∃ s, seen s = true
+  · obtain ⟨s, hs⟩ := h
+    exact ⟨s, fun n sn => ⟨fun _ => ⟨s, hs⟩, fun _ => persists s n sn hs⟩⟩
+  · exact ⟨0, fun n _ => ⟨fun hn => ⟨n, hn⟩, fun yes => (h yes).elim⟩⟩
+
+theorem two_columns {u v : ℕ → Bool} {U V : Prop} (hu : Settles u U) (hv : Settles v V) :
+    Settles (fun n => u n && !(v n)) (U ∧ ¬V) := by
+  obtain ⟨a, ha⟩ := hu
+  obtain ⟨b, hb⟩ := hv
+  refine ⟨max a b, fun n hn => ?_⟩
+  change (u n && !(v n)) = true ↔ (U ∧ ¬V)
+  rw [← ha n (by omega), ← hb n (by omega)]
+  cases u n <;> cases v n <;> simp
+
+def prediction (positive : Bool) (event : Prop) : Prop :=
+  if positive then event else ¬event
+
+/-- True chooses the empty language. False chooses the hard language. -/
+def easy (positive seen : Bool) : Bool :=
+  if seen then !positive else positive
+
+theorem no_return : ∀ row x y z : Bool,
+    (x = true → y = true) → (y = true → z = true) →
+    easy row x = easy row z → easy row x = easy row y := by decide +kernel
+
+/-- The first proof costs t steps and the simulations receive n-t steps.
+    The finite-change hypothesis states the membership consequence of an
+    eventual choice between the two languages. -/
+theorem no_first (positive : Bool) (t : ℕ) {seen : ℕ → Bool} {event : Prop}
+    (stable : Settles seen event) (member : Prop)
+    (finite_change : ∀ (q : Prop) (b : ℕ), (∀ n ≥ b, t ≤ n ∧
+      (easy positive (seen (n - t)) = true ↔ q)) → (member ↔ q))
+    (claim : member ↔ prediction positive event) : False := by
+  obtain ⟨s, hs⟩ := stable
+  apply iff_not_self
+  refine claim.symm.trans (finite_change _ (t + s) ?_)
+  intro n hn
+  refine ⟨by omega, ?_⟩
+  rw [← hs (n - t) (by omega)]
+  cases positive <;> cases seen (n - t) <;> simp [easy, prediction]
+
+/-- A padded disagreement for each clock on the hard language gives an
+    eventual bound for the first length showing all errors. -/
+theorem eventual_bound {X : Type*} (P : ℕ → X → Bool) (J H : X → Bool)
+    (length : X → ℕ) (g : ℕ → ℕ)
+    (padding : ∀ k i, i ≤ k → ∃ x, k ≤ length x ∧ length x ≤ g k ∧ P i x ≠ H x)
+    (t : ℕ) (tail : ∀ x, t ≤ length x → J x = H x) :
+    ∀ k ≥ t, ∀ i ≤ k, ∃ x, length x ≤ g k ∧ P i x ≠ J x := by
+  intro k tk i ik
+  obtain ⟨x, lo, hi, err⟩ := padding k i ik
+  exact ⟨x, hi, by rw [tail x (tk.trans lo)]; exact err⟩
+
+/-- §22k. A bounded simulation supplies an answer or times out. -/
+def firstAnswer : List (Option Bool) → Bool
+  | [] => false
+  | some b :: _ => b
+  | none :: rest => firstAnswer rest
+
+theorem firstAnswer_correct (out : List (Option Bool)) (bit : Bool)
+    (sound : ∀ b, some b ∈ out → b = bit) (finished : some bit ∈ out) :
+    firstAnswer out = bit := by
+  induction out with
+  | nil => simp at finished
+  | cons a rest ih =>
+    cases a with
+    | some b => exact sound b (by simp)
+    | none =>
+      exact ih (fun b hb => sound b (List.mem_cons_of_mem _ hb)) (by simpa using finished)
+
+/-- If the bounded simulations can be combined in G, any finite list
+    must have a simultaneous timeout in some model. The passage to all
+    standard lists at once uses compactness in the paper. -/
+theorem finite_timeouts {W : Type*} (bit : W → Bool) (small : (W → Bool) → Prop)
+    (exclude : ∀ f, small f → ¬∀ w, f w = bit w) (out : W → List (Option Bool))
+    (sound : ∀ w b, some b ∈ out w → b = bit w)
+    (combine : small (fun w => firstAnswer (out w))) :
+    ∃ w, ∀ b, some b ∉ out w := by
+  by_contra none
+  apply exclude _ combine
+  intro w
+  apply firstAnswer_correct _ _ (sound w)
+  by_contra absent
+  exact none ⟨w, fun b hb => absent ((sound w b hb) ▸ hb)⟩
+
+end Halting
+
+namespace Refutations
+
+/-- Equation (31). A verified assignment gives a short run, and a short run fits the full clock. -/
+theorem bounded_run_error (verified short full : Bool)
+    (certificate : verified = true → short = true) (withinClock : short = true → full = true) :
+    ((!verified) ≠ (!full)) ↔
+      (short = true ∧ verified = false) ∨ (full = true ∧ short = false) := by
+  cases verified <;> cases short <;> cases full <;> simp_all
+
+/-- On a compiled formula both programs follow the same scan. Elsewhere they return opposite bits. -/
+def completion {X Formula : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (decode : X → Option Formula) (verified : Formula → Bool) (outside : Bool) (x : X) : Bool :=
+  match decode x with
+  | none => outside
+  | some φ => answer scan size (fun _ => true) (fun _ => !(verified φ)) x
+
+private theorem error_on_literal {X Formula : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (decode : X → Option Formula) (sat verified : Formula → Bool) (K : X → Bool)
+    (sound : ∀ φ, verified φ = true → sat φ = true)
+    (encoded : ∀ x φ, decode x = some φ →
+      K x = answer scan size (fun _ => true) (fun _ => !(sat φ)) x) (x : X) :
+    (completion scan size decode verified false x ≠ K x ∧
+     completion scan size decode verified true x ≠ K x) ↔
+      ∃ φ, decode x = some φ ∧ firstSign scan (size x) = some true ∧
+        sat φ = true ∧ verified φ = false := by
+  cases d : decode x with
+  | none => cases K x <;> simp [completion, d]
+  | some φ =>
+    have hx := encoded x φ d
+    cases event : firstSign scan (size x) with
+    | none => simp [completion, d, hx, answer, event]
+    | some sign =>
+      cases sign with
+      | false => simp [completion, d, hx, answer, event]
+      | true =>
+        have success := sound φ
+        cases hs : sat φ <;> cases hv : verified φ <;>
+          simp_all [completion, answer]
+
+/-- Equation (32), assuming the truth rule on the compiled inputs and arbitrarily long padding. -/
+theorem common_error_iff {X Formula : Type} (scan : ℕ → Option Bool) (size : X → ℕ)
+    (decode : X → Option Formula) (sat verified : Formula → Bool) (K : X → Bool)
+    (sound : ∀ φ, verified φ = true → sat φ = true)
+    (encoded : ∀ x φ, decode x = some φ →
+      K x = answer scan size (fun _ => true) (fun _ => !(sat φ)) x)
+    (padding : ∀ φ n, ∃ x, decode x = some φ ∧ n ≤ size x) :
+    (∃ x, completion scan size decode verified false x ≠ K x ∧
+          completion scan size decode verified true x ≠ K x) ↔
+      (∃ n, firstSign scan n = some true) ∧ (∃ φ, sat φ = true ∧ verified φ = false) := by
+  have atInput := error_on_literal scan size decode sat verified K sound encoded
+  constructor
+  · rintro ⟨x, errors⟩
+    obtain ⟨φ, _, event, yes, miss⟩ := (atInput x).mp errors
+    exact ⟨⟨size x, event⟩, ⟨φ, yes, miss⟩⟩
+  · rintro ⟨⟨t, event⟩, φ, yes, miss⟩
+    obtain ⟨x, literal, large⟩ := padding φ t
+    exact ⟨x, (atInput x).mpr ⟨φ, literal, firstSign_later event large, yes, miss⟩⟩
+
+/-- Use the oracle on the prescribed family and at finitely many other inputs. -/
+def tableReply {X : Type} [DecidableEq X] (inside oracle : X → Bool) (table : List X) (x : X) :
+    Bool := if inside x = true ∨ x ∈ table then oracle x else false
+
+/-- Section 29 permits one stored bit to cover an entire recognizable class of queries.
+Protect the class of the reported graph as well, even if it was never queried. -/
+theorem finite_class_use {X Label : Type} (classOf : X → Label) (inside oracle K : X → Bool)
+    (reply : List Label → X → Bool)
+    (stored : ∀ t x, inside x = true ∨ classOf x ∈ t → reply t x = oracle x)
+    (away : ∀ x, inside x = false → oracle x = K x)
+    (asked : X → Prop) (report : (X → Bool) → Option X)
+    (replay : ∀ f, (∀ x, asked x → oracle x = f x) → report oracle = report f)
+    (cover : ∃ t : List Label, ∀ x, asked x → inside x = false → classOf x ∈ t)
+    (error : ∀ t, ∃ x, report (reply t) = some x ∧ reply t x ≠ K x) :
+    ∃ x, report oracle = some x ∧ inside x = true ∧ oracle x ≠ K x := by
+  obtain ⟨table, covers⟩ := cover
+  have agrees (t : List Label) (includes : ∀ c ∈ table, c ∈ t) :
+      report oracle = report (reply t) := by
+    apply replay
+    intro x seen
+    have known : inside x = true ∨ classOf x ∈ t := by
+      cases h : inside x with
+      | true => exact Or.inl rfl
+      | false => exact Or.inr (includes _ (covers x seen h))
+    exact (stored t x known).symm
+  obtain ⟨x, returned, _⟩ := error table
+  have reported : report oracle = some x := (agrees table (fun _ h => h)).trans returned
+  have again := agrees (classOf x :: table) (fun _ h => List.mem_cons_of_mem _ h)
+  obtain ⟨y, returnedAgain, wrong⟩ := error (classOf x :: table)
+  have eq : x = y := Option.some.inj (reported.symm.trans (again.trans returnedAgain))
+  subst y
+  have fixed := stored (classOf x :: table) x (Or.inr (by simp))
+  have miss : oracle x ≠ K x := fixed ▸ wrong
+  have inFamily : inside x = true := by
+    cases h : inside x with
+    | false => exact (miss (away x h)).elim
+    | true => rfl
+  exact ⟨x, reported, inFamily, miss⟩
+
+/-- The individual-graph table of §25 has one label per graph. -/
+theorem finite_use {X : Type} [DecidableEq X] (inside oracle K : X → Bool)
+    (away : ∀ x, inside x = false → oracle x = K x)
+    (asked : X → Prop) (report : (X → Bool) → Option X)
+    (replay : ∀ reply, (∀ x, asked x → oracle x = reply x) → report oracle = report reply)
+    (cover : ∃ table : List X, ∀ x, asked x → inside x = false → x ∈ table)
+    (error : ∀ table : List X, ∃ x, report (tableReply inside oracle table) = some x ∧
+                                     tableReply inside oracle table x ≠ K x) :
+    ∃ x, report oracle = some x ∧ inside x = true ∧ oracle x ≠ K x :=
+  finite_class_use id inside oracle K (tableReply inside oracle)
+    (fun t x h => if_pos (show inside x = true ∨ x ∈ t from h)) away asked report replay cover error
+
+/-- The delayed solver stops giving assignments from the first length that sees a halt. -/
+def delayedCheck {Formula : Type} (size : Formula → ℕ) (checked : Formula → Bool)
+    (halt : ℕ) (φ : Formula) : Bool := if halt ≤ size φ then false else checked φ
+
+/-- The extraction in (34) after the program p(p) has supplied a halt beyond the bound.
+The hypothesis bounds finite first misses only, so a long satisfiable formula is used first. -/
+theorem bounded_first_miss {Formula Assignment : Type} (size : Formula → ℕ)
+    (satisfies : Formula → Assignment → Prop) (checked : Formula → Bool) (bound halt : ℕ)
+    (late : bound < halt) (long : ∀ n, ∃ φ a, n ≤ size φ ∧ satisfies φ a)
+    (finiteBound : (∃ φ a, satisfies φ a ∧ delayedCheck size checked halt φ = false) →
+      ∃ φ a, size φ ≤ bound ∧ satisfies φ a ∧ delayedCheck size checked halt φ = false) :
+    ∃ φ a, size φ ≤ bound ∧ satisfies φ a ∧ checked φ = false := by
+  obtain ⟨φ, a, reached, valid⟩ := long halt
+  obtain ⟨ψ, c, small, witness, miss⟩ :=
+    finiteBound ⟨φ, a, valid, by simp [delayedCheck, reached]⟩
+  have before : ¬halt ≤ size ψ := Nat.not_le_of_lt (lt_of_le_of_lt small late)
+  exact ⟨ψ, c, small, witness, by simpa [delayedCheck, before] using miss⟩
+
+end Refutations
+
+namespace HarmonicErrors
+
+/-- Equation (36), with a true bit for an error and a count in the natural numbers. -/
+theorem parity_and_count (left right truth : Bool) :
+    Bool.xor (Bool.xor left truth) (Bool.xor right truth) = Bool.xor left right ∧
+    (Bool.xor left truth).toNat + (Bool.xor right truth).toNat =
+      (Bool.xor left right).toNat + 2 * ((Bool.xor left truth) && (Bool.xor right truth)).toNat := by
+  cases left <;> cases right <;> cases truth <;> decide
+
+/-- The rounds assigned to length k are precisely the odd multiples of 2^k. -/
+def pays (miss : ℕ → Prop) (n : ℕ) : Prop := ∃ k j : ℕ, miss k ∧ n = (2 * j + 1) * 2 ^ k
+
+theorem first_payment (miss : ℕ → Prop) (b : ℕ) (first : miss b) (before : ∀ k < b, ¬miss k) :
+    pays miss (2 ^ b) ∧ ∀ n, pays miss n → 2 ^ b ≤ n := by
+  refine ⟨⟨b, 0, first, by simp⟩, ?_⟩
+  rintro n ⟨k, j, hit, rfl⟩
+  have hb : b ≤ k := Nat.le_of_not_gt (fun lt => before k lt hit)
+  calc
+    2 ^ b ≤ 2 ^ k := Nat.pow_le_pow_right (by decide) hb
+    _ = 1 * 2 ^ k := by simp
+    _ ≤ (2 * j + 1) * 2 ^ k := Nat.mul_le_mul_right _ (by omega)
+
+end HarmonicErrors
+
+namespace LengthTests
+
+/-- A continuation of length b - j distinguishes each pair of states up to the first mark. -/
+theorem states_before_first_mark {Q : Type} (state : ℕ → Q) (step : Q → Q) (mark : Q → Bool)
+    (advance : ∀ n, state (n + 1) = step (state n)) {b : ℕ}
+    (hit : mark (state b) = true) (before : ∀ k < b, mark (state k) = false)
+    {i j : ℕ} (ij : i < j) (jb : j ≤ b) : state i ≠ state j := by
+  intro same
+  have follows (r : ℕ) : state (i + r) = state (j + r) := by
+    induction r with
+    | zero => simpa using same
+    | succ r ih =>
+      rw [Nat.add_succ, Nat.add_succ, advance (i + r), advance (j + r), ih]
+  have different := congrArg mark (follows (b - j))
+  have atHit : j + (b - j) = b := by omega
+  rw [atHit, hit, before _ (by omega)] at different
+  contradiction
+
+/-- The counter capped at b stays in 0,...,b and first reaches b at time b. -/
+theorem capped_counter (b k : ℕ) :
+    min k b ≤ b ∧ min (k + 1) b = min (min k b + 1) b ∧ (min k b = b ↔ b ≤ k) := by
+  omega
+
+/-- Two distinct unit prefixes with the same response row expose a wrong distinguished bit. -/
+theorem index_collision {n : ℕ} (row : (Fin n → Bool) → Fin n → Bool) {u v : Fin n → Bool}
+    (different : u ≠ v) (same : row u = row v) :
+    ∃ j, row u j ≠ u j ∨ row v j ≠ v j := by
+  by_contra! allCorrect
+  apply different
+  funext j
+  obtain ⟨left, right⟩ := allCorrect j
+  exact left.symm.trans ((congrFun same j).trans right)
+
+/-- Test a count s on a delayed solver with first miss b. In the second case each
+pair i < j ≤ s has a common continuation distinguishing the two length tests. -/
+theorem test_state_count (delayed original : ℕ → Prop) {s b : ℕ}
+    (first : delayed b) (before : ∀ k < b, ¬ delayed k)
+    (agree : ∀ k < s, delayed k ↔ original k) :
+    (∃ k < s, original k) ∨
+      (s ≤ b ∧ ∀ i j, i < j → j ≤ s →
+        ¬ delayed (i + (b - j)) ∧ delayed (j + (b - j))) := by
+  by_cases early : b < s
+  · exact Or.inl ⟨b, early, (agree b early).mp first⟩
+  · refine Or.inr ⟨by omega, ?_⟩
+    intro i j ij js
+    refine ⟨before _ (by omega), ?_⟩
+    rw [show j + (b - j) = b by omega]
+    exact first
+
+/-- A length-decreasing transfer for the same solver excludes the second return of §33. -/
+theorem below_bound_of_descent (miss : ℕ → Prop) {s b : ℕ}
+    (first : miss b) (before : ∀ k < b, ¬ miss k)
+    (descend : ∀ k, s ≤ k → miss k → ∃ j < k, miss j) : b < s := by
+  by_contra! late
+  obtain ⟨j, earlier, hit⟩ := descend b late first
+  exact before j earlier hit
+
+end LengthTests
+
+namespace FirstCopy
+
+/-- The gate formula gives either the solver's own miss or a decoded one. -/
+theorem choose_start {X : Type} (sat hit : X → Prop) (size : X → ℕ)
+    (m : ℕ) (q : X) (long : m ≤ size q)
+    (gates : sat q ↔ ∃ x, size x = m ∧ sat x ∧ ¬hit x) (sound : hit q → sat q) :
+    ∃ d, m ≤ size d ∧ ¬hit d ∧ (sat d ↔ sat q) := by
+  by_cases done : hit q
+  · obtain ⟨x, len, yes, no⟩ := gates.mp (sound done)
+    exact ⟨x, len.ge, no, iff_of_true yes (sound done)⟩
+  · exact ⟨q, long, done, Iff.rfl⟩
+
+/-- Keeping all earlier successes gives one change precisely on the positive rows. -/
+theorem unique_change (hit : ℕ → Prop) (lo hi : ℕ) (start : ¬hit lo) (bounds : lo ≤ hi)
+    (keep : ∀ i, hit i → hit (i + 1)) :
+    hit hi ↔ ∃! i, lo ≤ i ∧ i < hi ∧ ¬hit i ∧ hit (i + 1) := by
+  have carry : ∀ {i j : ℕ}, i ≤ j → hit i → hit j := by
+    intro i j le h
+    induction le with
+    | refl => exact h
+    | step _ ih => exact keep _ ih
+  constructor
+  · intro last
+    have change : ∃ i, lo ≤ i ∧ i < hi ∧ ¬hit i ∧ hit (i + 1) := by
+      induction bounds with
+      | refl => exact (start last).elim
+      | @step j le ih =>
+        by_cases prev : hit j
+        · obtain ⟨i, a, b, c, d⟩ := ih prev
+          exact ⟨i, a, by omega, c, d⟩
+        · exact ⟨j, le, Nat.lt_succ_self _, prev, last⟩
+    obtain ⟨i, entry⟩ := change
+    refine ⟨i, entry, ?_⟩
+    rintro j ⟨_, _, before, after⟩
+    rcases lt_trichotomy j i with left | eq | right
+    · exact (entry.2.2.1 (carry left after)).elim
+    · exact eq
+    · exact (before (carry right entry.2.2.2)).elim
+  · rintro ⟨i, ⟨_, lt, _, after⟩, _⟩
+    exact carry lt after
+
+/-- The witness obtained at the change verifies on the shorter, failed input. -/
+theorem transfer {X Y : Type} (pad : X → X) (project : X → Y → Y)
+    (valid : X → Y → Prop) (raw enlarged : X → Prop)
+    (lift : ∀ x a, valid (pad x) a → valid x (project x a))
+    (keep : ∀ x, raw x → enlarged x)
+    (success : ∀ x, enlarged x → ∃ a, valid x a)
+    (d : X) (before : ¬enlarged d) (after : enlarged (pad d)) :
+    ¬raw d ∧ ∃ a, valid (pad d) a ∧ valid d (project d a) := by
+  obtain ⟨a, yes⟩ := success _ after
+  exact ⟨fun h => before (keep _ h), a, yes, lift _ _ yes⟩
+
+end FirstCopy
+
+namespace ParityQuestions
+
+/-- With a witness for the first two replies, their sum is the only possible third reply. -/
+theorem third_bit {X : Type} (p q : X → Bool) (a b c : Bool)
+    (pair : ∃ x, p x = a ∧ q x = b) :
+    (∃ x, p x = a ∧ q x = b ∧ (p x ^^ q x) = c) ↔ (a ^^ b) = c := by
+  constructor
+  · rintro ⟨x, rfl, rfl, h⟩
+    exact h
+  · obtain ⟨x, h, k⟩ := pair
+    exact fun sum => ⟨x, h, k, by rw [h, k, sum]⟩
+
+/-- A fixed first input leaves an affine function of the second input. -/
+theorem gate_pair (g : Bool → Bool → Bool) (a b c : Bool)
+    (agree : ∀ s : Bool, ∃ x y, x = a ∧ (g x y ^^ (s && y)) = (c ^^ (s && b))) :
+    g a b = c := by
+  let slope := g a false ^^ g a true
+  have line (z : Bool) : (g a z ^^ (slope && z)) = g a false := by
+    cases z <;> cases l : g a false <;> cases h : g a true <;> simp [slope, l, h]
+  obtain ⟨x, y, rfl, eq⟩ := agree slope
+  have same := (line b).trans ((line y).symm.trans eq)
+  exact Bool.xor_left_inj.mp same
+
+end ParityQuestions
+
+namespace Sampling
+
+/-- The unfinished strings after two tosses, with the strict bound when one suffices. -/
+theorem second_toss {a j s u : ℕ} (target : j ≤ s)
+    (capacity : 1 + 2 * (a + (s - j)) ≤ u * (2 * s))
+    (narrow : 1 + 2 * (a + (s - j)) ≤ 2 * s → u < 2) :
+    j ≤ a ↔ 2 ≤ u := by
+  constructor
+  · intro yes
+    by_contra small
+    have h : u * (2 * s) ≤ 1 * (2 * s) :=
+      Nat.mul_le_mul_right _ (by omega)
+    omega
+  · intro wide
+    by_contra no
+    have h := narrow (by omega)
+    omega
+
+/-- Use the subtype of valid words. The distinguished word is always present. -/
+theorem first_two {W : Type} (base : W) (L : ℕ) (f : W → ℕ) (g : ℕ → Option W)
+    (encode : ∀ x, f x < L ∧ g (f x) = some x)
+    (decode : ∀ i x, i < L → g i = some x → f x = i)
+    (occupied : ∀ i, 2 * i < L → ∃ x, g i = some x) :
+    (∃ x, x ≠ base) ↔ ∃ i x, i < 2 ∧ i < L ∧ g i = some x ∧ x ≠ base := by
+  constructor
+  · rintro ⟨x, hx⟩
+    by_cases small : L ≤ 2
+    · obtain ⟨lt, eq⟩ := encode x
+      exact ⟨f x, x, by omega, lt, eq, hx⟩
+    obtain ⟨y, hy⟩ := occupied 0 (by omega)
+    by_cases first : y = base
+    · obtain ⟨z, hz⟩ := occupied 1 (by omega)
+      refine ⟨1, z, by decide, by omega, hz, ?_⟩
+      intro second
+      have h := decode 0 y (by omega) hy
+      have k := decode 1 z (by omega) hz
+      rw [first] at h
+      rw [second] at k
+      omega
+    · exact ⟨0, y, by decide, by omega, hy, first⟩
+  · rintro ⟨_, x, _, _, _, hx⟩
+    exact ⟨x, hx⟩
+
+/-- Numbers of toss vertices, blanks and other leaves in a finite tree.
+    A branch is allowed to make a redundant toss. -/
+inductive Totals : ℕ → ℕ → ℕ → Prop
+  | blank : Totals 0 1 0
+  | word : Totals 0 0 1
+  | toss {i b w j c v : ℕ} : Totals i b w → Totals j c v →
+      Totals (i + j + 1) (b + c) (w + v)
+
+theorem Totals.leaves {i b w : ℕ} (t : Totals i b w) : b + w = i + 1 := by
+  induction t <;> omega
+
+theorem extra_blanks {i j b c k : ℕ} (actual : Totals i b k) (best : Totals j c k) :
+    b + j = c + i := by
+  have := actual.leaves
+  have := best.leaves
+  omega
+
+theorem few_blanks {i j b c w k p e : ℕ} (actual : Totals i b w) (best : Totals j c k)
+    (missing : k ≤ w + e) (budget : i ≤ j + p) : b ≤ c + p + e := by
+  have := actual.leaves
+  have := best.leaves
+  omega
+
+/-- At the last level the two successor counts are the actual and prescribed
+    numbers of nonblank leaves. At earlier levels they are unfinished counts. -/
+theorem many_leaves {u v next ideal p b : ℕ} (digits : 2 * v ≤ ideal + 1)
+    (survive : ideal ≤ next + 2 * b)
+    (listed : next + (2 * p + 2 * b + 4) ≤ 2 * u) : v + p + 2 ≤ u := by
+  omega
+
+/-- The precision in §§32s–32t before division by the multiplicity of each input. -/
+theorem estimate_bound {u v H k e p : ℚ} (block : 2 ≤ H) (error : 0 ≤ e) (small : 2 * e ≤ 1)
+    (capacity : k ≤ H * v) (rounding : H * v < k + H)
+    (excess : v + p + 2 ≤ u) (width : u ≤ (1 + e) * v + p) :
+    k ≤ H * (u - p - 2) ∧ H * (u - p - 2) - 1 ≤ (1 + e) * (k - 1) := by
+  have nonneg : 0 ≤ H := by linarith
+  constructor
+  · exact capacity.trans (mul_le_mul_of_nonneg_left (by linarith) nonneg)
+  · have room : 0 ≤ (1 - e) * (H - 2) :=
+      mul_nonneg (by linarith) (by linarith)
+    have hi := mul_le_mul_of_nonneg_left width nonneg
+    have hi' := mul_lt_mul_of_pos_left rounding (show 0 < 1 + e by linarith)
+    linarith only [hi, hi', room, small]
+
+end Sampling
+
+namespace ReducedInput
+
+/-- The verified output of the two calls in (41), after a halt at step h. -/
+def checked {X : Type} (core : X → X) (size : X → ℕ) (raw : X → Bool) (h : ℕ) (x : X) :
+    Bool := if h ≤ size (core x) then false else raw x || raw (core x)
+
+theorem miss_on_core {X : Type} (core : X → X) (size : X → ℕ) (raw : X → Bool)
+    (idem : ∀ x, core (core x) = core x) {h : ℕ} {x : X}
+    (miss : checked core size raw h x = false) :
+    checked core size raw h (core x) = false := by
+  by_cases late : h ≤ size (core x)
+  · simp [checked, idem, late]
+  · simp [checked, late] at miss
+    simp [checked, idem, late, miss.2]
+
+theorem first_miss_is_fixed {X : Type} (core : X → X) (size : X → ℕ) (raw : X → Bool)
+    (sat : X → Prop) (idem : ∀ x, core (core x) = core x)
+    (project : ∀ x, sat x → sat (core x)) (shrink : ∀ x, core x ≠ x → size (core x) < size x)
+    {h : ℕ} {x : X} (yes : sat x) (miss : checked core size raw h x = false)
+    (least : ∀ y, sat y → checked core size raw h y = false → size x ≤ size y) : core x = x := by
+  by_contra different
+  exact (Nat.not_le_of_lt (shrink x different))
+    (least (core x) (project x yes) (miss_on_core core size raw idem miss))
+
+theorem raw_miss_below_gate {X : Type} (core : X → X) (size : X → ℕ) (raw : X → Bool)
+    {h : ℕ} {x : X} (early : size (core x) < h) (miss : checked core size raw h x = false) :
+    raw x = false ∧ raw (core x) = false := by
+  simpa [checked, Nat.not_le_of_lt early] using miss
+
+end ReducedInput
+
+namespace SignedPath
+
+/-- The list of values after departure, obtained from the edge signs. -/
+def values (x : Bool) : List Bool → List Bool
+  | [] => []
+  | e :: es => (Bool.xor x e) :: values (Bool.xor x e) es
+
+/-- A printed assignment determines the sign on every traversed edge. -/
+def signs (x : Bool) : List Bool → List Bool
+  | [] => []
+  | y :: ys => (Bool.xor x y) :: signs y ys
+
+theorem read_after_fill (es : List Bool) (x : Bool) : signs x (values x es) = es := by
+  induction es generalizing x with
+  | nil => rfl
+  | cons e es ih => cases x <;> cases e <;> simp [values, signs, ih]
+
+theorem fill_after_read (ys : List Bool) (x : Bool) : values x (signs x ys) = ys := by
+  induction ys generalizing x with
+  | nil => rfl
+  | cons y ys ih => cases x <;> cases y <;> simp [values, signs, ih]
+
+theorem distinct_histories {es fs : List Bool} (different : es ≠ fs) (x : Bool) :
+    values x es ≠ values x fs := by
+  intro same
+  exact different (by simpa [read_after_fill] using congrArg (signs x) same)
+
+end SignedPath
+
+namespace TrialWeights
+
+/-- With integer weights, keep misses at their weight and double successes. -/
+theorem one_round (missed solved : ℕ) (majority : solved ≤ missed) :
+    2 * (missed + 2 * solved) ≤ 3 * (missed + solved) := by omega
+
+theorem total_after (total : ℕ → ℕ) (step : ∀ n, 2 * total (n + 1) ≤ 3 * total n) (r : ℕ) :
+    2 ^ r * total r ≤ 3 ^ r * total 0 := by
+  induction r with
+  | zero => simp
+  | succ n ih =>
+    calc
+      2 ^ (n + 1) * total (n + 1) = 2 ^ n * (2 * total (n + 1)) := by rw [pow_succ]; ac_rfl
+      _ ≤ 2 ^ n * (3 * total n) := Nat.mul_le_mul_left _ (step n)
+      _ = 3 * (2 ^ n * total n) := by ac_rfl
+      _ ≤ 3 * (3 ^ n * total 0) := Nat.mul_le_mul_left _ ih
+      _ = 3 ^ (n + 1) * total 0 := by rw [pow_succ]; ac_rfl
+
+theorem eight_rounds : 8 * 3 ^ 8 < (4 : ℕ) ^ 8 := by decide
+
+end TrialWeights
+
+namespace ForcedChoice
+
+/-- A restriction path from a satisfiable root to a false leaf loses a solution at a step. -/
+theorem first_loss (alive : ℕ → Prop) (root : alive 0) {n : ℕ} (leaf : ¬alive n) :
+    ∃ i < n, alive i ∧ ¬alive (i + 1) := by
+  induction n with
+  | zero => exact (leaf root).elim
+  | succ n ih =>
+    by_cases live : alive n
+    · exact ⟨n, Nat.lt_succ_self n, live, leaf⟩
+    · obtain ⟨i, hi, before, after⟩ := ih live
+      exact ⟨i, Nat.lt_trans hi (Nat.lt_succ_self n), before, after⟩
+
+theorem other_bit_extends (viable : Bool → Prop) (someBit : ∃ b, viable b)
+    (chosen : Bool) (lost : ¬viable chosen) : viable (!chosen) := by
+  obtain ⟨b, hb⟩ := someBit
+  cases chosen <;> cases b <;> simp_all
+
+/-- The first checked bit from either of the two complete formulas, with zero as fallback. -/
+def pick (left right : Option Bool) : Bool :=
+  match left with
+  | some b => b
+  | none => right.getD false
+
+theorem loss_after_both_calls (viable : Bool → Prop) (left right : Option Bool)
+    (validLeft : ∀ b, left = some b → viable b)
+    (validRight : ∀ b, right = some b → viable b)
+    (lost : ¬viable (pick left right)) : left = none ∧ right = none := by
+  cases left with
+  | some b => exact (lost (validLeft b rfl)).elim
+  | none =>
+    cases right with
+    | some b => exact (lost (validRight b rfl)).elim
+    | none => exact ⟨rfl, rfl⟩
+
+theorem paired_error (chosen forced mask : Bool) :
+    (Bool.xor chosen mask ≠ Bool.xor forced mask) ↔ chosen ≠ forced := by
+  cases chosen <;> cases forced <;> cases mask <;> decide
+
+end ForcedChoice
+
+namespace EdgeChoice
+
+variable {Edge : Type*}
+
+/-- A sound acceptance test that accepts every bare witness has the same upward closure. -/
+theorem upward_closure (bare accepts : Finset Edge → Prop)
+    (acceptsBare : ∀ U, bare U → accepts U)
+    (sound : ∀ H, accepts H → ∃ U, bare U ∧ U ⊆ H) (G : Finset Edge) :
+    (∃ H, H ⊆ G ∧ accepts H) ↔ ∃ U, bare U ∧ U ⊆ G := by
+  constructor
+  · rintro ⟨H, sub, yes⟩
+    obtain ⟨U, witness, inside⟩ := sound H yes
+    exact ⟨U, witness, inside.trans sub⟩
+  · rintro ⟨U, witness, sub⟩
+    exact ⟨U, sub, acceptsBare U witness⟩
+
+/-- A lost acceptance along a finite extension occurs at one new edge. -/
+theorem added_edge_loss [DecidableEq Edge] (accepts : Finset Edge → Prop) (H extra : Finset Edge)
+    (start : accepts H) (finish : ¬accepts (H ∪ extra)) :
+    ∃ G, H ⊆ G ∧ G ⊆ H ∪ extra ∧
+      ∃ e ∈ extra, e ∉ G ∧ accepts G ∧ ¬accepts (insert e G) := by
+  classical
+  induction extra using Finset.induction_on with
+  | empty => exact (finish (by simpa using start)).elim
+  | @insert e rest _ ih =>
+    have last : H ∪ insert e rest = insert e (H ∪ rest) := by
+      ext x
+      simp
+    have sub : H ∪ rest ⊆ H ∪ insert e rest := last ▸ Finset.subset_insert _ _
+    by_cases before : accepts (H ∪ rest)
+    · have lost : ¬accepts (insert e (H ∪ rest)) := last ▸ finish
+      have absent : e ∉ H ∪ rest := by
+        intro present
+        exact lost (by simpa [Finset.insert_eq_of_mem present] using before)
+      exact ⟨H ∪ rest, Finset.subset_union_left, sub, e, Finset.mem_insert_self ..,
+        absent, before, lost⟩
+    · obtain ⟨G, left, right, f, mem, fresh, yes, no⟩ := ih before
+      exact ⟨G, left, right.trans sub, f, Finset.mem_insert_of_mem mem, fresh, yes, no⟩
+
+end EdgeChoice
+
+namespace VertexChoice
+
+/-- A vertex-minimal positive test containing a witness consists of that witness
+    if every induced subgraph retaining the witness still passes the test. -/
+theorem terminal_witness {V : Type*} [DecidableEq V] (passes : Finset V → Prop)
+    (J U : Finset V) (inside : U ⊆ J)
+    (keeps : ∀ A, U ⊆ A → A ⊆ J → passes A)
+    (terminal : ∀ v ∈ J, ¬passes (J.erase v)) : J = U := by
+  apply Finset.Subset.antisymm ?_ inside
+  intro v hv
+  by_contra outside
+  have retained : U ⊆ J.erase v := by
+    intro w hw
+    exact Finset.mem_erase.mpr ⟨fun eq => outside (eq ▸ hw), inside hw⟩
+  exact terminal v hv (keeps _ retained (Finset.erase_subset v J))
+
+end VertexChoice
+
+end MastersTools

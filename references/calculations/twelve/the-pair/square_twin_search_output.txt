@@ -1,0 +1,54 @@
+### exhaustive over the family, python3 square_twin_search.py 11 18 3
+d=1 n=11: 2 digraphs with X; Hamiltonian both 0, neither 2, exactly one 0; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=12: 3 digraphs with X; Hamiltonian both 0, neither 3, exactly one 0; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=13: 19 digraphs with X; Hamiltonian both 0, neither 19, exactly one 0; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=14: 73 digraphs with X; Hamiltonian both 4, neither 69, exactly one 0; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=15: 349 digraphs with X; Hamiltonian both 8, neither 341, exactly one 0; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=16: 1461 digraphs with X; Hamiltonian both 46, neither 1403, exactly one 12; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=17: 7194 digraphs with X; Hamiltonian both 124, neither 7030, exactly one 40; of those, placements agree for all named pairs and m<=4: 0
+d=1 n=18: 31598 digraphs with X; Hamiltonian both 630, neither 30700, exactly one 268; of those, placements agree for all named pairs and m<=4: 0
+d=2 n=11: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=12: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=13: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=14: 3 digraphs with X; Hamiltonian both 0, neither 3, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=15: 7 digraphs with X; Hamiltonian both 0, neither 7, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=16: 37 digraphs with X; Hamiltonian both 0, neither 37, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=17: 125 digraphs with X; Hamiltonian both 0, neither 125, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=2 n=18: 664 digraphs with X; Hamiltonian both 4, neither 660, exactly one 0; of those, placements agree for all named pairs and m<=5: 0
+d=3 n=11: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=12: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=13: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=14: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=15: 0 digraphs with X; Hamiltonian both 0, neither 0, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=16: 1 digraphs with X; Hamiltonian both 0, neither 1, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=17: 7 digraphs with X; Hamiltonian both 0, neither 7, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+d=3 n=18: 25 digraphs with X; Hamiltonian both 0, neither 25, exactly one 0; of those, placements agree for all named pairs and m<=6: 0
+
+### python3 square_twin_search.py 19 19 1
+d=1 n=19: 160058 digraphs with X; Hamiltonian both 1932, neither 157182, exactly one 944; of those, placements agree for all named pairs and m<=4: 0
+
+### python3 square_twin_search.py 20 20 1
+d=1 n=20: 751641 digraphs with X; Hamiltonian both 10172, neither 735913, exactly one 5556; of those, placements agree for all named pairs and m<=4: 16
+   D : 0>5,8 1>4,9 2>6,7 3>2,14 4>0,6 5>1,7 6>3,4 7>3,5 8>1,10 9>0,11 10>11,8 11>12,9 12>13,16 13>10,18 14>15,17 15>2,19 16>12,17 17>16,14 18>13,19 19>18,15
+   D': 0>4,9 1>5,8 2>6,7 3>2,14 4>6,1 5>7,0 6>3,4 7>3,5 8>10,0 9>11,1 10>8,13 11>9,10 12>16,11 13>18,12 14>15,17 15>2,19 16>12,17 17>16,14 18>13,19 19>18,15 | X: 4>0 0>5 5>1 1>4 0>8 8>1 1>9 9>0 10>11 11>12 12>13 13>10
+   (16 constructions in all; one pair up to isomorphism)
+
+### same single arcs and pairing as the 20-vertex pair, other path lengths (counts by the component recurrence)
+d=1  longer paths between the parts: length 3  n=20  hypotheses hold (d=1)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 4
+d=1  longer paths between the parts: length 4  n=22  hypotheses hold (d=1)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 5
+d=1  longer paths between the parts: length 6  n=26  hypotheses hold (d=1)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 5
+d=1  longer paths between the parts: length 9  n=32  hypotheses hold (d=1)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 5
+d=2  longer paths between the parts: length 3  n=22  hypotheses hold (d=2)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 4
+d=2  longer paths between the parts: length 4  n=24  hypotheses hold (d=2)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 5
+d=2  longer paths between the parts: length 5  n=26  hypotheses hold (d=2)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 6
+d=2  longer paths between the parts: length 8  n=32  hypotheses hold (d=2)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 6
+d=3  longer paths between the parts: length 4  n=26  hypotheses hold (d=3)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 5
+d=3  longer paths between the parts: length 5  n=28  hypotheses hold (d=3)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 6
+d=3  longer paths between the parts: length 6  n=30  hypotheses hold (d=3)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 7
+d=4  longer paths between the parts: length 5  n=30  hypotheses hold (d=4)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 6
+d=4  longer paths between the parts: length 6  n=32  hypotheses hold (d=4)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 7
+d=5  longer paths between the parts: length 7  n=36  hypotheses hold (d=5)  Hamilton cycles: D 0, D' 1  all named pairs agree for m <= 8
+
+### generator against the census (every split of the single arcs into unions of components tested against the hypotheses)
+n=11: census 493406 classes, 25074 with exactly four exceptional vertices, 1 meeting the hypotheses for some split of the single arcs; generator 1 classes; identical: True
+n=12: census 5712809 classes, 324738 with exactly four exceptional vertices, 2 meeting the hypotheses for some split of the single arcs; generator 2 classes; identical: True

@@ -1,0 +1,18 @@
+pairings of the ends 8..15: 105
+1. (pairing, which paths have length 1): admissible 320 ; Hamiltonian (D, D'): {(False, False): 192, (False, True): 64, (True, False): 64}
+2. length classes: 3048 admissible; Hamiltonicity changes in 1344; of those, classes with any family of lengths on which all pairs of core vertices pass: 0  (8 s)
+   families on which all pairs of core vertices pass and that contain integer points:
+      ((8, 10), (9, 12), (11, 13), (14, 15)) | L2 = L1 | length classes 12 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 10), (9, 12), (11, 13), (14, 15)) | no relation | length classes 6 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 11), (9, 13), (10, 12), (14, 15)) | L2 = L1 | length classes 12 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 11), (9, 13), (10, 12), (14, 15)) | no relation | length classes 6 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 12), (9, 10), (11, 13), (14, 15)) | L2 = L1 | length classes 12 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 12), (9, 10), (11, 13), (14, 15)) | no relation | length classes 6 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 13), (9, 11), (10, 12), (14, 15)) | L2 = L1 | length classes 12 | Hamiltonian (D, D'): [(False, False)]
+      ((8, 13), (9, 11), (10, 12), (14, 15)) | no relation | length classes 6 | Hamiltonian (D, D'): [(False, False)]
+   families without integer points, by relation: {'L2 = 0': 2, 'L2 = 0; L4 = 1 + L3': 1, 'L2 = 0; L4 = -1 + L3': 1, 'L3 = 0': 6, 'L3 = 0; L4 = 1 + L2': 1, 'L3 = 0; L4 = -1 + L2': 1, 'L2 = -10; L3 = -1': 8, 'L1 = -4; L2 = -5; L3 = -1': 4, 'L2 = -9 + -1*L1; L3 = -1': 8, 'L1 = -10; L3 = -1': 8, 'L2 = 1; L3 = 0': 4, 'L2 = -5; L3 = -6': 4, 'L2 = -5; L3 = 0': 4, 'L2 = 1': 4, 'L1 = 1; L3 = 0': 4, 'L1 = -5; L3 = -6': 4, 'L2 = L1; L3 = 0': 4, 'L1 = -5; L3 = -5 + -1*L2': 4, 'L2 = -5; L3 = -5 + -1*L1': 4, 'L1 = -5; L2 = -5; L3 = 0': 4, 'L1 = 1': 4, 'L1 = -5; L2 = -4; L3 = -1': 4}
+3. explicit digraphs with all lengths <= 7: {'admissible': 160440, 'every named pair passes': 1176, "  Hamiltonian (D, D') = (False, False)": 1176}  (12 s)
+   pairings that pass: {((8, 10), (9, 12), (11, 13), (14, 15)): 294, ((8, 11), (9, 13), (10, 12), (14, 15)): 294, ((8, 12), (9, 10), (11, 13), (14, 15)): 294, ((8, 13), (9, 11), (10, 12), (14, 15)): 294}
+   (core pairs pass on the explicit digraph, lengths lie in a symbolic family): {(False, False): 159264, (True, True): 1176}
+4. 3000 random members with lengths up to 40: (explicit, symbolic) = {(False, False): 2922, (True, True): 78}  (0 s)
+5. D' equals (D with only the 4-cycle reversed) after exchanging the names 0 and 1: 271 of 271 random members
