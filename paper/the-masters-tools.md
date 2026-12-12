@@ -2043,6 +2043,236 @@ For ordinary SAT we do not know whether (30s) implies (30u). The proof $\pi$ may
 
 <!-- page break -->
 
+## 22s. How many candidates survive?
+
+Jeong Dongwoo (personal communication) suggested leaving the proof enumeration fixed and shifting the SAT search horizon instead. Enumerate polynomially clocked SAT deciders by code as in §5, with invalid codes rejecting. Let $C(b,n)$ count the indices $i<b$ correct on every string through bit length $n$. Test in the order of §22l, using exhaustive search for the correct answers. Zero is permanent. A positive count can stay unchanged for a long time and then fall.
+
+In $T$ we have
+$$
+ \forall n\;C(b,n)>0
+ \quad\longleftrightarrow\quad
+ \exists i<b\;\forall x\;\text{candidate }i\text{ is correct on }x .
+$$
+Indeed, if each candidate errs, take the maximum of their first error lengths, using zero for the empty batch. This argument works inside the theory even when $b$ is nonstandard. Thus (25) asks for proofs in $T$ of
+$$
+ E_+\to\forall b\,\exists n\;C(b,n)=0,\qquad
+ E_-\to\exists b\,\forall n\;C(b,n)>0 .
+$$
+
+Write $e_\pm(t)$ when the first sign of §16 occurs at machine step $t$ and has the indicated sign. The full trace gives $t$ by counting silent steps too. Given $t$, replay exactly $t$ steps. Both conversions are primitive recursive, though replay can be expensive in the bit length of $t$.
+
+Even $t$ and $d$ in $S$ give each other by programs provably total in $T$. From the trace construct a contradiction proof by §8 and search through its code for the least one. From a contradiction proof run the enumeration to the first sign, which must occur by (11a). Return zero on invalid inputs.
+
+**On a positive first sign** the first line of (25) is equivalent to the existence of a program $g$ provably total in $T$ with
+$$
+             T\vdash\forall t,b\quad e_+(t)\to C(b,g(t,b))=0.
+ \tag{30x}
+$$
+Return zero unless the replay verifies $e_+(t)$. Otherwise try $n=0,1,\ldots$ until the count vanishes. The first line proves termination. Conversely the returned length witnesses that line.
+
+**On a negative first sign** ask for a program $b$ provably total in $T$ with
+$$
+             T\vdash\forall t\quad e_-(t)\to\forall n\;C(b(t),n)>0 .
+ \tag{30y}
+$$
+This asks for more than a count at a finite horizon. It would supply a working Levin exponent. Convert each decider in the batch to an assignment searcher by self-reduction and take the largest of the simulation exponents of §10. One decider is correct, so the maximum works. Conversely a working exponent gives a SAT decider by checking the returned assignment, hence a batch ending at its code. These conversions are provably total in $T$.
+
+The hypothesis in (30o) is separation in $S$. In (30x) it is a particular first sign. **Suppose both lines of (25) hold.** Then $S\vdash E_+\leftrightarrow\neg\sigma$ and $S\vdash E_-\leftrightarrow\sigma$. In $B$ the negative trace and the second line of (25) give a proof of $\sigma$ in a fixed fragment, hence (30s) by §22p.
+
+Now (30y) is equivalent to (30u). Given the inputs of (30u), reflection gives $\sigma$. Run to the first sign, necessarily negative, and use (30y). Conversely a verified negative trace gives $\sigma$ by (25). Find $d$ and the $G$-proof promised in $B$, then apply (30u). In both programs return zero on invalid inputs.
+
+<!-- page break -->
+
+## 22t. What is a missed formula worth?
+
+> *Making*
+>
+> “To do science is to make judgments and decisions\
+> that always outstrip any set rules of the game.”
+>
+> — Arthur Fine, “Science Made Up: Constructivist Sociology of Scientific Knowledge,” in *The Disunity of Science* (1996), [p. 236](https://faculty.washington.edu/afine/SCIENCE%20MADE%20UP.pdf#page=5).
+
+Suppose I give you the two proof codes in (30u). You name an exponent. If I say it fails I owe you a satisfiable formula it misses and an assignment satisfying that formula. You get one more try.
+
+There is a precedent for this rule. Carmosino, Kabanets, Kolokolova and Oliveira consider what would follow from a proof in bounded arithmetic of a circuit upper bound for SAT. By Krajíček–Pudlák–Takeuti witnessing they obtain a learner whose examiner supplies just such a pair. Their circuit has to work at a given length. Our exponent has to work at every length. [Witnessing, Theorems 2.16–2.17](https://wrap.warwick.ac.uk/id/eprint/158167/1/WRAP-LEARN-uniform-circuit-lower-bounds-provability-bounded-arithmetic-Carboni-Oliveira-2021.pdf#page=22) · [Search-SAT, proof of Theorem 4.5](https://wrap.warwick.ac.uk/id/eprint/158167/1/WRAP-LEARN-uniform-circuit-lower-bounds-provability-bounded-arithmetic-Carboni-Oliveira-2021.pdf#page=43)
+
+Fix a standard finite $G\subset T$ containing a proof of $\sigma\leftrightarrow\exists k\,W(k)$. For $z=(\pi,p)$ put
+$$
+ D(z)=\mathrm{Prf}_G(\pi,\sigma)\land\mathrm{LC}(p),\qquad
+ B_G=T+\exists z\,D(z).
+$$
+Reflection gives $\sigma$ in $B_G$. Under (30s), choosing $G$ as in §22p, $B_G$ and $B$ prove the same sentences. We can play for a given $G$ even before settling (30s). Under consistency no standard $z$ passes the check.
+
+The examiner can equivalently give any length $n$ with $M(k,n)$. The search of §22l recovers a missed formula and assignment through $n$. Conversely the formula gives its length. All these checks are primitive recursive. There is no time limit on the player's computation. For two proposals we want programs $a,b$ provably total in $T$ with
+$$
+       T\vdash\forall z,n\quad D(z)\land M(a(z),n)\to W(b(z,n)).
+ \tag{30z}
+$$
+How much of $n$ do we need? Suppose $T$ proves that whenever the first proposal fails some message $j\le h(z)$ gives $W(c(z,j))$. Let $h,c$ be provably total in $T$, even on messages the examiner could never send. Then one proposal suffices. Take
+$$
+            \max\bigl(\{a(z)\}\cup\{c(z,j):j\le h(z)\}\bigr).
+$$
+By nesting this works without our ever discovering which message was correct.
+
+For a fixed standard $r\ge1$ let the player supply $r$ programs provably total in $T$. Write $k_j=f_j(z,n_1,\ldots,n_{j-1})$. Winning in $r$ proposals means
+$$
+       T\vdash\forall z,n_1,\ldots,n_r\quad
+              D(z)\to\bigvee_{j=1}^r\neg M(k_j,n_j).
+$$
+The examiner cannot produce a valid reply to every proposal. For $r=1$ this is (30u). For $r=2$ it is (30z). Can we eliminate the single reply in (30z)?
+
+<!-- page break -->
+
+## 22u. Counting the extensions
+
+Write $P\rightsquigarrow N$ if $P,N$ are countable models of $B_G$, the arithmetic of $P$ is an initial segment of that of $N$, and every exponent of $P$ fails in $N$ as in (30v).
+
+**Proposition.** The player can win in $r$ proposals exactly when there is no chain
+$$
+             N_0\rightsquigarrow N_1\rightsquigarrow\cdots
+                      \rightsquigarrow N_r .
+$$
+Given the chain, choose a valid $z$ and compute the first proposal in $N_0$. In $N_1$ find a missed length and compute the next proposal if one remains. Continue. All computations and verified replies persist to $N_r$. There the examiner has answered every proposal.
+
+For the converse take the increasing fragments $V_i$ of §22q. For each fixed standard $s\ge1$ form the following finite theories and sentences, uniformly in $i$.
+$$
+ \begin{aligned}
+       V_{i,1}&=V_i,\\
+       Q_i^s&=\exists a\,\Box_{V_{i,s}}W(\dot a),\\
+       V_{i,s+1}&=V_i+\{\neg Q_j^s:j\le i\}.
+ \end{aligned}
+$$
+The lists of axioms are primitive recursively generated and increase with $i$. For example, $V_{i,2}$ assumes that none of the first $i+1$ fragments proves that a named clock works.
+
+**Claim.** A chain of $s$ steps starts at $P$ precisely when $P\models\neg Q_i^s$ for every standard $i$.
+
+For one step use §22q. The input $z$ witnessing $D$ in $P$ persists, so the extension belongs to $B_G$. Now suppose the claim proved for $s$ steps. If $P\rightsquigarrow N$ and $s$ steps remain, $N$ satisfies all the extra axioms of $V_{i,s+1}$ for each standard $i$. An old proof counted by $Q_i^{s+1}$ would persist. Discharge the extra axioms and reflect $V_i$ in $N$. The old exponent would still work.
+
+Conversely, if every standard $Q_i^{s+1}$ fails in $P$, overspill gives a nonstandard $u$ with $\neg Q_u^{s+1}$. Inside $P$ the theory
+$$
+                V_{u,s+1}+\{\neg W(\bar a):a\in\mathbb N\}
+$$
+is consistent. As in §22q a finite refutation would prove $W$ at the largest numeral used, or at zero for an empty list. Completeness inside $P$ gives $P\rightsquigarrow N$ by the numeral map. For every standard $j$, $N\models\neg Q_j^s$. The induction hypothesis continues the chain.
+
+If no chain of $r$ steps exists, compactness and inclusion give $B_G\vdash Q_i^r$ for some standard $i$. Otherwise the largest index in each finite list would suffice to obtain a model omitting every proof on the list.
+
+On valid input search proof codes in order and propose the exponent proved to work in $V_{i,r}$. At any level $s>1$ a verified miss refutes the conclusion. By reflection for $V_i$ some extra axiom is false. Hence $Q_j^{s-1}$ for some $j\le i$, giving $Q_i^{s-1}$. Repeat one level down. At level one reflection gives a working clock. Return zero on invalid inputs or histories. This proves totality and the winning assertion in $T$.
+
+<!-- page break -->
+
+## 22v. The same axioms in two logics
+
+By reflection for $G$, $T$ proves
+$$
+                  E_G=\forall z\,\bigl(D(z)\to\exists k\,W(k)\bigr).
+$$
+How much arithmetic do we need to prove it? Take as axioms just the theorems of $T$ of the form $\forall x\exists y\,R(x,y)$ in the language of arithmetic with primitive recursive symbols and quantifier-free $R$. Allow tuples and empty blocks. Call this set $\Gamma$. Use first-order logic with equality. No further induction axioms are added.
+
+**Proposition.** The following equivalences hold for the game of §22t.
+$$
+ \begin{aligned}
+   \Gamma\vdash_{\rm intuitionistic} E_G
+       &\quad\Longleftrightarrow\quad\text{one proposal suffices},\\
+   \Gamma\vdash_{\rm classical} E_G
+       &\quad\Longleftrightarrow\quad
+         \text{some fixed finite number suffices}.
+ \end{aligned}
+$$
+
+**From programs to proofs.** For one proposal $f$, two axioms of $\Gamma$ suffice. Let $R_f(z,t)$ check a complete halting computation on $z$. Take
+$$
+ \begin{aligned}
+ &\forall z\,\exists t\,R_f(z,t),\\
+ &\forall z,t,n\;\bigl(R_f(z,t)\land D(z)\to
+                              \neg M(\operatorname{out}(t),n)\bigr).
+ \end{aligned}
+$$
+Take a trace, use its output for $k$ and generalize over $n$. This deduction is intuitionistic.
+
+For $r$ proposals take their totality axioms and the winning assertion of §22t with the program values given by checked traces. That last axiom is universal. Classically, if no exponent works, each proposal has a missed length. Choose one, compute the next proposal and continue until all $r$ have replies. This contradicts the winning assertion.
+
+**From proofs to programs.** If one proposal is impossible, take $P\rightsquigarrow N$ by §22u. Use their arithmetics as two worlds of a Kripke model, with $P$ first. Every primitive recursive computation on old inputs agrees in both worlds. Thus forcing a quantifier-free formula agrees with local truth, by induction on the formula. Each world has its own witnesses for the axioms, so the root forces $\Gamma$. It forces $D(z)$ for some $z$. To force $\exists k\,W(k)$ it would need a root integer whose clock works also in the second world. There is none.
+
+If no fixed number suffices, compactness gives an infinite chain. Use one sort per model and maps on successive arithmetics requiring initial embeddings and failure of every image clock. Each finite list of these requirements is met by §22u. Identify the arithmetic images and take their union. Each tuple occurs at some stage which supplies the witnesses required by $\Gamma$. Quantifier-free truth persists. The original $D(z)$ holds, yet every exponent has a miss by the next stage.
+
+Thus the existence of an infinite chain is equivalent to consistency of the arithmetic theory
+$$
+             \Gamma+\exists z\,D(z)+\forall k\exists n\,M(k,n).
+$$
+
+Return to Jeong Dongwoo's question. In §§22t–22v we can use $e_-(t)$ for the input check $D(z)$ and $T+E_-$ for $B_G$. The check is primitive recursive and persists to the next model. The proof searches in §22u require nothing else of it. Thus even without (30s) or (25),
+$$
+      \text{(30y)}\quad\Longleftrightarrow\quad
+      \Gamma\vdash_{\rm intuitionistic}\forall t\,
+                      \bigl(e_-(t)\to\exists k\,W(k)\bigr).
+$$
+On the positive side $\forall t,b\,\exists n\,(e_+(t)\to C(b,n)=0)$ itself belongs to $\Gamma$ if the first line of (25) holds.
+
+<!-- page break -->
+
+## 22w. One signal at each extension
+
+Can the examiner really need three models to defeat two proposals? We shall make a graph program for which $T$ proves that at most two graphs are accepted, yet even two proposals are insufficient. We first need two signals, the second later than every integer available when the first arrives.
+
+**Lemma.** For each standard $m\ge1$ there is a machine on blank input which $T$ proves signals at most $m$ times. Under consistency it never signals on the standard run. There are countable models of $S$ with successive arithmetic initial segments
+$$
+                     N_0,\ N_1,\ \ldots,\ N_m
+$$
+in which the numbers of signals are respectively $0,1,\ldots,m$.
+
+For a list of $m$ machines let $O(u_1,\ldots,u_m)$ say that the longest initial portion consisting of machines that halt on blank input has odd length. Thus for $m=2$ we get $H_{u_1}\land\neg H_{u_2}$ as in §22h.
+
+Suppose an arithmetical sentence $D$ cannot alternate at every step along a chain of $m$ inclusions of halting records starting with $D$ true. Then for some standard list
+$$
+                    S\vdash D\longleftrightarrow O(u_1,\ldots,u_m).
+$$
+Indeed, by compactness as in §22h, a finite list of halting tests already excludes such an alternation. Record the subset which halt. Each realized record determines the truth of $D$, since otherwise we could alternate on that record alone.
+
+For a realized record $X$ let $\rho(X)$ be the greatest $r$ for which there are realized records
+$$
+         X_1\subseteq\cdots\subseteq X_r\subseteq X,\qquad
+         D(X_i)\ \text{true precisely for odd }i.
+$$
+Allow the empty chain. The rank is at most $m$ and increases weakly under inclusion. It is odd exactly when $D$ holds at $X$. If the parity were wrong we could append $X$.
+
+Let $u_j$ wait until all members of some realized record of rank at least $j$ have halted. On record $X$ this happens exactly when $\rho(X)\ge j$. These finite lists give the asserted equivalence by completeness. We need no algorithm to compute the lists from $D$. [Ranks on three tests](../experiments/turnpike.py#L745)
+
+Now let a machine with parameter $a$ search $S$-proofs in code order for the first equivalence of this form with sentence code $a$ on the left. Run the indicated $u_j$ in order, advancing and signalling once at each halt. By the diagonal lemma take $D$ saying that the machine at its code issues an **even** number of signals. A standard first proof would let $S$ verify that choice of list. It would then prove both $D\leftrightarrow O$ and $D\leftrightarrow\neg O$. Thus there is no such proof.
+
+Consequently the alternating chain exists. Arrange the arithmetic initial segments by §22e. Old signals persist, and each change in parity requires a new signal. With at most $m$ signals for $m$ changes there is exactly one at each step. Its time exceeds every integer of the preceding model, since every earlier simulation was already complete there.
+
+<!-- page break -->
+
+## 22x. The cost of a finite language
+
+Use the graph deciders $P_i$ of §22g. In the game of §22t replace $\sigma$ by $D_J=(L(J)\in\mathsf P)$. A proposal $k$ says that some $P_i$ with $i\le k$ decides the language. A reply $n$ must exhibit, by exhaustive testing through bit length $n$, an error for **each** such $P_i$. The programs choosing the indices still have to be provably total in $T$.
+
+**Proposition.** If $T$ proves the graph program $J$ total and $|L(J)|\le m$, then $m+1$ proposals suffice. For each standard $m\ge1$ this bound is attained even with a fixed standard proof of $D_J$ and with $L(J)$ empty on all standard inputs.
+
+Start with the index of the machine rejecting everything. On receiving a reply $n$, tabulate all strings accepted by $J$ through length $n$. Propose the index of a clocked decider accepting exactly that table. The table can be compiled into a finite automaton with a polynomial clock. Each valid reply exhibits at least one new accepted string, since the proposed machine makes no false acceptances. After $m$ replies the table is complete. This proves the upper bound in $T$.
+
+For sharpness run the machine of §22w. At each signal time $t\ge1$ set aside $t+1$ distinct graphs
+$$
+                  X_{t,0},X_{t,1},\ldots,X_{t,t}.
+$$
+Use $G_z$ of §7 with $z=1^t0\,1^j$ for $X_{t,j}$. The blocks are disjoint and each encoding has length at least $t$. Compute the $t$ rows
+$$
+               (P_i(X_{t,0}),\ldots,P_i(X_{t,t})),\qquad i<t .
+$$
+There are $t+1$ unit vectors. **Choose the first one missing from the rows.** If it is $e_j$, accept just $X_{t,j}$ in this block. Every $P_i$ with $i<t$ now errs somewhere in the block.
+
+For example, if the two rows at $t=2$ were $(1,0,0)$ and $(0,1,1)$, we would choose $(0,1,0)$. The second decider accepts our chosen graph. It loses by accepting one more. [All tables through four rows](../experiments/turnpike.py#L767)
+
+On a given input decode $t,j$, verify a signal at step $t$ by bounded simulation and compute the rows using the indicated clocks. Reject all other inputs. This defines a provably total program. At most one graph per signal is accepted. Thus $T$ proves the size bound and hence $D_J$. Take $G$ containing this proof and the equivalence with $\exists k\,W_J(k)$.
+
+In the chain of §22w use that same proof and the same $d$ throughout. At each new signal $t$ every old index is below $t$. The whole old list fails. As in §22u this defeats $m$ proposals. Under consistency no standard signal occurs.
+
+For $m=1$ the examiner's reply can tell us the only graph in the language. To choose that graph $J$ runs every clock with index below $t$. The argument gives no single polynomial bound for this computation as $t$ varies.
+
+For SAT we still ask whether (30z) implies (30u). Under (30s), if a pair as in (30v) exists, must there be a chain of two such steps, possibly starting elsewhere?
+
+<!-- page break -->
+
 ## 23. The length of an accepting computation
 
 Work above a first-positive stage $t$. A matching $x=G_z$ of encoded length $h\ge t$ carries the transition table of a nondeterministic machine $N$ and a binary exponent $e$. Write $A_s$ for the bit which is one if some branch of $N(x)$ accepts within $s$ steps. Fix $b\ge1$ and put
@@ -2990,7 +3220,7 @@ For $k=4$, a solver which reads only $e_1$ and prints an all-zero path when $e_1
 
 Page 269 declares 83 paths complete one bet early. Four wins and five losses leave $5-8+5=2$ entries. [Figure 3](https://www.mathstat.dal.ca/FQ/Scanned/20-3/rabung.pdf#page=8) has it right, with 31 finishes on bet nine and 83 on bet ten.
 
-We add a promise. The house fixes the order of five wins and five losses and discloses only the counts. Until the list empties the gambler must cover each bet without borrowing before he sees its outcome. His least initial capital is the maximum of stake minus profit so far, taken just before each bet. Of the [252 orders](../experiments/turnpike.py#L1279), only $\mathrm{WLLLLLWWWW}$ requires more than 59 units. It requires 60.
+We add a promise. The house fixes the order of five wins and five losses and discloses only the counts. Until the list empties the gambler must cover each bet without borrowing before he sees its outcome. His least initial capital is the maximum of stake minus profit so far, taken just before each bet. Of the [252 orders](../experiments/turnpike.py#L1312), only $\mathrm{WLLLLLWWWW}$ requires more than 59 units. It requires 60.
 
 After $\mathrm{WLLLLL}$ the list is $2,3,4,6,8,10,12,14$. His profit is $6-(6+8+10+12+14)=-44$. The fifth loss tells him that all four remaining bets must win. He has $59-44=15$ units left. He needs $2+14=16$ to place the first of them.
 
@@ -3129,7 +3359,7 @@ Take $N\ge2$. Each square root at most doubles the degree of the field obtained 
 
 For $R_n$ the first root is $\sqrt{n+1}$. If $n+1=a^2$ it is free and the next radicand is $(a-1)(a^2+a-1)$. The factors are coprime and the second lies strictly between consecutive squares. Once a root $x$ doubles the degree, changing its sign fixes the preceding field and makes the next radicand $1+jx$ negative. Thus this radicand cannot be a square in the current real field. Each subsequent root doubles the degree. The output recovers every inner value by $x_{j+1,n}=(x_{j,n}^2-1)/j$. Section 38c counts the roots for all rows together.
 
-Already $R_4$ and $R_5$ together cost seven roots. Write $T_j(X)=(X^2-1)/j$ and $P_n(X)=(T_n\circ\cdots\circ T_2)(X)-1$. Then $P_n(R_n)=0$. For the sum $Z=R_4+R_5$ the resultant of $P_4(Y)$ and $P_5(Z-Y)$ in $Y$ is [irreducible of degree 128](../experiments/turnpike.py#L1507). The pair $C_4,C_5$ costs four.
+Already $R_4$ and $R_5$ together cost seven roots. Write $T_j(X)=(X^2-1)/j$ and $P_n(X)=(T_n\circ\cdots\circ T_2)(X)-1$. Then $P_n(R_n)=0$. For the sum $Z=R_4+R_5$ the resultant of $P_4(Y)$ and $P_5(Z-Y)$ in $Y$ is [irreducible of degree 128](../experiments/turnpike.py#L1540). The pair $C_4,C_5$ costs four.
 
 For a receiver rounding to quarters as in §49, the answer is 3 from $R_7$ on. Indeed $u_j=x_{j,n}/(j+1)$ satisfies
 $$
@@ -3158,7 +3388,7 @@ Now adjoin the second roots together, then the third roots of the rows still run
 $$
        [K(R_n:n\in D):K]=2^{\sum_{n\in D}(n-2)} .
 $$
-At $N=100$ the [57 selected rows](../experiments/turnpike.py#L1507) alone require at least 3317 roots. The entire list $C_1,\ldots,C_{100}$ costs 99.
+At $N=100$ the [57 selected rows](../experiments/turnpike.py#L1540) alone require at least 3317 roots. The entire list $C_1,\ldots,C_{100}$ costs 99.
 
 It remains to count the rows. The product of all $d_n$ for $3\le n\le N$ has logarithm $2N\log N+O(N)$. Since $4d_n=(2n-1)^2-5$, only primes $p\equiv\pm1\pmod5$ besides 5 occur, by quadratic reciprocity. The two simple roots lift uniquely to each power $p^a$. Also $25\nmid d_n$. Thus the contribution of primes through $2N$ is at most
 $$
