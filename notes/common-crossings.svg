@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 414" width="960" height="414" role="img" aria-labelledby="title desc">
+  <title id="title">Three pairs of wires cross in both drawings</title>
+  <desc id="desc">The six nonzero residues modulo seven are sent to their ranks by multiplication by two on the left and three on the right. The labels at each end are wire names. The pairs 2 and 4, 2 and 5, and 3 and 5 cross in both drawings.</desc>
+  <rect width="960" height="414" fill="#fcfbf6"/>
+  <path d="M480 24V349 M30 354H930" stroke="#cdcac1"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#182d42">
+    <g font-size="20" font-weight="bold">
+      <text x="240" y="37">Multiply by 2 modulo 7</text>
+      <text x="720" y="37">Multiply by 3 modulo 7</text>
+    </g>
+    <g font-size="15" fill="#536372">
+      <text x="240" y="60">6 crossings</text>
+      <text x="720" y="60">9 crossings</text>
+    </g>
+    <g font-size="19">
+      <g id="start">
+        <text x="43" y="95">1</text><text x="43" y="143">2</text>
+        <text x="43" y="191">3</text><text x="43" y="239">4</text>
+        <text x="43" y="287">5</text><text x="43" y="335">6</text>
+      </g>
+      <use href="#start" x="480"/>
+      <text x="425" y="95">4</text><text x="425" y="143">1</text>
+      <text x="425" y="191">5</text><text x="425" y="239">2</text>
+      <text x="425" y="287">6</text><text x="425" y="335">3</text>
+      <text x="905" y="95">5</text><text x="905" y="143">3</text>
+      <text x="905" y="191">1</text><text x="905" y="239">6</text>
+      <text x="905" y="287">4</text><text x="905" y="335">2</text>
+    </g>
+    <g fill="none" stroke="#425467" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M62 88H272L348 136H406 M62 136H196L348 232H406 M62 184H120L348 328H406
+               M62 232H120L348 88H406 M62 280H196L348 184H406 M62 328H272L348 280H406"/>
+      <path transform="translate(480)" d="M62 88H158L310 184H406 M62 136H82L386 328H406
+               M62 184H82L234 88H310L386 136H406 M62 232H82L234 328H310L386 280H406
+               M62 280H82L386 88H406 M62 328H158L310 232H406"/>
+    </g>
+    <g stroke-width="5" fill="none">
+      <g stroke="#b43b24"><circle cx="234" cy="160" r="14"/><circle cx="828" cy="304" r="14"/><circle cx="222" cy="384" r="9"/></g>
+      <g stroke="#007e76"><circle cx="310" cy="208" r="14"/><circle cx="676" cy="208" r="14"/><circle cx="432" cy="384" r="9"/></g>
+      <g stroke="#7445a2"><circle cx="234" cy="256" r="14"/><circle cx="828" cy="112" r="14"/><circle cx="642" cy="384" r="9"/></g>
+    </g>
+    <g font-size="17" text-anchor="start">
+      <text x="242" y="390">2 and 4</text><text x="452" y="390">2 and 5</text><text x="662" y="390">3 and 5</text>
+    </g>
+  </g>
+</svg>
