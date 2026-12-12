@@ -14,13 +14,17 @@ $$
 
 Each would give one half of independence under consistency. A fixed finite fragment $F$ suffices to verify individual traces. By [(30)](paper/the-masters-tools.md#22-a-refutation-and-its-first-stage), $E_+$ is equivalent in $T$ to a refutation of $F+\theta$. Given such a refutation and **any** polynomially clocked SAT searcher, can $T$ prove that the search for a satisfiable formula the searcher misses terminates? A refutation can yield a proof of failure without supplying a failure.
 
-## The question now with Fable
+## The first stage as a SAT exponent
 
 Keep the first-positive stage $t$ of [§22s](paper/the-masters-tools.md#22s-how-many-candidates-survive) and use that very integer as the exponent of the fixed Levin search. Can we prove
 $$
              T\vdash\forall t\,\bigl(e_+(t)\to\exists n\,M(t,n)\bigr)?
 $$
 By nesting this would defeat every exponent through $t$. Under consistency, $T+E_+$ is consistent by (11b) and its first stage exceeds every standard integer. A positive answer would therefore exclude a $T$-proof of $W(\bar k)$ for any standard $k$. Larger exponents in the model would still have to be handled for the first line of (25). A negative answer gives a model of $T$ with $e_+(t)$ and $W(t)$, hence $T\nvdash\neg\sigma$.
+
+Fable found neither a proof nor a model. [§24a](paper/the-masters-tools.md#24a-one-common-error-per-failed-clock) shows that an exponent of order $t/\log t$ already suffices for every colouring formula used before the sign. At exponent $t$ any miss for large $t$ gives a matching past the sign without padding. The diagonal calculation in (31) still gives only a computation cut short.
+
+Use the padding instead to count instructions. For the fixed pair in (32a), each failed exponent gives exactly one common error. Under $e_+(t)$ the open step is to prove in $T$ that the pair has at least $t+1$ distinct common errors, or to build a model with at most $t$. The full positive implication requires unboundedly many in the model. Varying the pair on the same family of matchings can make infinitude express any $\Pi^0_2$ sentence. The question concerns the particular pair running the fixed SAT search.
 
 ## The fixed fragment question
 

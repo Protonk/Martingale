@@ -2436,6 +2436,37 @@ By (30) and (32) the question for a refutation $\pi$ is whether $T$ can prove th
 
 <!-- page break -->
 
+## 24a. One common error per failed clock
+
+Suppose the first sign is positive at step $t$. What if we give the SAT search that very exponent? Fable observed that exhaustive search already covers the colouring formulas used before the sign. In fact a smaller exponent suffices. On a satisfiable formula of $n$ bits with $v$ distinct variables, the fixed search can simulate enumeration of the assignments within $(n+2)^c2^{cv}$ steps for a fixed $c$. For the direct colouring formulas on graphs shorter than $t$, and also for every formula of length at most $t$, we have $v\le n$ and $v\le at$ for a fixed $a\ge1$. Thus it suffices to take
+$$
+ k\ \ge\ c+\frac{cat}{\log_2(at+2)}
+ \ \ge\ c+\frac{cv}{\log_2(n+2)} ,
+$$
+since $u/\log_2(u+2)$ increases. For large $t$ this costs less than $t$. Any miss at exponent $t$ then has $n>t$. Its matching $X(\varphi,0)$ already reaches the sign in (32).
+
+We can use the padding for a different purpose. **Two fixed polynomial-time programs suffice for all the clocks together.** Write $J$ for the set of graphs on which both err against $K$. In $T$ we shall have
+$$
+ e_+(t)\ \longrightarrow\ \forall b\,\bigl(|J|\ge b+1\ \longleftrightarrow\ \neg W(b)\bigr).
+\tag{32a}
+$$
+
+Start a machine on blank input at clock $k=0$. Try formulas in the order of §22l. For each $\varphi$ run the clock, check the answer and mark one instruction with the current $(k,\varphi,v_k(\varphi))$, where $v_k$ is the verified bit. **Only then** try all assignments. On a miss advance to $k+1$ and restart the list. Otherwise continue at $k$. Count every instruction from one.
+
+On $X(\varphi,j)$ run the proof scan of §7. If the first sign is positive at $t<j$, replay $j-t$ instructions of the blank-input machine. If the last instruction is marked with this very $\varphi$, both programs return $1-v_k(\varphi)$ from the mark. On every other valid graph they return opposite bits. Both reject malformed strings. The explicit table has $j$ unreachable states, so replay costs polynomial time in the graph length.
+
+At a mark on instruction $s$, the only graph tested there is $X(\varphi,t+s)$. On it $K$ answers one exactly for unsatisfiability. Thus a common error occurs precisely when the machine advances. Each failed clock is reached by nesting and contributes just its first miss. Distinct marks have distinct paddings. This proves (32a).
+
+Under $e_+(t)$, if a least working exponent $k_0$ exists, then $|J|=k_0$, even for nonstandard $k_0$. The question at exponent $t$ asks for a $(t+1)$st common error. The first line of (25) asks for infinitely many. The separate diagonal errors of §24 can all occur where the two programs give opposite answers.
+
+How much can the count alone tell us? For any primitive recursive $R$, search successively for witnesses to $R(0,s),R(1,s),\ldots$, marking one instruction per success. Use only $X((u),j)$ for the unit clause $(u)$. Here $K$ gives one before either sign and zero thereafter. If instruction $j$ is marked, let both programs give the opposite of this easily computed bit. Elsewhere on valid graphs let them disagree. Now in $T$, without any assumption on the sign,
+$$
+ |J_R|\ge b+1\quad\longleftrightarrow\quad\forall i\le b\;\exists s\;R(i,s).
+$$
+Thus infinitude of common errors can express any $\Pi^0_2$ sentence on this one family of matchings.
+
+<!-- page break -->
+
 ## 25. How many graphs a refutation inspects
 
 There is a sufficient condition on the use of a candidate program in a refutation. Fix $\pi,w$ as in §22. On $S$ use the common rule of §24. Outside $S$ start with zero and permit any finite table of changes. Each resulting program is polynomial-time, with its own clock. Suppose a deterministic procedure $Q$ consults such a program only by giving it a graph and receiving one bit. Suppose $T$ proves that $Q$ returns a genuine $K$-error for every such finite table.
