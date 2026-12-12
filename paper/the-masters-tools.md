@@ -2669,6 +2669,158 @@ There is a separate obstruction on a prescribed family of satisfiable inputs. Le
 
 <!-- page break -->
 
+## 31a. A window that can start anywhere
+
+Count the paying rounds of §30 in $(s,s+L]$ and divide by $L$. Write $\rho_{s,L}$ for this fraction, with $s\ge0$. The lower and upper Banach densities are the limits as $L$ grows of its minimum and maximum over $s$. Splitting an interval makes the minimum count superadditive and the maximum subadditive. [Li and Tu, §2](https://arxiv.org/pdf/1312.4668#page=2)
+
+In **every** window of length $2^d$ the first $d$ length tests leave just one round undecided. It is the unique multiple $r$ of $2^d$. Thus
+$$
+ 2^d\rho_{s,2^d}=\sum_{k<d}2^{d-k-1}a_k+a_{\nu_2(r)},\qquad
+ |\rho_{s,L}-\alpha_w|\le 2^{-d}+2^d/L .
+ \tag{39a}
+$$
+For the inequality cut the window into such pieces and a remainder. Both densities equal the computable real (37). The difficulty in §31 is deciding whether it is zero.
+
+How much of this follows from being able to compute each bit? Downey, Jockusch and Schupp show that a real in $[0,1]$ occurs as the lower density of a computable set exactly when it is the limit inferior of a computable rational sequence. Even a noncomputable real can occur. For a $\Sigma^0_2$ cut $\{q\in\mathbb Q:q<r\}$ they construct finite lists. Each member eventually stays on the lists, and infinitely often every entry belongs to the cut. Taking the largest entry, clipped to $[0,1]$ with zero for an empty list, gives limit inferior $r$. [Theorem 5.1 and Lemma 5.2](https://homepages.ecs.vuw.ac.nz/~downey/publications/DensityCE_JML.pdf#page=25)
+
+In [Lemma 5.3, p. 26](https://homepages.ecs.vuw.ac.nz/~downey/publications/DensityCE_JML.pdf#page=26) they add ones or zeroes until the prefix density reaches the next target to within the rounding error. The last inequality of the proof should read $\liminf_k\rho_k(A)\ge\liminf_n\rho_{s(n)}(A)$. The preceding sentence gives $t(k)\to\infty$ with $\rho_k(A)\ge\rho_{s(t(k))}(A)$. The printed direction repeats the subsequence inequality.
+
+Long runs of one bit can spoil the shifted counts. Instead, for computable rational targets $q_j\in[0,1]$, put at $n=j!+i$ in $[j!,(j+1)!)$, $j\ge1$, the bit
+$$
+                   \lfloor(i+1)q_j\rfloor-\lfloor i q_j\rfloor .
+$$
+On any piece of this block the count differs from its length times $q_j$ by less than one. A window of length $L$ meets $o(L)$ blocks uniformly in its start. For any $b$ there are at most $L/b$ whole blocks of length at least $b$, two end pieces and a fixed number of shorter blocks. Thus the window fractions stay between the eventual lower and upper bounds on the targets up to vanishing error. Each block outweighs its entire past by a factor tending to infinity, so the prefix fractions at block ends approach their targets. Both ordinary and Banach lower and upper densities are respectively $\liminf q_j$ and $\limsup q_j$.
+
+Conversely a rational $q$ lies strictly below the lower Banach density exactly when $\exists L\,\forall s\;\rho_{s,L}>q$. Tile by that length, using the fact that only finitely many fractions occur at fixed $L$. For computable bits this gives a $\Sigma^0_2$ cut. Thus allowing the window to move gives exactly the same class of possible lower densities.
+
+Even the unit lists of §31 suffice. Run a generator of the targets for $j$ steps and use the last completed rational, initially zero. Emit at most one per step. This repeats each target finitely often and skips none. On $\psi_n$ for $n\ge1$ give the all-ones assignment if the resulting bit is zero. Refuse in every other case, including $\psi_0$. This costs polynomial time in the written list. One state now suffices through the first miss on this family, whatever its later density.
+
+<!-- page break -->
+
+## 31b. Counting the solvers that miss
+
+Can the count tell us **which** solvers have missed? Take the search version of Jeong Dongwoo's batch in §22s. List all binary descriptions $w_0,w_1,\ldots$ in length order with lexicographic ties. Read a malformed code as immediate refusal. On input $i$ a fixed machine tries the formulas of §22l in order, checking the answer of $w_i$ and testing satisfiability by exhaustion. At its first miss it writes the missed string and an end mark, one symbol per instruction. Let $\tau_i$ be the instruction of that mark, or infinity if it never comes. Thus $\tau_i\ge b(w_i)+1$ for a finite miss.
+
+On round $n\ge1$ take $i=\nu_4(n)$, the largest $i$ with $4^i\mid n$. Mark the round if $\tau_i\le\lfloor\log_2 n\rfloor$. This takes polynomial time in the binary length of $n$ by bounded replay.
+
+With a positive first sign at $t$ the marks count actual common errors. On $X(\varphi,j)$ two fixed programs scan for $e_+(t)$ with $t<j$. Both give one if they find it and the replay for $n=j-t$ has finished with this very $\varphi$. Otherwise they give opposite answers. Use opposite answers on all other valid graphs and reject malformed strings. The padding permits the scan and the replay. By §24 exactly one graph at padding $t+n$ is a common error on a marked round, none otherwise. Here a single missed formula can pay again on a different graph. In §24a it paid just once at its clock.
+
+Let $A$ count marks in $(a4^m,(a+1)4^m]$ for $a\ge1$. Put $h=\lfloor\log_2(a4^m)\rfloor$. Only the last round can have a different budget. For each $i<m$ there are exactly $3\cdot4^{m-i-1}$ rounds assigned to $w_i$. All later solvers together get the last round. Thus
+$$
+ \left\lfloor A/3\right\rfloor
+       =\sum_{i<m}4^{m-i-1}[\tau_i\le h].
+ \tag{39b}
+$$
+For three solvers the weights are $48,12,3$. Suppose the first and third have reported by instruction $h$ and the second has yet to report. Whether the last round pays or not, the count recovers all three answers.
+$$
+          \lfloor51/3\rfloor=\lfloor52/3\rfloor=17=(101)_4.
+$$
+The second can still report later. For $h\ge2m$ take the blocks starting at $2^h+1$ and $2^{h+1}+1$. Subtract the earlier quotient from the later one. No digit borrows. The ones name precisely the first reports on instruction $h+1$ among the first $m$ solvers.
+
+Put $\epsilon_i=[\tau_i<\infty]$. Both Banach densities and the ordinary density equal
+$$
+                    \Delta=\sum_{i\ge0}3\epsilon_i/4^{i+1}.
+$$
+Indeed for $i<m$ only finitely many rounds differ from the final periodic rule. In any length $L$ the remaining indices together get at most $L/4^m+1$ rounds. Let $L$ grow and then $m$. Each digit of $\Delta$ has three times the weight of the entire possible tail following it.
+
+<!-- page break -->
+
+## 31c. Four consecutive maxima
+
+Write $C_m$ for the greatest number of marks in **any** $4^m$ consecutive rounds of §31b. Then
+$$
+ C_m=1+\sum_{i<m}3\cdot4^{m-i-1}\epsilon_i,\qquad
+             4C_m-C_{m+1}=3(1-\epsilon_m).
+ \tag{39c}
+$$
+The first expression is an upper bound by the residue counts. Take a window so late that every finite report among the first $m$ can be read. End it on a round assigned to a solver of index at least $m$ known to fail. There are arbitrarily large codes for refusal and arbitrarily late rounds for each. This attains the bound. Subtraction gives the second identity.
+
+Cut a maximizing window of length $4^{m+1}$ into quarters. **Four consecutive disjoint windows of length $4^m$ can all attain their maximum exactly when $w_m$ misses.** If it never misses, the four quarters together fall three short. The last round whose status we discarded in (39b) now matters.
+
+In particular $C_m=\lceil4^m\Delta\rceil$. The tail after scaling lies in $(0,1]$ since some later solver fails. No window of this length can get even one whole mark ahead of its limiting share. How far behind can we afford to be?
+
+Even a window **two short of the maximum** must have recorded every finite first miss among the first $m$ solvers. Omitting all reports from any one of them would cost at least three marks. If the window ends at $R$, then by (39)
+$$
+           s_{\min}(w_i)\le\lfloor\log_2 R\rfloor\qquad(i<m).
+$$
+Indeed each failed solver has reported by that instruction, and one state suffices for each working solver. Thus $T$ proves the equivalence of the following assertions.
+
+* $\mathsf P\ne\mathsf{NP}$.
+* $\Delta$ is computable.
+* The function $m\mapsto C_m$ is computable.
+* A total computable function bounds the end of the first window with at least $C_m-2$ marks at every level.
+
+Under separation $\Delta=1$. From approximations to $\Delta$ recover the digits successively by the gap after each digit, hence compute (39c). Given $C_m$, search until it is attained. Given the bound, take $m$ large enough to include all codes of length at most the requested size and apply (34). Under equality the compiler $d(w,u)$ of §27 with a correct $w$ makes $\epsilon_i$ at its index the halting bit of $u(u)$. Conversely the halting problem supplies every digit.
+
+The last condition is also equivalent to a computable rate of convergence uniform in the start. Given a rate, take a sufficiently long prefix of length divisible by $4^m$ with fraction within $4^{-m}$ of $\Delta$. Some piece of length $4^m$ has at least $4^m\Delta-1>C_m-2$ marks. Conversely under separation wait until all first $m$ reports can be read. After that only multiples of $4^m$ can be blank, so a window of length $L$ misses at most the waiting time plus $1+L/4^m$ rounds.
+
+A bound on the end depending on $t,m$, provably total in $T$ and proved correct there under $e_+(t)$, is equivalent to the first line of (25). Apply (34) inside $T$ with $t$ fixed. Conversely return zero on an invalid trace and otherwise search for $4^m$ consecutive marks.
+
+<!-- page break -->
+
+## 31d. When the count settles
+
+Return to the **original pair** of §24a. Under $e_+(t)$ let $q(n)$ count advances confirmed in the first $\max(0,n-t)$ instructions of its blank-input machine. Count an advance only after the exhaustive check. Leave the marks on the graphs where they were. On round $n\ge1$ record
+$$
+      p_n=[\nu_2(n)<q(n)],\qquad D=1-2^{-k_0},
+ \tag{39d}
+$$
+where $k_0$ is the least working exponent, with $2^{-\infty}=0$ if none works. The prefix and both Banach densities equal $D$. For finite $k_0$ we eventually omit just the multiples of $2^{k_0}$. Otherwise for each $j$ we eventually include every nonmultiple of $2^j$. Either way the answer is rational.
+
+There are $2^j$ consecutive ones exactly when clock $j$ misses. Every such run contains a multiple of $2^j$, so $q$ must have exceeded $j$. Conversely, starting when it first does, the next $2^{j+1}$ rounds omit at most one multiple of $2^{j+1}$, leaving a run of length at least $2^j$. At $j=t$ this asks for precisely the common error still wanted in §24a.
+
+How long before the fractions are accurate? The following conditions are equivalent. In the first two, the function must be provably total in $T$ and the guarantee proved in $T$ under $e_+(t)$.
+
+* For $L\ge g(t,j)$ every window of length $L$ has fraction within $2^{-j-2}$ of $D$.
+* Whenever $\neg W(j)$, we have $q(b(t,j))>j$.
+* Some fixed finite fragment $G$ of $T$ satisfies $T+E_+\vdash\forall j\,(W(j)\to\Box_G W(\dot j))$.
+
+Take for $b(t,j)$ the least positive multiple of $2^j$ at least $g(t,j)$. If $q$ has stayed at most $j$, the prefix fraction is at most $1-2^{-j}$, whereas a miss gives $D\ge1-2^{-j-1}$. Conversely put $B=\max_{i\le j+2}b(t,i)$. After $B$ either $q$ has settled at $k_0\le j+2$ or every nonmultiple of $2^{j+3}$ is included. The error is at most $(B+1)/L+2^{-j-3}$, so $g(t,j)=2^{j+3}(B+1)$ suffices.
+
+A fixed fragment can contain the proof that $e_+(t)$ and $q(b(t,j))\le j$ imply $W(j)$, and verify both finite computations at numerals. Conversely check $t$, returning zero if invalid. Otherwise race a $G$-proof of $W(\bar j)$ against the first $q(n)>j$. Return zero for the proof and $n$ for the advance. Reflection for $G$ excludes a false win. This gives $b$ and proves its totality.
+
+There is a fourth equivalent condition. **No arithmetic end-extension between models of $T+E_+$ loses even one old working clock.** A proof in $G$ persists and reflection keeps its clock working. If no $G$ suffices, compactness gives a model with a working $j$ for which no standard finite fragment proves $W(\bar j)$ internally. The positive sign makes the model nonstandard. By overspill some nonstandard initial fragment of $T$ still has no such proof. Inside the model adjoin $\neg W(\bar j)$ to that fragment and apply completeness as in §22g. The extension retains the first sign and loses $j$.
+
+In §22q the extension had to defeat all the old clocks together. Here one lost clock rules out a provable uniform rate. A bound on when **each failure, if any,** will appear still leaves open whether clock $t$ fails.
+
+<!-- page break -->
+
+## 31e. One error in common
+
+Give each of two programs exactly one error on each pair of graphs $(1,2),(3,4),\ldots$. Can the density of their common errors be noncomputable? Can one more error of the original pair in §24a make it exactly a quarter?
+
+Use the graphs $X((u),j)$ in order of padding $j=1,2,\ldots$. On these graphs both programs can compute $K$ by the prescribed scan. The unit clause is satisfiable and the matching is three-colourable, so $K$ gives one before either sign and zero thereafter. To err at a chosen position give the opposite bit. Elsewhere in this list give the correct bit. Off the list the programs disagree on valid graphs and reject malformed strings.
+
+Group the paddings $4n-3,\ldots,4n$ and number their positions from one. The first program uses just the following bit to choose its two errors. Enumerate ordinary machines $U_i$ effectively with $U_0$ looping forever. Put $i=\nu_4(n)$ and let $x_n$ say that $U_i(i)$ halts within $\lfloor\log_2 n\rfloor$ steps of a fixed universal simulation.
+
+The second program scans $n$ steps for a positive first sign at $t$. If found, put $y_n=[q(n)>t]$ as in §31d. Otherwise put $y_n=0$. All four graphs have room for this replay. Both programs run in polynomial time. Here are their error positions and the sizes of the intersections.
+$$
+ \begin{array}{c|cc}
+       & y_n=0\ \to\ \{2,4\} & y_n=1\ \to\ \{1,4\}\\ \hline
+ x_n=0\ \to\ \{1,3\} & 0 & 1\\
+ x_n=1\ \to\ \{2,4\} & 2 & 1
+ \end{array}
+$$
+Each individual count in any window of length $L$ differs from $L/2$ by at most one. In a whole group the **parity** of the common count gives $y_n$ exactly. Once it is odd, the count stays one whatever the other program discovers.
+
+Why two pairs? On a single pair, if the first program can choose either position, the second cannot agree with it equally often on both choices. On two pairs the second can take one position from each of the first program's alternatives.
+
+On this list $T$ proves that the ordinary and both Banach densities of common errors have the same value $\Gamma$, given by
+$$
+ \Gamma=
+ \begin{cases}
+  1/4,&\exists t\, (e_+(t)\land\neg W(t)),\\
+  \displaystyle\frac12\sum_{i\ge0}\frac{3[U_i(i)\downarrow]}{4^{i+1}},
+       &\text{otherwise}.
+ \end{cases}
+ \tag{39e}
+$$
+Indeed $y_n$ changes permanently to one if the indicated error is confirmed, by (32a). Only finitely many groups then precede the change. If $y_n$ stays zero, the group count is $2x_n$ and §31b applies. In either case at most six positions in a window lie in incomplete groups. Since $U_0$ loops, the series in (39e), including its factor of a half, is at most $1/8$. Its separated digits decide self-input halting, so it is noncomputable.
+
+Thus under $e_+(t)$ even proving that $\Gamma$ is computable would force the $(t+1)$st common error of §24a. The table shows what that error would settle. It gives no reason why the second program must ever change its choice.
+
+<!-- page break -->
+
 ## 32. A clause boundary
 
 For $u\in\{0,1\}^n$ write $U(u)$ for the $n$ unit clauses fixing $x_i=u_i$ in order. For $1\le j\le n$ put

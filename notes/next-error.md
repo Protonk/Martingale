@@ -76,7 +76,7 @@ The receiver can obtain the $h$ bits by bounded replay. A success early enough r
 
 There is a stronger necessary condition. In the ordinary ordered list of clauses, retain the positions and multiplicities of literals. In each clause pair off its **distinct** signed literals in order of first appearance, leaving one unpaired if necessary. Designate the first occurrence of each paired literal. Write $m$ for the total number of pairs.
 
-Increase the fixed $c$ if necessary. For $k\ge4c$ put
+Let $a$ cover all the fixed program simulations below, including the one just used. Take $c=2a$ throughout, leaving room for a second calculation with the same constants. For $k\ge4c$ put
 
 $$
  u=\lfloor k/(2c)\rfloor,\qquad h=u-1,\qquad
@@ -109,6 +109,37 @@ Finally fix one true occurrence per clause under a model of $F$. In each pair de
 
 These are many misses at **one smaller exponent**. The actual machine at that exponent stops at its first miss. The large number of related formulas gives no corresponding number of common errors.
 
+## What if we see the whole family?
+
+Fable's reply distinguishes the direction in which a solution transfers. A success at a smaller exponent on a deletion can give a success at a larger exponent on the parent. A failure at the smaller exponent leaves the larger one open. This matters when reading the proposition backwards.
+
+Write $L(k)$ if some formula with $m>d$ has the indicated family of $2^d-1$ proper deletions, all successful at $k$, all failing at $h$, with one common satisfying assignment. Compute $d$ from the length of that parent, and impose **no** condition on its own answer. Then in $T$, for $k\ge4c$,
+
+$$
+            \neg W(\lfloor k/2\rfloor)\ \Longrightarrow\
+            L(k)\ \Longrightarrow\ \neg W(h).
+$$
+
+For the first implication take a miss of minimum occurrence count at $\lfloor k/2\rfloor$. The two simulations in the proposition need exponents at most $a(1+u)$ and $2au$, both at most $\lfloor k/2\rfloor$. So there are more than $d$ pairs and every indicated deletion fails at $h$. Each preserving proper deletion succeeds at $\lfloor k/2\rfloor$, hence at $k$. The other implication uses any one of these deletions. In particular, in any model with a least working exponent $k_0\ge4c$, the family occurs at $k_0$ itself. This is conditional on the model. It supplies no such model.
+
+There is a way to see the difference **within a single sweep**. Suppose deletions strictly shorten the encoding and $k$ fails. Let the actual first miss have length $n=r(k)$, with $d$ calculated at that length. Try the first $3d$ pairs. The same two costs now have exponents bounded by
+
+$$
+              a(1+3u)\le4au\le k,\qquad a(u+3u)=4au\le k.
+$$
+
+Thus $m>3d$, and none of the changes on these pairs succeeds at $h$. Reserve the first $d$ pairs. Fix one true occurrence per clause as before and delete a preserving occurrence in any nonempty selection of the **last $2d$ of these $3d$ pairs**. This gives $2^{2d}-1$ distinct earlier parents, all solved at $k$.
+
+Each deletion costs at most one pair and leaves the first $d$ pairs in their original order. On a new parent the recomputed depth $d'$ is at most $d$. Its first $d'$ pairs therefore give the entire family again. Each preserving deletion is still a change on the original $3d$ pairs and is shorter than $n$, so it fails at $h$ and succeeds at $k$.
+
+Let $\lambda(k)$ be the earliest length exhibiting $L(k)$. Deleting one chosen occurrence from each of the last $2d$ pairs gives
+
+$$
+                   r(h)<\lambda(k)\le r(k)-2d .
+$$
+
+For the strict inequality take one child of a family at $\lambda(k)$. Thus even the **first** such family has a successful parent. In (2) the failure of the parent is essential. Including it gives the equivalence Fable used.
+
 ## What remains to be forced
 
 Assume $T$ consistent. For any fixed standard $c$ a finite check excludes a positive first sign through $4c$. Thus in $T$ under $e_+(t)$ the unit exception is unavailable at $k=t$. The question of the $(t+1)$st common error becomes
@@ -123,3 +154,5 @@ where $F$ has a nonunit clause of size at least two. Can the first proof force a
 **Finite checks.** In Sage's Python I checked (1) for every pair of positions under every assignment on two variables, taking up to two ordered clauses of lengths zero through three and also single clauses of length four. This gave 148,416 checks on 7,567 formulas. For the 20,844 satisfying formula-assignment pairs I checked the construction of distinct deletions preserving the assignment.
 
 On the 32 deletions, including the original, of $(x\lor\neg y\lor y)\land(\neg x\lor y)$ I checked all $2^{19}$ possible sound success records. The first missed formula in occurrence order was always the first failure of the local test, with the unit case included. Grouping by literal count, the first deficit always gave the exact number of misses in that group. These calculations check the combinatorics. The time estimates use the simulation argument above.
+
+For the additional $2d$ pairs I sampled 128 lists at each depth $d=1,2,3$ with repeated signed literals and a designated true literal per clause. Across 10,368 new parents the first $d$ pairs survived in order. On 62,592 further deletions I checked that deleting in two stages gave the same string as deleting the combined set from the original, with the designated true literals still present.

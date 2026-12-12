@@ -178,6 +178,27 @@ Taking the pointwise limit first would give the receiver two identically zero fu
 
 **Check.** I computed the full periods in (4) in Sage's Python for $1\le Q\le10$ and the 171 unordered pairs with repetition from the sixteen subsets of $\{0,1,2,3\}$ and the two chords. All 1,710 means agreed with the sum over orders, and (5) agreed with the direct congruence counts.
 
+## An exact count from two half densities
+
+In [§31e](../paper/the-masters-tools.md#31e-one-error-in-common) each program errs exactly once on each successive pair of padded unit clauses. The individual counts agree on every union of complete pairs. Give the first program a bit $x$ and the second a bit $y$ for each group of four graphs. Each chooses its errors without seeing the other's bit.
+
+| | Second errs at 2 and 4 ($y=0$) | Second errs at 1 and 4 ($y=1$) |
+| --- | ---: | ---: |
+| First errs at 1 and 3 ($x=0$) | 0 | 1 |
+| First errs at 2 and 4 ($x=1$) | 2 | 1 |
+
+With just one pair this is impossible. If the first program can choose either position, either choice by the second program agrees with exactly one of them. With two pairs the second program can take one position from each row of the first program's alternatives. The common count then has to be one.
+
+In group $n$ the count is $2x_n(1-y_n)+y_n$. Its parity recovers $y_n$ before we learn anything about the rule for $x_n$. This also follows from the identity $e_0+e_1=(e_0\oplus e_1)+2e_0e_1$ used in (36). The individual counts sum to four. The number of disagreements is four or zero in the first column, exactly two in the second.
+
+Take any of the computable lists of bits in [§31a](../paper/the-masters-tools.md#31a-a-window-that-can-start-anywhere) for $x_n$, using the bounded generator there. Let $y_n$ start at zero and change permanently to one at a signal. If the signal never comes, the ordinary lower and upper densities of common errors are half the corresponding densities of the list. So are the Banach densities. A shifted window loses at most six positions to its two incomplete groups. Conversely every whole window of bits gives a window of complete groups. If the signal comes, all four densities are $1/4$. In every complete group from then on the answer is exact, even if the list itself has no density.
+
+Thus the possible **lower Banach densities of the intersection** for two such polynomial-time error sets on the padded unit clauses are exactly the reals in $[0,1/2]$ with $\Sigma^0_2$ lower rational cut. For sufficiency double the desired real, use §31a, and keep the second program in the first column. Necessity follows from the half counts and the shifted-window test of §31a. The programs have time for the bounded generator because the padding is written out.
+
+For (39e) the first program uses a binary list whose density records self-input halting. The second changes columns upon confirmation of the $(t+1)$st common error of the **original** programs in §24a after a positive first sign at $t$. It needs no information about any halting bit. The intersection density on the unit clauses is then computable exactly when the signal comes. The new table does not force that signal.
+
+**Finite checks.** In Sage's Python I tried all 256 lists of eight first bits and all nine choices of the change time, including no change. The individual discrepancy bound held on 1,216,512 windows. The common count agreed on all 82,944 windows of complete groups. For §§31a–31d I also checked 2,102,272 shifted dyadic windows, 80,256 pieces of the rounded rational blocks, 210,000 aligned blocks in (39b), 2,500 maximum counts and 11,264 run tests in (39d). The maximum calculation used all choices of report times $1,4,7,9,\infty$ for four indices with all later indices reporting at step one. It checked the bound on reporting times in all 1,771,880 windows within two of the maximum through round 1,024 at levels one through four.
+
 ## Where the literature takes the count
 
 ### When a count forces a witness
