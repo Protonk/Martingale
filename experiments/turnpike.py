@@ -1276,6 +1276,57 @@ def check_signed_returns():
     print("Signed-path witnesses and affine transcript sizes checked through six edges; all 70 half-tables checked")
 
 
+def check_labouchere():
+    """Compare first completions with the capital needed before each wager in §36."""
+    def play(word):
+        entries = (1, 2, 3, 4, 5)
+        profit = 0
+        bets = []
+        for outcome in word:
+            if not entries:
+                break
+            stake = entries[0] if len(entries) == 1 else entries[0] + entries[-1]
+            bets.append((entries, profit, stake))
+            if outcome == "W":
+                entries = entries[1:-1]
+                profit += stake
+            else:
+                entries += (stake,)
+                profit -= stake
+            assert profit + sum(entries) == 15
+        return bets, entries
+
+    # The 83 paths to (4, 5) in Figure 3 are still live at bet nine.
+    ninth = 0
+    tenth = set()
+    for word in product("WL", repeat=9):
+        bets, left = play(word)
+        if len(bets) < 9:
+            continue
+        if not left:
+            ninth += 1
+        elif word.count("W") == 4:
+            assert len(left) == 2
+            tenth.add("".join(word) + "W")
+    assert (ninth, len(tenth)) == (31, 83)
+
+    capital = {}
+    finishes = set()
+    for wins in combinations(range(10), 5):
+        word = "".join("W" if i in wins else "L" for i in range(10))
+        bets, left = play(word)
+        assert not left
+        if len(bets) == 10:
+            finishes.add(word)
+        capital[word] = max(stake - profit for _, profit, stake in bets)
+    assert finishes == tenth and len(capital) == 252
+    assert capital["WWLLWLLWLW"] == 6 and capital["WLWLLLLWWW"] == 57
+    assert {w: amount for w, amount in capital.items() if amount > 59} == {"WLLLLLWWWW": 60}
+    bets, _ = play("WLLLLLWWWW")
+    assert bets[6] == ((2, 3, 4, 6, 8, 10, 12, 14), -44, 16)
+    print("Labouchere: 31 finishes on nine, 83 on ten, one of 252 balanced orders requires 60 units")
+
+
 def check_symmetric_cores():
     """Test restriction and extension for every nonempty subset of the eight signed triples."""
     triples = [tuple(i * sign for i, sign in enumerate(signs, 1))
@@ -1854,6 +1905,7 @@ if __name__ == "__main__":
     check_walsh_questions()
     check_unfinished_strings()
     check_signed_returns()
+    check_labouchere()
     check_symmetric_cores()
     check_trial_lists()
     check_forced_choices()
