@@ -6,12 +6,12 @@ The paper cites results at their point of use. These are the editions needed to 
 
 | Paper | Use in this manuscript | SHA-256 prefix |
 |---|---|---|
-| [The Watched Pot](references/papers/the-watched-pot.pdf) | §§3, 9–11. Atom addresses, normality, transposition and the first-passage construction | `9e9b2fe4a0a5` |
-| [Would An Alien Count in Tens?](references/papers/would-an-alien-count-in-tens.pdf) | Prime-power gaps and the number of compatible records, pp. 3–4 | `207807eb18e4` |
+| [The Watched Pot](references/papers/the-watched-pot.pdf) | §§3, 9–11 use the atom addresses, the sibling exchange and the choice of base. For the first passage in §10 the book exchanges atoms of different widths. | `9e9b2fe4a0a5` |
+| [Would An Alien Count in Tens?](references/papers/would-an-alien-count-in-tens.pdf) | §3. Maximum number of inputs reaching one target over powers of a fixed odd prime, p. 3. For prime gaps see Appendix A, p. 12. | `207807eb18e4` |
 | [One Silent Gate](references/papers/one-silent-gate.pdf) | Gaps giving the same within-frame order, pp. 3–5 | `3f20c9226ad6` |
 | [How Far Must We Go to Report a Return?](references/papers/report-a-return.pdf) ([Markdown source](references/papers/report-a-return.md)) | §6 uses the three excesses and their inverse on pp. 2–3. §§38–38a use the same triangle to test for a miss and measure the resolution needed to see it. | PDF `a9842286735f`, source `3a2a2c43a256` |
 | [It hath no bottom](references/papers/it-hath-no-bottom.pdf) | §§29–30. The coin, the repeated dial and harmonic crossings | `bc281a2901f1` |
-| [Landfall](references/papers/landfall.pdf) | §32d. The nine-page paper, §§5–6, on the choice of when to signal | `529d77adc0a0` |
+| [Landfall](references/papers/landfall.pdf) | §32d. The nine-page paper, §5, p. 6, on the choice of when to signal | `529d77adc0a0` |
 
 ## Public editions
 
