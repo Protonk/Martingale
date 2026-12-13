@@ -14,6 +14,14 @@ $$
 
 Each would give one half of independence under consistency. A fixed finite fragment $F$ suffices to verify individual traces. By [(30)](paper/the-masters-tools.md#22-a-refutation-and-its-first-stage), $E_+$ is equivalent in $T$ to a refutation of $F+\theta$. Given such a refutation and **any** polynomially clocked SAT searcher, can $T$ prove that the search for a satisfiable formula the searcher misses terminates? A refutation can yield a proof of failure without supplying a failure.
 
+## Can the SAT answer identify the first sign?
+
+[§9a](paper/the-masters-tools.md#9a-when-to-count-the-same-disagreement-again) uses the two counts of §9 in the second reduction of Becher, Heiber and Slaman. Print the outstanding disagreements again only when a new error is reported. A label recurs infinitely often exactly when one count is unbounded and the other stays below that label. The resulting computable real is normal in every base if (11) holds and in none otherwise. Its binary normality is equivalent in $T$ to (11). The two directed lists separate the obligations of (25).
+
+Keep the enumeration $e$ of §7 and assume $T$ consistent. [§16c](paper/the-masters-tools.md#16c-which-question-identifies-the-other) asks for two models of $S=T+\neg C$ with the **same** truth value of $\sigma$ and opposite first signs in $e$. Such a pair exists exactly when neither sentence $P_i=(D_i\leftrightarrow\sigma)$ has a $T$-proof. Here $D_0$ keeps the original order and $D_1$ reverses it. Ruling out the pair would still leave the orientation to determine. One model of $S$ with $E_+\land\neg\sigma$ or $E_-\land\sigma$ would then select $P_0$.
+
+[§§16d–16e](paper/the-masters-tools.md#16d-a-proof-that-changes-the-order) build two new scans. A proof of their graph agreement $G$ or of binary normality $N$ for their §9a number must be preceded in $e$ by a proof of one of the two $P_i$. Conversely a proof of either $P_i$ suffices for both $G$ and $N$. Neither negation is provable. Thus the pair of models exists exactly when $G$ is independent of $T$. With only $P_0$ admitted to the comparison, (25d) tests provability for the original order alone. The new programs do not modify $e$. Finding or excluding the pair and proving either line of (25) remain open.
+
 ## The first stage as a SAT exponent
 
 Keep the first-positive stage $t$ of [§22s](paper/the-masters-tools.md#22s-how-many-candidates-survive) and use that very integer as the exponent of the fixed Levin search. Can we prove

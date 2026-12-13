@@ -379,6 +379,36 @@ Both equivalences hold in $T$ with algebraicity in place of rationality. If $T$ 
 
 <!-- page break -->
 
+## 9a. When to count the same disagreement again
+
+Suppose one search has refuted three candidates and the other five. We write down four and five. Tomorrow the same two disagreements are there. Do we write them down again?
+
+Run the searches of §9 for $K$ and $L_p$, one instruction of each per depth. The two tapes $C_K,C_{L_p}$ are normal in base two. The digit at $j_d+d$ on each tape tells us whether its search signals at depth $d$ (§10). Number the candidates from one on the following list, so candidate $i$ of §9 has label $i+1$.
+
+At depth $d$ print $d$. **Only if a new signal arrives** on either tape, print also the labels so far refuted on exactly one side. With $a,b$ the respective counts through this depth, the extra list is
+$$
+                   \min(a,b)+1,\ldots,\max(a,b).
+$$
+Update both counts before printing. Since $a,b\le d$, the first appearances are $1,2,3,\ldots$ in order.
+
+If both searches fall silent, the extra lists cease. Four and five can stay in dispute for ever without another entry. If both keep signalling, each label eventually disappears from the extra lists. In either case every label occurs only finitely often. If just one side falls silent after $m$ signals, the labels recurring infinitely often are exactly $m+1,m+2,\ldots$. The least of these names the first correct candidate on that side.
+
+Give these integers as successive instructions to the interval construction of Becher, Heiber and Slaman. It produces the binary expansion of a computable real $R$. In the first two cases $R$ is normal in every integer base. In the third it is normal in none. Thus (13) gives, even for a single base,
+$$
+ T\vdash\quad R\text{ is normal in base two}
+ \ \longleftrightarrow\ \bigl(L(K)\in\mathsf P\leftrightarrow\sigma\bigr).
+\tag{13a}
+$$
+Here $\sigma$ is $\mathsf P=\mathsf{NP}$. For $R$ we claim only computability. The digit access bound in §9 concerns $X_E$. [Becher, Heiber and Slaman, Definitions 4.11 and 4.14, Lemmas 4.12–4.13](https://arxiv.org/pdf/1311.0335#page=10)
+
+How can an instruction spoil the count? At instruction $i$ the construction brings the individual digit frequencies close to uniform in bases through $i+1$ while keeping a discrepancy for longer blocks. If $i$ keeps returning, the **same block length** witnesses an error bounded away from zero along a subsequence in base $i+1$. In the third case this happens in every sufficiently large base. Normality in any base would imply normality in arbitrarily large powers of it. [Lemma 4.10](https://arxiv.org/pdf/1311.0335#page=9)
+
+Keep printing $d$ but add the list only on a signal from $K$ with $a>b$. Now normality says $\sigma\to\theta$, since failure requires unbounded $a$ and bounded $b$. Using only signals from $L_p$ with $b>a$ gives $\theta\to\sigma$. These are the two questions of (25). Running $K$ against permanent silence instead gives $\theta$ itself, independent of $T$ under consistency by §7.
+
+We enter their second reduction directly. In [Definition 4.1 of the first](https://arxiv.org/pdf/1311.0335#page=5), removing all factors of two from $n$ leaves only odd $y$, missing every hit of the predicate “$y$ is even”. Use $n=2^{x-1}(2y-1)$ for positive $x,y$ to visit every pair in increasing order along each coordinate.
+
+<!-- page break -->
+
 ## 10. A first passage on a normal tape
 
 Where does a prescribed word occur in $C=C_2(2)$? Given a binary word $w$ of length $d$ and value $v$, the atom $4(2^d+v)+2$ has spelling $1w10$. Thus $w$ occurs starting at fractional digit $j_d+(d+3)v+1$, even when $w$ begins with zeros. A different inverse asks for the shortest program that makes a prescribed deviation appear late. [Atom addresses](../references/papers/the-watched-pot.pdf)
@@ -1298,6 +1328,104 @@ $$
  \ \longleftrightarrow\ C .
 $$
 Indeed, once both first signs have been read, the symmetric difference agrees with $H$ beyond that length. Thus if $T$ is consistent it proves agreement on each standard input separately, yet cannot prove even that the two languages differ on only finitely many inputs.
+
+<!-- page break -->
+
+## 16c. Which question identifies the other?
+
+Suppose we know the answer to $\mathsf P=\mathsf{NP}$. Can we tell which proof came first?
+
+Keep the original enumeration $e$. Assume $T$ consistent. Write $S=T+\neg C$, where $C=\operatorname{Con}(T)$. We ask whether two models of $S$ can agree on $\sigma$ and have opposite first signs for $A=\theta$ in $e$. We allow different models, keeping the program and the sentence it reads fixed. No standard run reaches either sign.
+
+Let $P_i$ be the sentence $D_i\leftrightarrow\sigma$ for $i=0,1$ in §16b. By (25a) and (25b) the following table holds in $T$.
+$$
+ \begin{array}{c|cc|cc}
+      &D_0&D_1&P_0&P_1\\ \hline
+ C    &\sigma&\sigma&1&1\\
+ E_+  &0&1&\neg\sigma&\sigma\\
+ E_-  &1&0&\sigma&\neg\sigma
+ \end{array}
+$$
+
+**Proposition.** There is no such pair of models if and only if exactly one of $P_0,P_1$ has a $T$-proof.
+
+For each first sign collect the values of $\sigma$ realized with it in models of $S$. Both sets are nonempty by (11b). The pair is impossible precisely when the sets are disjoint. Two disjoint nonempty subsets of $\{0,1\}$ must be opposite singletons. Thus one column $D_i$ agrees with $\sigma$ throughout $S$. It also agrees under $C$, so completeness gives $T\vdash P_i$. Conversely either proof separates the two sets. They cannot be separated both ways.
+
+Asking whether the first sign determines $\sigma$ would allow the two sets to be the **same** singleton. Turning the question around removes this possibility. If we have separation, a single model of $S$ with $E_+\land\neg\sigma$ or $E_-\land\sigma$ would calibrate the answer to $D_0$. This is the order required in (25).
+
+For example, any model of $T+E_+$ in which a SAT clock works rules out $P_0$ as a theorem. If we could also find a model of $T+E_-$ in which some SAT clock works, we would rule out $P_1$ too. The clocks need not have the same exponent. Two models in which every clock fails would do as well, provided the first signs differ.
+
+There is a difficulty in asking the two instruments to check one another. Where they agree, either one will do. Where they disagree, we know that exactly one is right. Indeed $T$ already proves $P_0\lor P_1$. We need a proof of a particular disjunct.
+
+What if a proof that the instruments agree could change the order in which they take their readings?
+
+<!-- page break -->
+
+## 16d. A proof that changes the order
+
+We build two graph programs $U_0,U_1$. Both run the same machine emitting pairs of proofs. Program $U_j$ reads component $j$ for the first sign of its own sentence $J_j$ saying $L(U_j)\in\mathsf P$. As in §7, run for $|x|$ machine steps on input $x$, including all waits. Use $L_p$ before a sign, $H$ after a positive sign and rejection after a negative sign. Put
+$$
+ G=\forall x\,[U_0(x)=U_1(x)],\qquad
+ N=\text{“the real of §9a for }U_0,U_1\text{ is normal in base two”.}
+$$
+For any proposed machine code the two bounded scans are total. We can write both sentences $J_j$ by §7 and then $G,N$ from these programs. The specialization of §8a gives the machine its own code for these substitutions. Fix distinct spellings for the sentences in the table. All proof times below refer to these exact conclusions. No digits of the real need be computed to recognize a proof of $N$.
+
+Copy $e$ on both components, holding back proofs of either sign of either $J_j$. At the first sign of $A$ in $e$, suspend copying. Retain that sign. Replay $e$ from the beginning to the **first** proof of any sentence in the left column. The right column gives the orders to use. Order zero keeps the retained sign and order one reverses it.
+$$
+\begin{array}{c|c}
+ \text{conclusion in }e & \text{orders for }U_0,U_1\\ \hline
+ P_i\quad(i=0,1) & (i,i)\\
+ G\ \text{or}\ N &(0,1)\\
+ \neg G\ \text{or}\ \neg N &(0,0)\\
+ J_j\ \text{or}\ \neg J_j\quad(j=0,1)&(0,1)
+\end{array}
+$$
+Find proofs in $e$ of the prescribed signs of $J_0,J_1$. Hold the first until both are ready. Emit them together on one step, then copy $e$ from the beginning without exclusions. By (11a) the sign of $A$ supplies a contradiction proof, so all these searches terminate whenever started.
+
+Reason in $T$. Under $C$ both programs give $L_p$. Otherwise equal orders give identical answers at every length. Opposite orders give $H$ and the empty language beyond the common release time. Since $H\notin\mathsf{NP}$, they differ infinitely often and exactly one language belongs to $\mathsf P$. Thus by (13a)
+$$
+            T\vdash\quad \bigl(G\leftrightarrow
+             (J_0\leftrightarrow J_1)\bigr)\ \land\ (G\leftrightarrow N).
+\tag{25c}
+$$
+We can see the interference on matchings alone. Take codes $z$ of machines rejecting immediately, adding unused states to make $|G_z|$ arbitrarily large. Both $L_p$ and $H$ accept $G_z$. Thus $U_0(G_z)\oplus U_1(G_z)$ is one exactly when the pair has been released with opposite signs by step $|G_z|$. Agreement on this family suffices for $G$.
+
+This calculation does not assume that every proof held back is eventually released. We check that next.
+
+<!-- page break -->
+
+## 16e. What an agreement costs
+
+Call a conclusion from the table in §16d first if it wins the comparison in $e$, whether or not the copying machine ever starts its replay. Each such event $W$ has a finite certificate, so $T\vdash W\to\Box W$. We use the original $T$-proof predicate throughout.
+
+**Release.** If $W$ assigns order $i$ to component $j$, then
+$$
+              T\vdash W\to(J_j\leftrightarrow D_i).
+$$
+Under $C$ both say $\sigma$. Otherwise the two scans make the same choice beyond their first stages. A proof of either sign of $J_j$ ensures some table entry comes first. Certify that event inside the proof system and use the displayed implication to obtain a proof of the corresponding sign of $D_i$. By (11a) and §§16a–16b, either sign of either $D_i$ has a proof only under $\neg C$. Thus $T$ proves that any withheld proof forces the restart. Both enumerations are provably complete.
+
+**Precedence.** Assume $T$ consistent. If $G$ or $N$ came first, $T$ could verify that trace. The orders would be opposite whenever a sign of $A$ appeared. Hence $T$ would prove $G\to C$. It would also have a proof of $G$, by (25c), contrary to the second incompleteness theorem. If $\neg G$ or $\neg N$ came first, the verified trace would give equal orders and a proof of $G$, again impossible. Release excludes the last row.
+
+Consequently **every proof of $G$ or $N$ in $e$ has a strictly earlier proof of some $P_i$**. Given the proof, replay $e$ up to it. We recover both the order and a proof that this order is right. The recovered proof has smaller code, since $e$ checks codes in increasing order.
+
+Conversely, if any $P_i$ has a proof, the first table entry must be just such a proof. Verifying its trace gives $T$-proofs of $G,N$ and of both $J_j\leftrightarrow\sigma$. Neither $\neg G$ nor $\neg N$ can have a proof.
+
+The proof comparison itself gives
+$$
+             T\vdash\quad \Box G\ \longleftrightarrow\
+                         (\Box P_0\lor\Box P_1).
+$$
+Indeed, if $G$ or $N$ wins then the trace supplies $\Box(G\to C)$ and we have $\Box G$. Formalized Löb in §16a gives $\Box C\to\neg C$. A winning negative proof likewise yields $\neg C$ by producing both proofs. Under $C$ this leaves only the first row, whose trace proves $G$. Under $\neg C$ every sentence has a proof.
+
+Thus the pair of models in §16c exists exactly when $G$ is independent of $T$, equivalently when $N$ is independent of $T$. On standard inputs the two programs agree and the number is absolutely normal in either case.
+
+For the original order alone, omit $P_1$ from the table when constructing the programs. The same argument now gives
+$$
+           T\vdash G\quad\Longleftrightarrow\quad
+           T\vdash N\quad\Longleftrightarrow\quad T\vdash P_0 .
+\tag{25d}
+$$
+These are equivalences of **provability**. Proof search in the new programs changes neither the order in $e$ nor the two open obligations of (25).
 
 <!-- page break -->
 
