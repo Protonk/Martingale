@@ -66,6 +66,28 @@ $$
 $$
 Every departure occurs by $u$. Nobody tells him when that is.
 
+There is a distinction in Fable's answer to [the riddle](../paper/the-masters-tools.md#31c1-a-gambler-at-the-end-of-the-universe). **Being there for the last payment** includes everybody who will sit forever. For the payment tickets,
+$$
+ \Pr(\tau\ge u)=\frac{t-m+1}{N},\qquad
+ \Pr(\tau=u\mid\tau\ge u)=\frac1{t-m+1}.
+$$
+The conditioning is on presence alone. The gambler himself knows his ticket. As Fable observes, $t-m$ exceeds every standard integer. Otherwise we could subtract it from $t$ and wait for payment $m$, naming $u$. Thus among the gamblers still seated when the last dollar arrives, the fraction who get up is infinitesimal. Changing the proprietor's risk allowance changes neither the fraction nor its denominator.
+
+**The two errors are the same.** Fable points out that the probability he knows is the difference of two he cannot compute. Write $S$ for the probability of being seated at the last payment and $Q$ for that of staying forever. For these tickets nobody leaves after the last payment, so $S-Q=1/N$. Either term by itself would give $m$ and hence $u$.
+
+After payment $i$, do the calculation as if *this* were the last one. The two estimates are
+$$
+ S_i=\frac{t-i+1}{N},\qquad Q_i=\frac{t-i}{N},\qquad
+ S_i-S=Q_i-Q=\frac{m-i}{N}.
+$$
+The difference is right on the first payment. Both estimates are wrong until the last.
+
+Allow the two inputs to vary independently by relative errors of magnitude at most $\eta$. The greatest absolute error in the subtraction is $\eta(S+Q)$, attained by opposite signs. The relative condition number is therefore
+$$
+                 \frac{S+Q}{S-Q}=2(t-m)+1 .
+$$
+It exceeds every standard integer. This sensitivity is present over the reals. No rounding is involved in the calculation above, and the actual common additive error cancels exactly.
+
 He can instead wait for the displayed exponent to reach or exceed $J$, keeping the same immediate departures for $J>t$. Now
 $$
  \Pr(\tau\le x)=1-\frac{t-\varepsilon(x)}{N},\qquad
@@ -85,7 +107,13 @@ $$
                          q<H_s\le H-p.
 $$
 
-In particular, if $p\ge1/N$ for a named positive $N$, no named estimate of $H$ can have error strictly less than $1/(2N)$. Subtract $1/(2N)$ from such an estimate to put a named rational in the forbidden interval. The same holds for $1-H$.
+In particular, if $p\ge1/N$ for a named positive $N$, no named estimate of $H$ can have error strictly less than $1/(2N)$. Subtract $1/(2N)$ from such an estimate to put a named rational in the forbidden interval. The same holds for $1-H$. Astra and Fable both noted the tie in the riddle. Even an error of exactly $1/(2N)$ is impossible. The two endpoints of the resulting interval are named and one would be right.
+
+More generally, let $a$ be **any named positive rational** with $a\le p$. Then for every positive standard integer $n$,
+$$
+                         1-H>na .
+$$
+Otherwise take the first $i\le n+1$ with $ia>1-H$. It is standard, and $H-p\le 1-ia<H$. This applies even if $a$ bounds only the chance of getting up on the last payment itself.
 
 So the gambler can quote the chance of winning down to the last ticket. He cannot quote the chance of staying forever to within half a ticket. The house can insist on an upper bound $1/b$ as small as he can name. Insisting on an exact named risk, even a positive one, rules out every named positive lower bound on success.
 
@@ -96,6 +124,8 @@ So the gambler can quote the chance of winning down to the last ticket. He canno
 * **With permission to stay forever on a set of positive probability.** The tickets give $p=1/N$ for the named $N$ above. Even here $p$ is less than $1/n$ for every positive **standard** integer $n$. Otherwise $[H-p,H)$ would contain a point of the standard grid $0,1/n,\ldots,1$.
 
 The man who leaves almost surely can leave arbitrarily late. The man who might stay forever can make his last possible departure coincide with the last payment.
+
+There is an even bet available to him. Toss only on payments and leave on the first head. Then leaving on the last payment and staying forever both have probability $2^{-m}$. He can name their ratio. Naming either probability would give him $m$. [What happens when the house pays once per failed clock?](half-the-risk.md)
 
 ## Back to a proof in the theory
 
