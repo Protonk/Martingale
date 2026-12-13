@@ -1270,7 +1270,6 @@ structure Tests where
   checkLarge : ∀ n l, large n l → missedBy l ∨ opposite
   explode : opposite → ∀ n, ∃ l, large n l
   useMiss : ∀ n b, missedBy b → (∀ l < b, ¬large n l) → ∃ l, large n l
-  wait : ∀ n a, ∃ d, ∀ l ≥ d, ready n a l
   finish : ∀ n a b d, missedBy b → large n a → b ≤ d →
     (∀ l ≥ d, a < l ∧ ready n a l) → (∀ l < d, ¬small n l) → ∃ l, small n l
   literal : ∀ b, ∃ N, ∀ n ≥ N, ∀ l < b, ¬large n l
@@ -1280,6 +1279,7 @@ structure Tests where
 
 variable (r : Tests)
 
+def Tests.Completes : Prop := ∀ n a, ∃ d, ∀ l ≥ d, r.ready n a l
 def Tests.miss (t : Tests) : Prop := ∃ b, t.missedBy b
 
 theorem extension_instances (n : ℕ) : (∃ l, r.large n l) ↔ r.miss ∨ r.opposite := by
@@ -1293,13 +1293,13 @@ theorem extension_instances (n : ℕ) : (∃ l, r.large n l) ↔ r.miss ∨ r.op
       exact r.useMiss n b miss (fun l lt p => early ⟨l, lt, p⟩)
     · exact r.explode bad n
 
-theorem instances (n : ℕ) : (∃ l, r.small n l) ↔ r.miss := by
+theorem instances (wait : r.Completes) (n : ℕ) : (∃ l, r.small n l) ↔ r.miss := by
   constructor
   · rintro ⟨l, p⟩
     exact ⟨l, r.extract n l p⟩
   · rintro ⟨b, miss⟩
     obtain ⟨a, ha⟩ := (extension_instances r n).mpr (Or.inl ⟨b, miss⟩)
-    obtain ⟨t, late⟩ := r.wait n a
+    obtain ⟨t, late⟩ := wait n a
     let d := b + a + t + 1
     by_cases early : ∃ l < d, r.small n l
     · obtain ⟨l, _, p⟩ := early
@@ -1320,14 +1320,14 @@ theorem single_hit {n : ℕ} (hit : r.small n n) : r.sign ∧ r.miss := by
   have out := r.output n a n h
   omega
 
-theorem three_readings :
+theorem three_readings (wait : r.Completes) :
     ((∃ n, r.small n n) ↔ r.sign ∧ r.miss) ∧
     (r.universal ↔ r.sign ∧ r.miss) ∧
     ((∃ b, ∀ n ≥ b, r.small n n) ↔ r.sign ∧ r.miss) := by
   have forward : r.sign ∧ r.miss → r.universal := by
     rintro ⟨sign, b, hb⟩
     obtain ⟨N, noShort⟩ := r.literal b
-    exact r.cases N (r.tail b N sign hb noShort) (fun n _ => (instances r n).mpr ⟨b, hb⟩)
+    exact r.cases N (r.tail b N sign hb noShort) (fun n _ => (instances r wait n).mpr ⟨b, hb⟩)
   have once : (∃ b, ∀ n ≥ b, r.small n n) → ∃ n, r.small n n := by
     rintro ⟨b, hb⟩
     exact ⟨b, hb b le_rfl⟩
@@ -2390,5 +2390,29 @@ theorem sharp_cycle (h m : ℕ) (home : 1 ≤ h) (room : h ≤ 2*m) :
   · simp [List.head?_append, first]
 
 end Excursion
+
+namespace DelayedProof
+
+/-- Read the unrestricted column without assuming that the estimate arrives.
+    Reaching allowance n requires completing every estimate through n.
+    A cofinal set of actual proofs already suffices. -/
+theorem unrestricted (r : Tests) (quiet : ¬r.sign) (miss : r.miss)
+    (halts : ℕ → Prop)
+    (needs : ∀ n a l, r.ready n a l → ∀ i ≤ n+a, halts i)
+    (runs : (∀ i, halts i) → r.Completes) :
+    ((∀ n, ∃ l, r.small n l) ↔ ∀ i, halts i) ∧
+    ((∀ m, ∃ n ≥ m, ∃ l, r.small n l) ↔ ∀ i, halts i) := by
+  have cofinal : (∀ n, ∃ l, r.small n l) → ∀ m, ∃ n ≥ m, ∃ l, r.small n l :=
+    fun allProofs m => ⟨m, le_rfl, allProofs m⟩
+  have complete : (∀ i, halts i) → ∀ n, ∃ l, r.small n l :=
+    fun total n => (instances r (runs total) n).mpr miss
+  have total : (∀ m, ∃ n ≥ m, ∃ l, r.small n l) → ∀ i, halts i := by
+    intro often i
+    obtain ⟨n, le, l, proof⟩ := often i
+    obtain ⟨a, _, _, ready⟩ := (r.discharge n l proof).resolve_left quiet
+    exact needs n a l ready i (by omega)
+  exact ⟨⟨total ∘ cofinal, complete⟩, ⟨total, cofinal ∘ complete⟩⟩
+
+end DelayedProof
 
 end MastersTools
