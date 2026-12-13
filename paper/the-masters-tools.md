@@ -344,6 +344,12 @@ Have $g$ copy $e$ until it sees a proof of $U_g\to C$, when it enters a silent l
 
 ## 9. One tape for all the clocks
 
+> *Obviating*
+>
+> “There is an obvious finite algorithm, but that algorithm increases in difficulty exponentially with the size of the graph.”
+>
+> — Jack Edmonds, “Paths, Trees, and Flowers,” *Canadian Journal of Mathematics* 17 (1965), [p. 450](https://www.cs.mun.ca/~kol/courses/6743-w15/papers/edmonds65-blossom.pdf#page=2), §2, “Digression.”
+
 Let $E$ be a total decider for a graph language. List the clocked candidates of §5, starting at zero. Test the first candidate against $E$ on successive graph inputs. On its first error, emit a signal and start testing the next candidate from the first input. Run one instruction of this search per depth $d=1,2,\ldots$ of the binary atom tree in *The Watched Pot*. Write $D_E$ for the set of depths at which a signal is emitted. If the least correct candidate has index $i$, there are exactly $i$ signals. If every candidate errs, each is reached and refuted in finite time. Thus $D_E$ is finite precisely when $L(E)\in\mathsf P$.
 
 Let $C$ be the binary concatenation of the atoms $2,6,10,14,\ldots$ from (4). Form $C_E$ by interchanging the first two siblings at each depth in $D_E$. At depth $d$ these words have width $w_d=d+3$, their values differ by four, and the first starts at fractional digit $j_d=(d+1)2^d+2$, numbered from one. Moving the larger word forward adds $4\cdot2^{-(j_d-1+w_d)}$, and moving the smaller word back subtracts $4\cdot2^{-(j_d-1+2w_d)}$. Hence
