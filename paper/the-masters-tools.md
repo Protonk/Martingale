@@ -2837,6 +2837,79 @@ In §22q the extension had to defeat all the old clocks together. Here one lost 
 
 <!-- page break -->
 
+## 31d.1. Which dollar?
+
+He chooses the dollar on which to leave before the house pays him a cent.
+
+In §31c.1 let the proprietor name $\delta>0$. Take a power of two $N\ge t$ with $t/N\le\delta$ and use $\log_2 N$ tosses to draw a uniform ticket $J$ from $1$ through $N$. If $J>t$, get up at tick zero. Otherwise get up on the $J$th payment. If it never comes, keep waiting.
+
+Write $m$ for the number of payments. There is a last one, so $1\le m\le t$. Precisely ticket $m$ wins. Fable pointed out that the proprietor has two different counts to make at the last payment. Count the people still seated once just before the decision to leave and once just after. Give one person each ticket. Nobody gets up later.
+$$
+\begin{array}{c|c|c}
+ &\text{tickets}&\text{probability}\\ \hline
+ \text{present for the last dollar}&m,\ldots,t&S=(t-m+1)/N\\
+ \text{seated forever}&m+1,\ldots,t&Q=(t-m)/N
+\end{array}
+$$
+His risk $Q$ is strictly below $\delta$. His chance of winning is $S-Q=1/N$.
+
+Knowing either $S$ or $Q$ would give him $m$. He could wait for that many dollars and print the tick, contrary to the premise. Even an estimate of $Q$ to within half a ticket leaves at most two candidates for $m$. As Astra and Fable observed, write one program for each candidate. One would halt at the forbidden tick. We need never decide which.
+
+Suppose the proprietor makes his two counts after every dollar, each time on the supposition that he has just paid the last one. On payment $i$ he gets
+$$
+ S_i=\frac{t-i+1}{N},\qquad Q_i=\frac{t-i}{N},\qquad
+ S_i-S=Q_i-Q=\frac{m-i}{N}.
+$$
+**The difference is right on the first dollar. Both counts are wrong until the last.**
+
+How sensitive is this subtraction? Allow each input a relative error of magnitude at most $\eta$. With opposite signs the absolute errors add. The greatest relative error in the difference is
+$$
+                   \eta\,\frac{S+Q}{S-Q}=\eta\,[2(t-m)+1].
+$$
+The factor exceeds every standard integer. If $t-m$ were standard we could put it in the program and subtract it from $t$. Yet the two actual errors cancel exactly. No rounding has occurred. [Ticket counts](../experiments/turnpike.py#L2059)
+
+The proprietor sees a different game if he looks round the room as he pays the last dollar. Among the people there, just one in $t-m+1$ gets up. No matter how small he made the gambler's risk allowance, [the fraction is the same](../notes/getting-up.md#one-ticket-wins).
+
+Try **any** standard rule. Let $p>0$ be a rational lower bound he can compute from $t$ on his chance of winning, and $Q$ his new risk. Then $Q>np$ for every positive standard integer $n$. Otherwise some standard $i\le n+1$ has $(i-1)p\le Q<ip$. Simulate all strings of $s$ tosses for $s$ steps, at most one toss per step. Increase $s$ until the fraction of departures seen exceeds $1-ip$. This happens since $1-Q>1-ip$. Early departures account for at most $1-Q-p\le1-ip$. Printing the latest departure tick seen would therefore violate the premise.
+
+<!-- page break -->
+
+## 31d.2. Half the chance of staying forever
+
+Let him toss **on receipt of each dollar** and leave on the first head. Pay once per confirmed advance of §31d. Now the display goes up by ones and may go on forever. After round $n$ he is still seated precisely if the first $q(n)$ tosses were tails. With $\tau$ his departure round,
+$$
+       \Pr(\tau\le n)=1-2^{-q(n)},\qquad
+       \Pr(\tau<\infty)=D,\qquad
+       Q=\Pr(\tau=\infty)=2^{-k_0}.
+$$
+The density in (39d) is his chance of ever leaving. The first line of (25) asks for a proof in $R=T+E_+$ that he leaves almost surely.
+
+If $0<k_0<\infty$, the chance of being there for the last dollar is $S=2Q$. He can offer even odds on getting up then against sitting forever. This time $(S+Q)/(S-Q)=3$. Finding the price of either event still gives the least working clock.
+
+Give a second program $t$ and a fair coin of its own. Its chance of halting is $a$. How much of the first gambler's risk can it account for?
+
+**Proposition.** The uniform rate in §31d exists exactly when a single standard program satisfies
+$$
+                R\vdash\quad a\le Q\quad\land\quad(Q>0\to a>Q/2).
+$$
+Simulate $s$ transitions on all $2^s$ coin strings, using at most one fresh bit per transition. Count all extensions of a halted prefix. The fraction $a_s$ halted increases to $a$. Release everyone still seated the first time
+$$
+                            a_s>2^{-q(s)-1}.
+$$
+One more payment would put $Q$ below what we have already counted. If the payments end, the test eventually succeeds. Thus we can safely let everybody go.
+
+On input $(t,j)$ check the trace, returning zero if invalid. Otherwise wait for payment $j+1$ or the release, whichever comes first. Return that round. The proof in $R$ gives totality in $T$ and a deadline for payment $j+1$ if it ever comes.
+
+Conversely, given the deadlines $b(t,j)$, run the count until $s\ge b(t,q(s))$. The current clock must work, since otherwise it would already have paid. Toss $q(s)$ times and halt just on all tails. If every clock fails the tosses never start. This gives $a=Q$.
+
+Each factor of two counts one clock. Replace $Q/2$ by $2^{-r-1}Q$ for fixed standard $r\ge0$. The same test with $a_s>2^{-q(s)-r-1}$ now gives $q(s)\le k_0\le q(s)+r$. This is [equivalent to losing at most $r$ old working clocks in any one arithmetic end-extension](../notes/half-the-risk.md#how-many-clocks-can-an-extension-lose).
+
+Why strictly more than half? In an [artificial nested test](../notes/half-the-risk.md#why-strictly-more-than-half) the house pays one dollar for certain and a second only on finding a proof that can come later than every $T$-provably total bound on $t$. There is no deadline for the second dollar. Yet $Q$ is either $1/2$ or $1/4$. Halting on two tails gives $Q/2\le a\le Q$ in both cases.
+
+The first table gives $2^{-q(s)}$ approaching $Q$ from above. The second must count from below. Whether such a program exists for the fixed SAT search remains open.
+
+<!-- page break -->
+
 ## 31e. One error in common
 
 Give each of two programs exactly one error on each pair of graphs $(1,2),(3,4),\ldots$. Can the density of their common errors be noncomputable? Can one more error of the original pair in §24a make it exactly a quarter?
