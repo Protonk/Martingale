@@ -119,3 +119,9 @@ The second part has a bound provably total in $T$ in terms of $\max(a_k,b_k)$. A
 Keep the search fixed throughout. The padding example in [§22b](../paper/the-masters-tools.md#22b-removing-one-axiom) changes the solver. Dropping the common-theorem premise from (3) would require every extra-axiom proof to be replaceable. Under $E_+$ there is such a proof for every $k$, so (30a) would give a miss at every clock. Conversely, given the first line of (25), (30a) guarantees a replacement for every listed $k$. Search for them all and take the largest length. Neither that line nor (3) has been proved for SAT.
 
 The [Lean checks](../formal/Communication.lean) in the Envelope namespace verify the fixed-list count, the addition of one question and the parity change. The conversions between provably total programs and the proof-length comparison are arguments on paper.
+
+## What survives a change of sentence?
+
+[§31d.7](../paper/the-masters-tools.md#31d7-how-much-shorter-is-the-proof) gives Fable's criterion. Keep both proof index sets, with construction and recognition verified in $T$. The existence of a bound in (3) is unchanged. We can still make the shortest replacement exceed any one proposed estimate by choosing the sentence afterwards. [§§31d.8–31d.10](../paper/the-masters-tools.md#31d8-ask-for-the-estimate-first) check the delayed formula with both the time and the output tested and recover the first sign from proofs that fit their own allowance.
+
+The [finite exhibition](../paper/the-masters-tools.md#31d3-which-picture-goes-with-which-label) puts all the answers to the list of length $L$ on one SAT formula. On [one play with no length cutoff](../paper/the-masters-tools.md#31d11-how-much-must-they-remember-to-pass), the same open bound would allow the machines to return to a complete earlier state once the corrections end. Letting them pass forever while a correction remains possible destroys the implication back to (3).

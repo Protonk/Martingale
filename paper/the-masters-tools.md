@@ -342,6 +342,37 @@ Have $g$ copy $e$ until it sees a proof of $U_g\to C$, when it enters a silent l
 
 <!-- page break -->
 
+## 8b. The spectator
+
+Give two machines seats at the same wrestling match. Let both of them know the rules. Let both of them see every move. Which one is wrestling?
+
+Make a copy $J$ of $K$. On input $x$ have it run the very same enumeration for $|x|$ steps and retain the first sign of the very same sentence $\theta$. Have it decide $L_p(x)$ whatever the sign. Leave $K$ as it was. Neither machine is allowed to bring a single bit from one execution to the next.
+
+Suppose the sign comes at $t$. What gives it authority over a machine which won't even be built until tomorrow? On every input at least $t$ bits long, the new machine will reconstruct the same first $t$ steps. We supplied the obligation to honour the result in §7 when we wired one sign to $H$ and the other to rejection. The spectator can keep just as good a history.
+
+There is a small experiment we can do with these two machines. Write the graph strings in length order, breaking ties lexicographically. Run both machines on the first string. If they agree, run them on the second. Continue until they disagree.
+
+Who told them to continue? We did, in the preceding paragraph. Call the resulting single machine $D$. By (10), in $T$,
+$$
+ \begin{aligned}
+     &\forall x\quad K(x)\downarrow\ \land\ J(x)\downarrow,\\
+     &D\downarrow\quad\longleftrightarrow\quad
+          \exists x\ (K(x)\ne J(x))
+          \quad\longleftrightarrow\quad\neg\operatorname{Con}(T).
+ \end{aligned}
+$$
+The first line matters to the second. A disagreement on the hundredth string does us no good if we are still waiting for the second answer on the ninety-ninth.
+
+Assume $T$ consistent. For each standard $n$ we can prove in $T$ that $D$ finishes its first $n$ comparisons and goes on to the next. It does go on forever. A proof in $T$ that it does would be a proof of consistency. We have specified one machine on one tape, down to what would end its run.
+
+There is a perfectly good ending available to it. In any model of §8a with a first sign at $t$, an edgeless graph of length at least $t$ will do. Both machines have seen the same sign. On that graph we can tell which of them participated.
+
+Now relieve $J$ of the duty of attending the match. This saves it a scan and changes none of its answers, provably in $T$. Can we relieve $K$ of the same duty and prove in $T$ that we have preserved membership in $\mathsf P$? This is (11).
+
+In §31d.4 we'll give another pair of machines a match in which they have only finitely many corrections to make. We'd like to know who rings the bell.
+
+<!-- page break -->
+
 ## 9. One tape for all the clocks
 
 > *Obviating*
@@ -3065,6 +3096,319 @@ Each factor of two counts one clock. Replace $Q/2$ by $2^{-r-1}Q$ for fixed stan
 Why strictly more than half? In an [artificial nested test](../notes/half-the-risk.md#why-strictly-more-than-half) the house pays one dollar for certain and a second only on finding a proof that can come later than every $T$-provably total bound on $t$. There is no deadline for the second dollar. Yet $Q$ is either $1/2$ or $1/4$. Halting on two tails gives $Q/2\le a\le Q$ in both cases.
 
 Buy the proprietor a hundred copies of the first table. Each gives him $2^{-q(s)}\downarrow Q$. He needs one that counts from below. Whether he can have it for the fixed SAT search remains open.
+
+<!-- page break -->
+
+## 31d.3. Which picture goes with which label?
+
+Emma had made an inventory of the pictures and objects for an exhibition about dogs. The graphic designers had the inventory. They knew which pictures went with which exhibit. There were several labels in an exhibit.
+
+Angela sat down with Emma to make another table. Among the things they had to work out was how to tell the designers whether to choose one of the pictures against a label or use them all. When Angela handed over the table she had to explain how to read it. [Charlotte P. Lee, *Boundary Negotiating Artifacts*, §3.2.3, pp. 323–325](https://depts.washington.edu/csclab/wordpress/wp-content/uploads/Lee-2007.pdf#page=17) calls this a compilation artifact. It had to bring two practices into agreement “just long enough” to get something across.
+
+Make a list of labels. Put $G=F+\theta$ with $F$ as in §22. Use the sentence of §22a for the fixed Levin search with exponent $k$, writing $X_k$ with the numeral for $k$ in it. Read all the $G$-proofs of at most $L$ bits. Put $k$ on the list $I_L$ if one concludes $X_k$. Enter it once. Beside each label we want to know whether $X_k$ has an $F$-proof **of any length**.
+
+We can supply one picture for the entire exhibition. Write $v_k(A)=1$ if the clock finds and verifies a satisfying assignment of $A$. By (30a),
+$$
+ T\vdash\quad \forall L\ \exists A\in\mathrm{SAT}\quad
+       \forall k\in I_L\quad
+       \bigl(\Box_F X_{\dot k}\longleftrightarrow v_k(A)=0\bigr).
+ \tag{39d.1}
+$$
+Take the largest listed $j$ with an $F$-proof. There is a satisfiable formula missed at $j$. Use any one of them. All smaller clocks miss that very formula. Every larger clock on the list works on *every* satisfiable formula. If there is no such $j$, use the unit clause $(x)$, also good for an empty list.
+
+When $j$ exists, the shortest picture has exactly the length of the first miss at $j$. It has to be missed there and any first miss will do.
+
+Hand the designers $A$ and an assignment so they can check it. Run the clocks on $A$ alone. A failure establishes the existence of the corresponding proof. Why are they entitled to read a success as establishing its absence?
+
+We have just proved we can give them a picture with that property. How do we pick it out?
+
+There is an easy answer for every standard list if $T$ is consistent. Test the listed clocks through length $L$. By §22a each listed clock must have failed by then, since otherwise we would have a positive first sign. On a nonempty list take a miss of its largest clock. The procedure can always be made to terminate, returning $(x)$ if the search fails. The question will be what $T$ can prove about the instructions we give the designers.
+
+<!-- page break -->
+
+## 31d.4. Who gave the receipt?
+
+In R. Tyson Smith's account of professional wrestling, a wrestler whose partner has repeatedly hit him too hard can send back a *receipt*. The partners settle how they are to work together with a move the paying customer came to see. Even a breakdown of their cooperation can pass unnoticed in the audience. [Smith, *Passion Work*, pp. 172–173](https://www.asanet.org/wp-content/uploads/savvy/documents/spq/Smith_2008_SPQ_Snap.pdf#page=18)
+
+Give the builder and the verifier the same finite list $I$. Let them take turns writing satisfiable formulas. The receiver checks satisfiability by exhaustion. For a formula $A$ write
+$$
+              D_I(A)=\{k\in I:v_k(A)=0\}.
+$$
+Keep the standing formula until somebody supplies one missed by strictly more of the listed clocks. Ties leave it in place. This is our rule. The sets are initial segments of $I$, so a receipt against $A$ is any member of
+$$
+              R_I(A)=\{B\in\mathrm{SAT}:D_I(A)\subsetneq D_I(B)\}.
+$$
+If $B$ is such a receipt, it corrects the old table and becomes the table against which the next correction must be made. In particular
+$$
+       B\in R_I(A)\quad\Longrightarrow\quad R_I(B)\subsetneq R_I(A).
+$$
+Every correction of $B$ corrects $A$. What have we lost? At least $B$ itself.
+
+Start with $A$ standing and take such a $B$. Here are two possible performances.
+
+| | Builder | Verifier | Builder |
+|:--|:--:|:--:|:--:|
+| I | $A$ | $B$ | $B$ |
+| II | $B$ | $B$ | $A$ |
+
+Keep every formula, who wrote it, the final table and the number of corrections. Erase the order. Who gave the receipt? The verifier did exactly the same thing at exactly the same time. Only in the first performance did it administer a correction.
+
+The machines can go on from $B$ under the same rule in either case. They have kept everything needed to play the next turn. To award the match to the author of the last correction we'd have to keep something else. We'd also have to agree to award it on those terms.
+
+There can be at most $|I|$ corrections. For $I=I_L$ the standing formula answers (39d.1) exactly when it admits no receipt. Indeed any wrong entry is a clock that solved this formula and missed another. Offering the other formula will correct it. [Finite lists and replies](../formal/Communication.lean#L1059)
+
+<!-- page break -->
+
+## 31d.5. Who rings the bell?
+
+Give the machines a schedule. On alternate turns take the next satisfiable formula in length order, breaking ties lexicographically. Both use the same advancing list. Try all assignments to find the next entry. Start with $(x)$ standing at turn zero. Each turn finishes. We have told them to play forever.
+
+Now admit all exponents. Let $u(A)$ be the least clock that succeeds on $A$. It exists by exhaustive search inside the fixed universal search. Write $r(s)$ for $u$ of the formula standing after turn $s$. A receipt raises $r$. In $T$,
+$$
+ \exists s\ (r(s)>k)\ \longleftrightarrow\ \neg W(k),\qquad
+ r\text{ eventually constant}\ \longleftrightarrow\ \sigma .
+ \tag{39d.2}
+$$
+Indeed $A$ defeats just the clocks below $u(A)$, and every satisfiable formula gets a turn. If there is a least working clock $k_0$, the final reading is $k_0$, including the possibility of no change at all.
+
+**Proposition.** The deadline of §31d is equivalent to the existence of one standard machine on blank input with the following guarantee proved in $T+E_+$. It rings once if the receipts end and never otherwise. When it rings, the last correction, if any, has already been made.
+
+Run one instruction of the bell per turn, after the move. Judge it against the play continued without heeding it. A bell which disconnected the machines could make its own prediction come true.
+
+Given the deadline, let the bell find the positive trace $t$. At $k=0,1,\ldots$ replay the original sweep through round $b(t,k)$. Stop at the first $k$ for which it has not advanced past $k$. This clock works. Simulate the match until its reading reaches $k$, spending at least one instruction per simulated turn, and ring. If no clock works this search continues forever.
+
+Conversely, on $(t,k)$ return zero for an invalid trace. Otherwise play until the reading exceeds $k$ or the bell rings. If the reading exceeds $k$, run the original sweep to payment $k+1$ and return its round, including the startup delay. Otherwise return zero. If neither event came, the reading would be bounded by $k$, hence eventually constant, so the bell would ring. The valid trace supplies $E_+$. This proves totality in $T$.
+
+The bell sends no number. We read the standing formula **when** it rings. A prediction at the opening that there will be a last correction would leave us looking for it.
+
+For example, suppose all we know about a proposed bell is that it halts exactly under $\sigma$. In $T+E_+$ it then gives a halting sentence equivalent to $\sigma$. From the bell in the proposition we can extract an integer $j$ on that same event, with a proof in $T+E_+$ that $j=k_0$. In §22q we asked for the name of *some* working clock. Here we get the least.
+
+For the artificial house at the end of §31d.2, assuming $T$ consistent, we can separate these demands. The house pays once or twice. We can announce at the opening that the payments will end. A bell guaranteed to ring after the last payment would bound the second payment if it came. That house admits no such bound. Whether the fixed SAT search permits this distinction remains open.
+
+<!-- page break -->
+
+## 31d.6. Take away the bell
+
+Can we distinguish the information required to stop from the information supplied by stopping, without introducing another clock?
+
+Put $(x)$ on the tape. On each turn the machine receives just the standing formula $A$. We require it to finish the turn by writing a satisfiable formula. Here is the entire rule.
+
+* If a receipt is possible, give one.
+* Otherwise write back $A$, letter for letter.
+
+Both machines can use the same program $f$. Give them no turn number. In particular the second instruction cannot be invoked on the ground that the search has gone on long enough. With all clocks admitted, the alternatives are
+$$
+  u(f(A))>u(A)\qquad\text{or}\qquad
+  \bigl(f(A)=A\ \land\ \forall B\in\mathrm{SAT}\quad u(B)\le u(A)\bigr).
+$$
+**Proposition.** The deadline of §31d is equivalent to having such a program with termination of each turn and obedience to the rule proved in $T+E_+$. It suffices to require both on the single play starting at $(x)$.
+
+Given the deadline, take the certifying fragment $U$ of §31d. On receiving $A$, compute $j=u(A)$. Run the **one** enumeration of §7 until it emits either an $F$-proof of $X_j$ or a $U$-proof of $W(\bar j)$. By (30a), reflection and the choice of $U$, exactly one kind of proof comes. The first gives a miss through the length of the proof by §22a. Write that missed formula. The second entitles us to write $A$. This works from any satisfiable position.
+
+Conversely give us a positive trace and ask about clock $k$. Start the play. If ever $u(A)>k$, we have a miss. If $A$ is returned unchanged with $u(A)\le k$, the clock works. After at most $k+1$ replies we have an answer, since every change raises a nonnegative integer. There is no bound of $k+1$ on the work. On a miss run to the payment as in §31d.5. Return zero for a working clock or an invalid trace. Again $T$ proves totality.
+
+We can wire the machine to halt on equality. Compare before overwriting. If it halts, leave only $A$ on the tape. Knowing how it stopped, we can recover the least working exponent $u(A)$ without knowing how long it played. The very same $A$ was on the tape just before the final turn. Reading the tape alone won't tell us whether that turn has taken place.
+
+Leave out the instruction to halt and the machines will go on answering one another. Once a copy is due, a copy is due forever.
+
+Return to the question on page 4, using programs for the parts. Take a fixed template with one setting $A$ and write $d(A)$ for its complete description. The program built from it runs $f(A)$ and writes $d(f(A))$. For a program obeying the rule,
+$$
+       C_{d(A)}()=d(A)\qquad\longleftrightarrow\qquad
+                       \text{no further receipt is possible at }A .
+$$
+Without the obligation to give a receipt whenever one exists we could reproduce every description on the first turn.
+
+<!-- page break -->
+
+## 31d.7. How much shorter is the proof?
+
+Return to the finite exhibition. We can put a price on handing over the picture. Count **bits**, with the same coding and rules in $F$ and $G=F+\theta$. This leaves the order of emission in §7 alone. Write $P_U(k,L)$ for a $U$-proof through length $L$ of the specified $k$th sentence $Z_k$.
+
+**Proposition (Fable).** Take any family for which $T$ verifies the construction of the instances and the recovery of their indices from the conclusions, with
+$$
+ T\vdash\quad \Box_F Z_{\dot k}\leftrightarrow\neg W(k),\qquad
+           \Box_G Z_{\dot k}\leftrightarrow\neg W(k)\lor E_+ .
+$$
+For all these families the following question has the same answer. Is there a program $H$ provably total in $T$ with
+$$
+ T\vdash\quad\forall k,L\quad
+    P_G(k,L)\land\Box_F Z_{\dot k}\ \longrightarrow\ P_F(k,H(L))?
+ \tag{39d.3}
+$$
+It is the question of §31d. Only **common theorems** have to be paid for. Neither the $F$-proof nor its length comes with the bill. Both $X_k$ and the family of §22c restricted to our clocks qualify.
+
+Following [Royer, p. 522](https://doi.org/10.2307/2274866), try to separate the extra theorems from the prescribed common ones by an enumerable set. Here we need a single $\Sigma^0_1$ formula $S$ with
+$$
+       T\vdash\quad E_+\land W(k)\ \longrightarrow\ S(k),\qquad
+       T\vdash\quad S(k)\ \longrightarrow\ W(k).
+$$
+Given (39d.3), take
+$$
+              S(k)=\exists L\,[P_G(k,L)\land\neg P_F(k,H(L))].
+$$
+Conversely list the $k$ with $P_G(k,L)$. For each, race an $F$-proof against a witness for $S(k)$. Exactly one comes. Return the greatest proof length found or zero. The displayed implications and the two index sets prove termination and correctness in $T$.
+
+By §31d we may take $S(k)=\Box_U W(\dot k)$ for a fixed finite fragment $U$ if we have the deadline. Given $S$, check the positive trace, then race its witness against payment $k+1$. Return zero on an invalid trace or a witness, and the round on payment. This gives the deadline.
+
+For $X_k$ the bound lets us fill every row of $I_L$ by finite search and pick the picture of §31d.3. Conversely, given a program supplying that picture, seek $F$-proofs just for its zeros and take the maximum as above. In both directions require totality and correctness in $T$.
+
+On each finite list use the schedule of §31d.5. Given the picture, ring as soon as the standing formula has its row of answers. Eventually the picture itself gets a turn. Conversely keep the formula standing when the bell rings. Thus one rule, proved in $T$ to close each finite exhibition on input $L$, costs exactly as much as the single bell of §31d.5.
+
+In the [Ehrenfeucht–Mycielski argument, Pudlák, p. 586](https://users.math.cas.cz/~pudlak/length.pdf#page=40), $G$ proves $\theta\lor\psi$ at once. Recognizing which of these $F$ proves would decide $F+\neg\theta$, since $\psi$ is arbitrary. Here, inside a model with a least working clock we could separate the sets by giving its value as a parameter. We'd like one program for all the models. By nesting it need only certify that least clock when it exists. Replace $S(k)$ by $\exists j\le k\ S(j)$.
+
+<!-- page break -->
+
+## 31d.8. Ask for the estimate first
+
+The existence of an estimate survives a change of sentence. What about an estimate we have already made? Fable suggested making the sentence wait for the estimate. Compare [Montagna, p. 844](https://doi.org/10.2307/2275435) on Parikh's length comparison.
+
+Take any proposed estimate provably total in $T$. Let $h(x)$ be the maximum of $x$ and the estimates through $x$. Run the construction twice. For $s=+,-$ put
+$$
+  \alpha_+=\neg\theta,\qquad \alpha_-=\theta,\qquad G_s=F+\alpha_s .
+$$
+The subscripts are intentional. By (30), $\Box_F\alpha_s\leftrightarrow E_s$. A first proof of either sign furnishes the other sign in $F$.
+
+Fix $s,k,n$. Write $P(l),Q(l)$ for proofs through $l$ bits in $F,G_s$ respectively of the very sentence $Y^s_{k,n}$ being defined. Put
+$$
+ D(l)=\exists a<l\,\big[Q(a)\ \land\
+    h(n+a)\text{ halts in fewer than }l\text{ steps with output }<l\big].
+$$
+Both tests on the computation are finite. A short computation can print a large number. Use the diagonal lemma with parameters so that $F$ proves $Y^s_{k,n}$ equivalent to the conjunction of the following requirements for every $l$.
+$$
+ \begin{aligned}
+     P(l)\lor(\alpha_s\land Q(l))&\ \longrightarrow\ M(k,l),\\
+             \neg\alpha_s\land P(l)&\ \longrightarrow\ D(l).
+ \end{aligned}
+ \tag{39d.4}
+$$
+Keep the binary numeral for $n$ visible. Work in $T$. As in §22a, $P(l)$ gives $M(k,l)$, and $Q(l)$ gives $M(k,l)$ or a refutation of $G_s$. If $P(l)$ holds and $D(l)$ fails, $F$ can certify both facts. With its proof of $Y^s_{k,n}$ it proves $\alpha_s$. Thus $E_s$ holds and $\alpha_s$ is true. This proves both requirements in $T$, using (30) and §7 also for the refutation case.
+
+Suppose there is a miss through $b$. We have a $G_s$-proof. Either one occurs below $b$, or $G_s$ certifies the absence of both sorts of proof below $b$ and uses the miss thereafter. Its axiom discharges the second requirement.
+
+Let the proof have length $a$. Take $d$ strictly greater than $b$, $a$, the running time of $h(n+a)$ and its output. If an $F$-proof shorter than $d$ exists we are done. Otherwise $F$ can certify its absence. Under $\neg\alpha_s$ this settles the lengths below $d$. From $d$ on use the miss and the one completed computation, with the same witness $a$ at every length. Under $\alpha_s$ use the $G_s$-proof by deduction. This gives the $F$-proof in either case.
+
+It is $T$ that knows the estimate will arrive. All $F$ had to do was check the work once it arrived.
+
+<!-- page break -->
+
+## 31d.9. A proof in its own allowance
+
+We have proved in $T$, with $\bar s$ the opposite sign,
+$$
+ \Box_F Y^s_{\dot k,\dot n}\leftrightarrow\neg W(k),\qquad
+ \Box_{G_s}Y^s_{\dot k,\dot n}\leftrightarrow\neg W(k)\lor E_{\bar s}.
+$$
+For the second equivalence use explosion and (30). Take $s=-$ and $n=0$ to get precisely the two index sets of §31d.7. If $a,c$ are the shortest $G_s,F$ proof lengths on a common instance, (39d.4) gives
+$$
+                       \neg E_s\ \longrightarrow\ c>h(n+a).
+$$
+Indeed $D(c)$ must hold, and every length it can use is at least $a$. We can beat any proposed estimate by choosing the sentence afterwards.
+
+Now vary $n$ while holding the search, the clock and the two proof checkers fixed. Give instance $n$ an allowance of $n$ bits. Let $U_s(k,n)$ say that an $F$-proof fits. One success determines the fate of the whole column. In $T$,
+$$
+ \begin{aligned}
+   \exists n\ U_s(k,n)
+      &\ \longleftrightarrow\ E_s\land\neg W(k)\\
+      &\ \longleftrightarrow\ \Box_F\bigl(\forall n\ Y^s_{\dot k,n}\bigr)\\
+      &\ \longleftrightarrow\ \exists N\ \forall n\ge N\ U_s(k,n).
+ \end{aligned}
+ \tag{39d.5}
+$$
+One success gives a miss and forces $E_s$ since $h(n+a)\ge n$. Conversely take the $F$-proof of $\alpha_s$ and a miss through $b$. For $n\ge 2^{b+1}$ the numeral alone excludes both sorts of proof below $b$. This is a uniform proof in $F$ for the entire tail. The miss settles lengths from $b$ on and $\alpha_s$ discharges the second requirement.
+
+There remain finitely many instances. Section 31d.8 gives an $F$-proof of each. In $T$ collect these proofs by finite induction and join them to the proof for the tail by cases on $n$. This gives one $F$-proof of the universal statement. The argument applies also to a nonstandard $b$ inside a model.
+
+Specializing that one proof costs at most a polynomial in its length and $\log_2(n+2)$ with the explicit coding of §22b. Eventually the resulting length is at most $n$. [Proof comparisons given the certification and coding rules](../formal/Communication.lean#L1251)
+
+Take clock zero. One step will not write an arbitrarily long assignment. Every instance in **both** columns has an $F$-proof. Now read the same $F$-proofs again, admitting an instance only if the proof fits its own allowance. The first admission tells us which sign came first in §7. At most one column can ever answer. Under consistency the unrestricted reader gets every answer and the other goes on looking forever.
+
+Can somebody tell the second reader when to go home? Suppose $T$ proves that after a certain machine signals, no further admission will occur. Assume $T$ consistent. If the signal ever came, $T$ could certify that finite run. By the last line of (39d.5) either sign would give arbitrarily late admissions. Hence $T$ would prove that neither sign comes, contradicting (11a) and the second incompleteness theorem. No such machine actually signals.
+
+<!-- page break -->
+
+## 31d.10. How much work did the clock do?
+
+Keep clock zero and its one known miss. Pick any adequate standard finite fragment $V$ of $T$, for instance $F$ itself. Make **one** choice of the estimate in §31d.8, as in §22l. Put
+$$
+ h_V(m)=\max\bigl(\{m\}\cup
+   \{e(i):i\le m,\ \text{some code }\le m\text{ proves in }V
+                         \text{ that }e\text{ is total}\}\bigr).
+$$
+Check the proof codes and run the indicated programs. Reflection for $V$ gives a proof of totality in $T$.
+
+Use $s=-$, so $G_s=F+\theta$. Write $a_n,c_n$ for the two shortest lengths on $Y^-_{0,n}$. Let $p$ be a $V$-proof of totality of $g$. Once $n$ reaches the code of $p$, the calculation at $n+a_n$ includes $g(a_n)$. Hence
+$$
+                \neg E_-\quad\Longrightarrow\quad
+                c_n>h_V(n+a_n)\ge g(a_n).
+$$
+Assume $T$ consistent. For each estimate whose totality $V$ proves, this one family beats it from some point on. Yet $T$ proves a bound for this family. On input $L$ list the conclusions of the indicated form proved in $G_s$ through $L$ bits. Find one $F$-proof apiece and return the greatest length found or zero. The one miss guarantees termination. We have spent all this effort without asking the SAT search to make a second mistake.
+
+Now let the clock vary. At $(k,n)$ read just the two bits $U_+(k,n),U_-(k,n)$ of §31d.9. The proof order of §7 is unchanged. We have identified its first sign and made no claim to have read it sooner. Put $B_s(k)=\exists n\,U_s(k,n)$. By (39d.5) the two obligations of (25) become, respectively,
+$$
+      T\vdash B_+(0)\to\forall k\ B_+(k),\qquad
+      T\vdash \exists k\ \neg B_-(k).
+$$
+In the second formula, if the negative sign never comes, every column on that side stays empty. If it comes, the missing column has to belong to a working clock.
+
+Changing the expense of an $F$-proof has supplied no further miss. But consider what it costs to go on looking at clock zero.
+
+Start a deterministic reader on blank tape with a lamp out. It lights the lamp permanently only on finding a qualifying proof for either sign. Require a proof in $T$ that if such a proof exists the lamp will light. The reader has to generate its own supply of proofs. Give it no news from outside.
+
+Assume $T$ consistent. The lamp stays out forever. **No complete configuration of the reader ever recurs.** If one did, $T$ could verify the finite run through the repetition and prove by induction that the lamp stays out. By (39d.5) this proves $\operatorname{Con}(T)$ in $T$. Even a machine that halted with its lamp out would be caught by this argument. Let the halted state repeat.
+
+The lamp has never had to remember more than one bit. What has the rest of the machine had to remember?
+
+Have the reader hand over its work between turns. Count the bits in the complete private record at handover, allowing all finite binary words, including the empty word. In its first $N\ge1$ handovers it must use at least $\lfloor\log_2 N\rfloor$ bits at least once. There are fewer than $N$ shorter words. This is sharp.
+
+Start with the empty word. At handover $i$, counting from zero, keep the binary expansion of $i+1$ with its leading one struck off. Restore the one, replay the proof scan from the start for $i+1$ steps, check the admissions, advance the count and clear the scratch work. This reader meets the bound for every $N$. We charged neither the time nor the temporary space between handovers. We gave it no clock. It made one.
+
+<!-- page break -->
+
+## 31d.11. How much must they remember to pass?
+
+Let either machine pass. Let both pass. Let them do it as often as they like.
+
+Keep the starting position and the receipts of §31d.6. On a pass the standing formula stays put. The two programs can differ and keep private notes. Require in $T+E_+$ that each turn finishes and that whenever a receipt is possible one is eventually given. We have put no limit on the number of passes.
+
+At each handover record the standing formula $A$ and a binary string $z$ giving **everything else needed to continue**. Include whose turn it is, both machines' private states, tape contents and head positions. A supply of new formulas would have to include its place in the list. There is no outside clock or other source of moves. Equal pairs $(A,z)$ determine equal continuations.
+
+**Proposition.** The deadline of §31d is equivalent to having one such pair of programs for which $T+E_+$ proves that if the corrections end, some complete handover repeats.
+
+Given the deadline, use §31d.6 and clear the work tapes after every turn. Once the formula is copied, two consecutive passes restore everything, including whose turn it is.
+
+Conversely, on a valid positive trace simulate the pair until $u(A)>k$ or a complete handover repeats. In the first case run to payment $k+1$. A repetition forces a cycle. A receipt anywhere on it would strictly raise $u$, so the cycle consists entirely of passes. The obligation to correct now tells us that no receipt is possible. If $u(A)\le k$ return zero. If neither event came, $u$ would be bounded by $k$, the corrections would end and a handover would repeat. Return zero on invalid traces as usual.
+
+**If the deadline fails, one model suffices for every such pair.** By §31d take an arithmetic end-extension between models of $T+E_+$ losing an old working clock. It loses the old least one, $k_0$. In the smaller model every pair obeying the proved rules reaches a final formula with $u(A)=k_0$. A repeated handover there would give a cycle of passes in the extension too. Yet the extension supplies a receipt against $A$, necessarily longer than every old length. The very same obligation requires the machines to play it or another like it.
+
+Thus in that one smaller model, for every standard pair with proofs of the rules, the visible formula settles and the complete handover never repeats. In any $2^{m+1}$ handovers with the same formula, at least one $z$ has more than $m$ bits. There are only $2^{m+1}-1$ shorter or equal strings. This counts possible states. The machines need never send one another a word of their private notes.
+
+The word *eventually* did some work. Let a player decline a correction on condition that it remains possible. Then two machines that always pass meet the condition. What has a pass told us? We may continue. What would a complete cycle of passes tell us? Under this new rule, just the same.
+
+<!-- page break -->
+
+## 31d.12. May I decline the return?
+
+Put three marks $0,1,2$ on a circle. Leave $0$ for $1$. You can go home on the next step or go to $2$. You can spend the rest of your life between $1$ and $2$, always one step from home.
+
+Each of the instructions *clockwise* and *anticlockwise* is a permutation. Who supplies the instructions? Give the machine the choice by wiring $0\mapsto1$, $1\mapsto2$, $2\mapsto1$. It can now stay away forever on three states. Try to run it backwards from $1$. Where were we?
+
+Insist that the complete machine be autonomous and reversible. Suppose there are $h$ complete states showing $0$ and $m$ each showing $1$ and $2$, with $1\le h\le2m$. Each step must change the visible mark. The complete transition is a permutation. How long can we stay away on one excursion?
+
+**At most $2m-h+1$ visits away**, counting the landing at $1$ and excluding the landing back at $0$. The bound is sharp.
+
+Every home state needs a different successor away from home. Only the first visit of this excursion can be such a successor. Every later visit has an immediate predecessor away from home and cannot have a second predecessor. No state on the excursion repeats, since reversing to the departure would give an earlier return. Reserve the other $h-1$ successors and we have at most $2m-(h-1)$ visits.
+
+For equality write a single cycle. After the first home state alternate $1,2$ for $2m-h+1$ places, starting with $1$. There are enough states of each kind. Follow each of the other $h-1$ home states by one of the unused away states. Close the cycle. [Upper bound](../formal/Communication.lean#L1191) · [All permutations through nine states](../experiments/turnpike.py#L2097)
+
+With two states at each mark the visible cycle can be
+$$
+                    0,\ 1,\ 2,\ 1,\ 0,\ 2,\quad\text{repeat}.
+$$
+With just one home state and the same four away states we can have $0,1,2,1,2$ before returning. One more way of being home has cost us one visit away.
+
+Give the machine a register ranging over all the integers. At $(x,j)$ add one to $j$ and move clockwise if the old $j$ was zero or odd, anticlockwise otherwise. Subtraction of one recovers the instruction as well as the old register. From $(0,0)$ the marks are $0,1,2,1,2,\ldots$. Whenever it is away we could substitute the other direction on the next step and bring it home. Left to itself it never returns.
+
+There is a cost to imposing reversibility on §31d.11. After a single strict correction no complete handover can recur. Reversing a recurrence would restore the opening formula after it had been beaten. Clearing the work tapes was a privilege.
 
 <!-- page break -->
 
