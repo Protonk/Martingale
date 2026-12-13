@@ -344,7 +344,7 @@ Have $g$ copy $e$ until it sees a proof of $U_g\to C$, when it enters a silent l
 
 ## 8b. The spectator
 
-Give two machines seats at the same wrestling match. Let both of them know the rules. Let both of them see every move. Which one is wrestling?
+Put two machines inside the squared circle. Let both of them know the rules. Let both of them see every move. Which one is wrestling?
 
 Make a copy $J$ of $K$. On input $x$ have it run the very same enumeration for $|x|$ steps and retain the first sign of the very same sentence $\theta$. Have it decide $L_p(x)$ whatever the sign. Leave $K$ as it was. Neither machine is allowed to bring a single bit from one execution to the next.
 
@@ -365,7 +365,7 @@ The first line matters to the second. A disagreement on the hundredth string doe
 
 Assume $T$ consistent. For each standard $n$ we can prove in $T$ that $D$ finishes its first $n$ comparisons and goes on to the next. It does go on forever. A proof in $T$ that it does would be a proof of consistency. We have specified one machine on one tape, down to what would end its run.
 
-There is a perfectly good ending available to it. In any model of §8a with a first sign at $t$, an edgeless graph of length at least $t$ will do. Both machines have seen the same sign. On that graph we can tell which of them participated.
+There is a perfectly good ending available to it. In any model of §8a with a first sign at $t$, an edgeless graph of length at least $t$ will do. Both machines have seen the same sign. On that graph we can tell which one was wrestling.
 
 Now relieve $J$ of the duty of attending the match. This saves it a scan and changes none of its answers, provably in $T$. Can we relieve $K$ of the same duty and prove in $T$ that we have preserved membership in $\mathsf P$? This is (11).
 
