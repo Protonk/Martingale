@@ -2056,6 +2056,44 @@ def check_remaining_capital():
     print("Labouchere after one bet: 53 covers 51, 65 falls short of 66")
 
 
+def check_last_payment():
+    """Count tickets and first heads in §§31d.1–31d.2, using integer masses."""
+    for t in range(1, 33):
+        # Tickets above t leave immediately. The others wait for their number.
+        tickets = range(1, (1 << t.bit_length()) + 1)
+        for k in range(1, t + 1):
+            stops = [0 if j > t else j if j <= k else None for j in tickets]
+            forever = stops.count(None)
+            seated = sum(i is None or i >= k for i in stops)
+            assert seated - forever == stops.count(k) == 1
+            assert seated + forever == 2 * (t - k) + 1
+            for i in range(1, k + 1):
+                before = sum(j is None or j >= i for j in stops)
+                after = sum(j is None or j > i for j in stops)
+                assert before - seated == after - forever == k - i
+
+    for schedule in product((0, 1), repeat=10):
+        paydays = [s for s, paid in enumerate(schedule, 1) if paid]
+        k = len(paydays)
+        # Bit zero is the first toss. All tails means no finite departure.
+        exits = Counter(paydays[(w & -w).bit_length() - 1] for w in range(1, 1 << k))
+        risk = (1 << k) - sum(exits.values())
+        assert risk == 1
+        if k:
+            assert exits[paydays[-1]] == risk
+        for s in range(11):
+            q = sum(schedule[:s])
+            left = sum(mass for day, mass in exits.items() if day <= s)
+            outstanding = (1 << k) - left
+            assert outstanding == 1 << (k - q)
+            # The greatest admissible a_s is Q. Equality with the half
+            # threshold still allows exactly one more advance.
+            assert (2 * risk == outstanding) == (k - q == 1)
+            for r in range(5):
+                assert (risk << (r + 1) > outstanding) == (k - q <= r)
+    print("Last-payment tickets through 32 and first heads on all 1024 ten-round schedules checked")
+
+
 if __name__ == "__main__":
     from exceptional_vertices import check_family_examples, check_four_cards
     from port_tables import check_port_tables
@@ -2096,6 +2134,7 @@ if __name__ == "__main__":
     check_three_witnesses()
     check_harmonic_payments()
     check_first_mark()
+    check_last_payment()
     check_clause_boundary()
     check_parity_clauses()
     check_one_bit_marks()
