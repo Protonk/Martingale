@@ -232,6 +232,12 @@ Choose a Rosser sentence $R_T=\forall j\,r_T(j)$ with a primitive recursive matr
 
 ## 6a. What the clock keeps
 
+> *Winding*
+>
+> “Le synchronisme se rétablit en grande partie [...] par un couple créé par la machine hors de synchronisme elle-même.”
+>
+> — P. Bünet, “Les Applications mécaniques de l'électricité à l'Exposition de 1900,” in *La mécanique à l'Exposition de 1900*, vol. III, fascicle XVII (1901), p. 7.
+
 Can a clock keep the order of two strokes in the very parts that do the work?
 
 Let a pin at $x$ drive a slotted bar. The slot runs from $y$ to $y+1$. The bar stays put until the pin pushes one end of the slot. Start with $x=y=0$. Give the pin two successive strokes, two teeth forward and one back, in either order. Read the hand at $x$ after both. Then advance the pin one tooth and observe how far it drives the bar. [A model of backlash](https://www.mathworks.com/help/simulink/slref/backlash.html)
