@@ -257,7 +257,7 @@ Keep just the denominators of the two bounding ratios. Let the clockmaker choose
 $$
           L(a,b)=(a+b,b),\qquad R(a,b)=(a,a+b).
 $$
-Read the strokes from left to right. Both $LR$ and $RL$ give the complete display $2,3,5$. One leaves $(2,3)$ and the other $(3,2)$. Give both the stroke $L$. The displays now read **8 and 7**.
+Read the strokes from left to right. Both $LR$ and $RL$ give the complete display $2,3,5$. One leaves $(2,3)$ and the other $(3,2)$. Give both the stroke $L$. The displays now read 8 and 7.
 
 The working pair retains the whole order. The larger entry was the last one changed. Subtract the smaller to undo that stroke. This recovers a unique history for every coprime positive pair, since subtraction preserves the greatest common divisor and stops at equality.
 
