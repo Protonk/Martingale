@@ -420,7 +420,15 @@ Both equivalences hold in $T$ with algebraicity in place of rationality. If $T$ 
 
 Suppose one search has refuted three candidates and the other five. We write down four and five. Tomorrow the same two disagreements are there. Do we write them down again?
 
-Run the searches of §9 for $K$ and $L_p$, one instruction of each per depth. The two tapes $C_K,C_{L_p}$ are normal in base two. The digit at $j_d+d$ on each tape tells us whether its search signals at depth $d$ (§10). Number the candidates from one on the following list, so candidate $i$ of §9 has label $i+1$.
+Run the searches of §9 for $K$ and $L_p$, one instruction of each per depth. How do we hear a signal on either tape?
+
+At depth $d\ge1$ the first two atoms have indices $2^d$ and $2^d+1$. By (4), $a_2(j)=4j+2$. Before any swap the words are
+$$
+                   1\,0^{d-1}\,0\,10,\qquad 1\,0^{d-1}\,1\,10 .
+$$
+Start at digit $j_d=(d+1)2^d+2$ and count $d$ places to the right. We read zero if the words stayed put and one if they traded places. On $C_K$ and $C_{L_p}$ the digit at $j_d+d$ records the signal.
+
+Number the candidates from one on the following list, so candidate $i$ of §9 has label $i+1$.
 
 At depth $d$ print $d$. **Only if a new signal arrives** on either tape, print also the labels so far refuted on exactly one side. With $a,b$ the respective counts through this depth, the extra list is
 $$
@@ -460,7 +468,7 @@ For $n_d<N\le n_{d+1}$ the first bit of the next atom supplies at least $u_d+1$ 
 
 In $C_E$ the first $0^d$, for $d\ge2$, starts at $n_d+2+(d+3)\mathbf1_{\{d\in D_E\}}$. Each payload lies between ones, and the final zero of an atom is followed by a one. The first possible run is thus the all-zero payload at depth $d$, in the first or second atom.
 
-At depth $d\ge1$ the last payload bit of the first atom, at $j_d+d$, records the swap. A swap changes two digits. All the swaps together affect at most $O(m\log(j+1))$ occurrences of length-$m$ words through place $j$. The atoms $4j+2$ have density $1/4$, so $C$ is normal in base two by [A. H. Copeland and P. Erdős, “Note on Normal Numbers” (1946)](https://users.renyi.hu/~p_erdos/1946-01.pdf). Hence $C_E$ too is normal in base two.
+Each swap of §9a changes just two digits. All the swaps together affect at most $O(m\log(j+1))$ occurrences of length-$m$ words through place $j$. The atoms $4j+2$ have density $1/4$, so $C$ is normal in base two by [A. H. Copeland and P. Erdős, “Note on Normal Numbers” (1946)](https://users.renyi.hu/~p_erdos/1946-01.pdf). Hence $C_E$ too is normal in base two. This holds for both tapes $C_K,C_{L_p}$ of §9a.
 
 Use explicit CNF lists and one answer bit per occurring variable in increasing label order. Fix one implementation of Levin's SAT search throughout. At round $s=1,2,\ldots$ run explicit tables numbered through $s$ in order for $s$ steps each, halting on the first verified assignment. Count transitions including verification. Through round $s$ this costs at most $(n+s+2)^a$ for a fixed $a$ on length $n$. For table $j$ running in $(n+2)^k$ steps put $s=\max(j,(n+2)^k)$. Then $a(j+k+2)$ suffices as exponent, uniformly in $T$.
 
@@ -1290,7 +1298,9 @@ $$
 $$
 If every candidate errs, the constant negative answer suffices. Otherwise fix a correct clocked solver $S$. From $e$ construct a machine which returns $S(x)$, complementing it if $e(e)$ halts within $|x|$ steps. This bounded simulation has a polynomial clock. The new tape has positive end exactly when $e(e)$ never halts. A selector would decide halting. Thus existence of a selector for $K$ is independent under consistency, by §7. For ordinary SAT the same assertion is equivalent to $\mathsf P\ne\mathsf{NP}$.
 
-Retain the sentence $\theta$ of (9) and the proof enumeration used to define $K$. Let $P_+(t)$ and $P_-(t)$ mean that stage $t$ emits a proof of $\theta$ and of $\neg\theta$, respectively, with at most one output per stage. By (18) and (24), the two proof obligations for the selector transfer are
+Can we prove in $T$ that a selector exists for $K$ if and only if one exists for SAT? By (24) this asks for a proof of $\theta\leftrightarrow\sigma$, where $\theta$ says $L(K)\in\mathsf P$ and $\sigma$ says $\mathsf P=\mathsf{NP}$. Recall how $K$ reads the proof enumeration of §7. Until a sign appears it decides $L_p$. If the first sign appears at step $t$, then on all inputs of length at least $t$ a positive sign sends it to $H$ and a negative sign makes it reject.
+
+Let $P_+(t)$ and $P_-(t)$ mean that stage $t$ emits a proof of $\theta$ and of $\neg\theta$, respectively, with at most one output per stage. By (18) the two proof obligations are
 $$
 \begin{aligned}
 T+\sigma &\ \vdash\ \forall t\,[P_+(t)\ \longrightarrow\ \exists u<t\;P_-(u)],\\
@@ -1598,7 +1608,9 @@ With the enumerator and its initial state fixed, the stage $t$ determines its en
 
 Krivine's Theorem 15 treats a proof of $\exists i\,\forall x\,r(i,x)$ with recursive $r$ in classical second-order arithmetic with countable choice. In the associated game one player proposes $i$, the other supplies $x$, and the first player wins when $r(i,x)$ holds on a reply. Take $r(i,x)$ to be agreement of the clocked machine $M_i$ with SAT on $x$. A machine which always accepts wins a play when challenged with a satisfiable formula. A winning strategy must succeed against every challenger. Under $\neg\sigma$ the challenger which searches for an error of each proposed machine always returns one. [Krivine, Theorem 15](https://www.irif.fr/~krivine/articles/quote.pdf#page=14)
 
-Define a machine $R$ on triples $(t,b,n)$. Replay through stage $t$. If $P_+(t)$ is false, return the trace. Otherwise return an earlier negative stage if there is one. In the remaining case run the witnessed graph search of (26). Each of the three replies has a finite check. By (26),
+Define a machine $R$ on triples $(t,b,n)$. Replay the enumeration of §7 through step $t$. Does it emit a proof of $\theta$ at that step? If this test $P_+(t)$ fails, return the trace. Otherwise look for an earlier step emitting a proof of $\neg\theta$ and return that step if there is one.
+
+That leaves a first positive proof. Run the search of (26). Try connected nonbipartite simple cubic graphs $B$ on more than $n$ vertices. As in §17, replace each vertex by a triangle and take the line graph $Y(B)$ of the result. Try all assignments of three colours to its vertices. Stop when we have a proper colouring of $Y(B)$ and every one of the first $b+1$ clocked colourers $S_0,\ldots,S_b$ fails on $Y(B)$. Return $B$ and the colouring. Each of the three replies has a finite check. By (26),
 $$
 \begin{aligned}
  T&\vdash\ \operatorname{Tot}(R)\ \longleftrightarrow\ (E_+\to\neg\sigma),\\
@@ -1620,7 +1632,9 @@ Under consistency every standard input to $R$ takes the first exit. Uniform tota
 >
 > — William Tyndale, *New Testament*, 1 Corinthians 2:10 (1526/1534).
 
-Fix a finite fragment $F$ of $T=\mathrm{ZFC}$ containing enough arithmetic to certify the finite traces of §7 and the two derivations $E_+\to\neg\theta$ and $E_-\to\theta$. Use the proof enumeration of §7, with its provable completeness. Write $\Box_F A$ for the assertion that $A$ has an $F$-proof. Reflection for this fixed list of axioms gives $T\vdash\operatorname{Con}(F)$. [Welch, §§2.5 and 3.1.1](https://people.maths.bris.ac.uk/~mapdw/AST/current-axiomatic-set-theory.pdf#page=50)
+Keep the provably complete enumeration of §7. The receiver stops at the first proof of $\theta$ or $\neg\theta$, if either appears. Write $E_+$ for stopping on $\theta$ and $E_-$ for stopping on $\neg\theta$. The trace through that step gives us a proof of the opposite sign in a fixed part of $T=\mathrm{ZFC}$.
+
+Fix a finite fragment $F$ of $T$ containing enough arithmetic to certify the finite traces and the two derivations $E_+\to\neg\theta$ and $E_-\to\theta$. Write $\Box_F A$ for the assertion that $A$ has an $F$-proof. Reflection for this fixed list of axioms gives $T\vdash\operatorname{Con}(F)$. [Welch, §§2.5 and 3.1.1](https://people.maths.bris.ac.uk/~mapdw/AST/current-axiomatic-set-theory.pdf#page=50)
 
 In $T$ we have
 $$
@@ -1638,7 +1652,9 @@ Conversely, given a refutation $\pi$ of $F+\theta$, discharge $\theta$ to get an
 
 Thus $\pi$ can be replaced by $\pi_t$. Both give the same first-positive stage, and replay through $t$ recovers the positive proof emitted there. Any procedure required to work for every refutation must work for $\pi_t$. Conversely, when the answer depends only on $w$, a procedure on these particular refutations suffices, since the passage from $\pi$ to $\pi_t$ is provably terminating in $T$ on the stated inputs.
 
-Let $w$ range over the polynomially clocked search programs for SAT. Put $V(\varphi,a)=1$ when $a$ satisfies the CNF formula $\varphi$, and $v_w(\varphi)=V(\varphi,w(\varphi))$, with zero for a timeout or malformed answer. SAT self-reduction gives $\neg\sigma$ precisely when every $w$ misses some satisfiable $\varphi$. By (30) the first obligation of (25) asks for a proof in $T$ that from $\pi$ and $w$ one can find $\varphi,a$ with
+Let $w$ range over the polynomially clocked search programs for SAT. Put $V(\varphi,a)=1$ when $a$ satisfies the CNF formula $\varphi$, and $v_w(\varphi)=V(\varphi,w(\varphi))$, with zero for a timeout or malformed answer. A searcher that never misses decides SAT by this check. Conversely, a polynomial-time SAT decider lets us find an assignment in polynomial time by fixing one variable at a time to keep the formula satisfiable. Thus $\neg\sigma$ holds precisely when every $w$ misses some satisfiable $\varphi$.
+
+The first obligation of (25) is $T\vdash E_+\to\neg\sigma$. By (30) it asks for a proof in $T$ that from a refutation $\pi$ of $F+\theta$ and a searcher $w$ one can find $\varphi,a$ with
 $$
                   V(\varphi,a)=1,\qquad v_w(\varphi)=0 .
 $$
@@ -1664,7 +1680,7 @@ $$
  P_R(w,l)&\ \longrightarrow\ M(w,l)\lor E_+ .
  \end{aligned}
 $$
-Indeed if the proof exists and the finite search fails, the theory in question can certify both computations. In $F$ the first disjunct then applies. In $R$ the axiom $\theta$ supplies the second. In either case the theory proves $\neg A_w$ as well. For $F$ this contradicts reflection. For $R$ it gives $E_+$ by (30). Since $E_+\to\neg\theta$, we have $T\vdash\forall w\,A_w$.
+Indeed if the proof exists and the finite search fails, the theory in question can certify both computations. In $F$ the first disjunct then applies. In $R$ the axiom $\theta$ supplies the second. In either case the theory proves $\neg A_w$ as well. For $F$ this contradicts reflection. For $R$ the two proofs refute $F+\theta$, so by (30) the first sign is positive. Since $E_+\to\neg\theta$, we have $T\vdash\forall w\,A_w$.
 
 Given a miss, let $b$ be the first length at which one occurs. If there is already an $F$-proof of $A_w$ of length less than $b$, take it. Otherwise $F$ verifies all the negative answers for $P_F$ below $b$. It can do the same for $P_R$ unless there is an $R$-proof below $b$. In that case the shorter $R$-proof and the failed search through its length give a refutation of $R$, hence an $F$-proof of $\neg\theta$. This disposes of the second disjunct at every length. From $b$ onwards $F$ uses the one miss. Thus $F$ proves $A_w$.
 
@@ -1682,7 +1698,7 @@ The set of indices $w$ for which $F$ proves $A_w$ is all of $\mathbb N$ under se
 
 ## 22b. Removing one axiom
 
-By (30a) we have
+By (30a), $F$ proves $A_w$ exactly when $w$ misses a satisfiable formula. Unless the positive proof comes first, $R=F+\theta$ proves just those same instances. If it does come first, $R$ proves every instance. Hence
 $$
  T\ \vdash\quad
  \forall w\,(\Box_R A_w\longrightarrow\Box_F A_w)
@@ -1690,7 +1706,7 @@ $$
  (E_+\longrightarrow\mathsf P\ne\mathsf{NP}).
  \tag{30b}
 $$
-Thus the first line of (25) asks whether $T$ proves that $\theta$ can be removed from proofs of these instances. From $\pi$ and $w$ form an $R$-proof of $A_w$ by contradiction. Given any $F$-proof in return, search the formulas through its length. Conversely, given an $R$-proof, search through its length. A miss gives the required $F$-proof by §22a. Failure gives a refutation $\pi$ to which §22 applies.
+Thus the first line of (25) asks whether $T$ proves that $\theta$ can be removed from proofs of these instances. Given a refutation $\pi$ of $R$ and a searcher $w$, append a deduction of $A_w$ from the contradiction. Given any $F$-proof in return, search the formulas through its length. Conversely, given an $R$-proof, search through its length. A miss gives the required $F$-proof by §22a. If the search through that length fails, we have proofs of both $A_w$ and $\neg A_w$ in $R$. This gives us precisely the input of §22, a refutation $\pi$ and the searcher $w$.
 
 Consider the extra demand that the miss be found through the length of the given proof. Then
 $$
@@ -1747,7 +1763,7 @@ $$
  \ \lor\ (D\land\forall l\,\neg X^+(l)).
 $$
 
-Work in $T$. Take $J=F$ if $E_+$ holds and $J=R$ otherwise. By (30) $J$ is consistent. In the first case $F$ proves $\neg\theta$ and in the second $R$ proves $\theta$. Hence in $J$ the two tests $X^\pm$ reduce to $P_J^\pm$.
+Work in $T$. If $E_+$ holds, take $J=F$. Reflection gives consistency and the positive trace gives an $F$-proof of $\neg\theta$. Otherwise take $J=R=F+\theta$. It proves $\theta$ and is consistent, since a refutation would give $E_+$ by (30). In either case the two tests $X^\pm$ reduce in $J$ to $P_J^\pm$.
 
 A negative proof in $J$ of length $s$ excludes a positive proof through $s$. Certifying these two finite facts in $J$ proves $B_w$ with $l=s$, a contradiction. A positive proof of length $p$ excludes every witness $l\ge p$ and the last disjunct. If there were no miss at a length less than $p$, $J$ could also certify the absence of misses and negative proofs below $p$, and so prove $\neg B_w$. Thus every positive proof in $J$ has a strictly earlier miss in the order of lengths.
 
@@ -1763,7 +1779,7 @@ Taking $D=\top,\bot,\theta$ gives respectively a truth of logic, separation, and
 
 ## 22d. An interval of sentences
 
-Use both sets in Shepherdson's comparison. Let their enumerations admit every index on the occurrence of $E_-$ and $E_+$ respectively. The signs are reversed as in (30). If $T$ is consistent both sets are empty on the standard integers. We ask for the two equivalences to be proved in $T$.
+Use both sets in Shepherdson's comparison. Admit every index to the provable set on a first negative proof, to the refutable set on a first positive proof. These are the signs of (30). If $T$ is consistent both sets are empty on the standard integers. We ask for the two equivalences to be proved in $T$.
 
 Write $C=\operatorname{Con}(T)$. For a fixed arithmetical sentence $D$, the two bounds
 $$
@@ -1845,7 +1861,9 @@ In these initial segments the least code $d$ of a $T$-proof of contradiction and
 
 ## 22f. The least working exponent
 
-For the Levin search of §10 let $W(k)$ say that clock $k$ suffices. Thus $T\vdash\sigma\leftrightarrow\exists k\,W(k)$. Let $r(k)$ be the least bit length of a satisfiable formula missed at this clock, leaving it undefined if $W(k)$ holds. Write
+Keep the Levin search of §10 fixed. Let $W(k)$ say that on every satisfiable formula $\varphi$ it finds a verified assignment within $(|\varphi|+2)^k$ steps. One such clock decides SAT. Conversely, given a polynomial-time SAT decider, simulate the assignment search of §22. By §10 a single exponent suffices. Thus $T\vdash\sigma\leftrightarrow\exists k\,W(k)$.
+
+Let $r(k)$ be the least bit length of a satisfiable formula missed at this clock, leaving it undefined if $W(k)$ holds. Write
 $$
              A=S+\neg\sigma,\qquad B=S+\sigma .
 $$
@@ -1897,7 +1915,7 @@ Change $K$ only on a negative first sign at step $t$. For each $i<q$ take the le
 
 Take a countable $M\models S+E_-$ by (11b). Its $j$ exceeds every standard index by reflection for fixed fragments. In $M$ the fragment $U$ of indices below $j$ is finite and consistent. It contains a fixed arithmetic base sufficient for Gödel's second theorem. Apply this theorem and completeness inside $M$ to obtain a model of $U+\neg\operatorname{Con}(U)$, using the numeral for $j$ in the proof predicate. Viewed externally this model $N$ satisfies every standard axiom of $T$. The numeral map embeds the integers of $M$ as an initial segment of those of $N$, since in $M$ the predecessors of each numeral are precisely the earlier numerals.
 
-Thus $d$, the negative first sign and every $b(d)$ are retained. In $N$ there is a contradiction proof using only indices below the old $j$. No old proof does so. Hence the new $q$ exceeds every old integer. Yet $S\vdash\neg D_{K'}\leftrightarrow E_+$. The weakening of (30f) to programs provably total in $T$ would admit this example. The full condition excludes it. On a valid contradiction proof wait for $E_+$ and on any other input halt at once. This program is provably total in $T+\neg D_{K'}$ and diverges on $d$ in $N$.
+Thus $d$, the negative first sign and every $b(d)$ are retained. In $N$ there is a contradiction proof using only indices below the old $j$. No old proof does so. Hence the new $q$ exceeds every old integer. Yet $S\vdash\neg D_{K'}\leftrightarrow E_+$. We have put $k_{K'}$ above every $b(d)$ for $b$ provably total in $T$. Condition (30f) asks more. Even programs proved total using $\neg D_{K'}$ must terminate at $d$ below $k_{K'}$. On a valid contradiction proof wait for $E_+$ and on any other input halt at once. This program is provably total in $T+\neg D_{K'}$ and diverges on $d$ in $N$.
 
 <!-- page break -->
 
@@ -1927,7 +1945,7 @@ $$
 $$
 for every $b$ provably total in $T+\neg\sigma$ and every $g$ provably total in $T$.
 
-In (30h) arrange the initial segments of §22e. Take for $k$ the least working exponent of $M_1$. Every $b(d)$ belongs to $M_0$ and has a miss there. Every $g(d,k)$ belongs to $M_1$ and the search through this length finds no miss at $k$. Both computations persist in $M_2$, which supplies $N$.
+In (30h) the two outer models now assert separation and the middle one equality. Arrange their arithmetics as successive initial segments by §22e. Take for $k$ the least working exponent of $M_1$. Every $b(d)$ belongs to $M_0$ and has a miss there. Every $g(d,k)$ belongs to $M_1$ and the search through this length finds no miss at $k$. Both computations persist in $M_2$, which supplies $N$.
 
 Conversely suppose (30i) holds for $\neg\sigma$. Given a contradiction proof $p$, let $b(p)$ be the halting time of $u$. Under separation $p$ permits the use of (30i), so $u$ halts. To compute $g(p,k)$, return zero if $u$ has not halted by step $k$. Otherwise race $v$ against the search for a miss at $k$, returning zero for $v$ and the missed length for a miss. If $v$ never halts, (30i) gives separation, so the search succeeds. Both programs return zero for invalid $p$. This proves totality in the two stated theories.
 
@@ -1943,7 +1961,7 @@ The starting point of this bound has to be supplied by a program.
 
 ## 22i. A change of answer
 
-Apply the construction of §7 with the proof search now in $S$. For a graph program $J$ retain the notation $D_J$ of §22g. By diagonal substitution let $J_1$ look for the first proof of either
+Apply the construction of §7 with the proof search now in $S$. As in §22g, $D_J$ says that the graph language of $J$ belongs to $\mathsf P$. By diagonal substitution let $J_1$ look for the first proof of either
 $$
            D_{J_1}\longleftrightarrow H_u,\qquad
            D_{J_1}\longleftrightarrow\neg H_u
@@ -1976,7 +1994,7 @@ $$
           S+\neg D_{J_2}\ \vdash\quad
                   \exists t\;\forall k>t\;\;r_{J_2}(k)\le g(k).
 $$
-Indeed the eventual choice must be $H$. Take $t$ beyond the last change. For each $i\le k$ pad the table of $P_i$ with unreachable states, retaining its clock, until the diagonal graph of §7 has length at least $k$. For invalid codes use a fixed rejecting machine. Take the largest of these lengths for $g(k)$. On its own graph $P_i$ disagrees with $H$ and hence, for $k>t$, with $J_2$. By (30j) no $b(d)$ of §22h can supply $t$. For the fixed Levin search of §10 even the existence of either pair remains open.
+Indeed the eventual choice must be $H$. Take $t$ beyond the last change. For each $i\le k$ pad the table of $P_i$ with unreachable states, retaining its clock, until the diagonal graph of §7 has length at least $k$. For invalid codes use a fixed rejecting machine. Take the largest of these lengths for $g(k)$. On its own graph $P_i$ disagrees with $H$ and hence, for $k>t$, with $J_2$. Yet in the model supplied by (30j) one $k$ exceeds every $b(d)$ for $b$ provably total in $T+\neg D_{J_2}$ and satisfies $r_{J_2}(k)>g(k)$. None of these $b(d)$ can supply $t$ there. For the fixed Levin search of §10 even the existence of either pair remains open.
 
 <!-- page break -->
 
@@ -2004,7 +2022,7 @@ $$
 $$
 Equivalently, $T$ proves that consistency of both $T_i+\sigma$ and $T_i+\neg\sigma$ implies $C$.
 
-Keep the receiver of §16b reading the original $\theta$. Write $K^f$ for its program with proof enumeration $f$. Then (30k) is necessary and sufficient for the existence of an $f$ proved correct and complete in $T$ with
+Let $K^f$ scan $f$ for the original $\theta$ and its negation. As in §16b use $L_p$ until a sign, $H$ after a positive sign and rejection after a negative one. Then (30k) is necessary and sufficient for the existence of an $f$ proved correct and complete in $T$ with
 $$
                    T\vdash\quad L(K^f)\in\mathsf P\longleftrightarrow\sigma .
 $$
@@ -2025,7 +2043,7 @@ Require also that every standard proof actually be emitted after a standard numb
 
 ## 22k. The time of the transposition
 
-Fix a sufficiently strong finite fragment $G$ of $T$. Let $Z(z)$ say that $z$ is the complete trace of the original enumeration through the first proof of the opposite sign in §16b. Include the silent steps. In $S$ there is a unique such $z$. From it one obtains a $T$-contradiction proof by joining the two end proofs.
+Fix a sufficiently strong finite fragment $G$ of $T$. Run the original enumeration to the first proof of either sign of $\theta$, then on to the first proof of the opposite sign (§16b). Let $Z(z)$ say that $z$ is the entire trace through that second proof, silent steps included. In $S$ there is a unique such $z$. From it one obtains a $T$-contradiction proof by joining the two end proofs.
 
 We construct a sentence $D$ with
 $$
@@ -2065,7 +2083,7 @@ In particular search the $G$-proofs by length. Reflection gives correctness in $
 >
 > — Augustine, *Confessions*, VIII.9
 
-Keep $\sigma=(\mathsf P=\mathsf{NP})$ and the Levin search of §10 fixed. Write $M(k,l)$ when the clock $(|\varphi|+2)^k$ misses some satisfiable formula of bit length at most $l$. Test strings in length order, breaking ties lexicographically. Check the clocked answer and try all assignments. How many lengths must we inspect at each clock? How many clocks must we try?
+Keep $\sigma=(\mathsf P=\mathsf{NP})$ and the Levin search of §10 fixed. In the test $M(w,l)$ of §22a take $w$ to be this one search with clock $(|\varphi|+2)^k$. We write $M(k,l)$ when it misses some satisfiable formula of bit length at most $l$. Test strings in length order, breaking ties lexicographically. Check the clocked answer and try all assignments. How many lengths must we inspect at each clock? How many clocks must we try?
 
 Assume $T$ consistent. In $S=T+\neg\operatorname{Con}(T)$ let $d$ be the least code of a $T$-proof of contradiction. It exceeds each standard number by a separate finite check. Starting with a finite arithmetic base $U_0$ in $T$, put
 $$
@@ -2074,7 +2092,7 @@ $$
 $$
 Check the codes and run the indicated two-input programs. As in §22k, reflection for $U_i$ proves in $T$ that $F_i$ is total. Adjoin to $U_i$ the axioms used in the first such proof in code order and the next axiom of $T$, obtaining $U_{i+1}$. Keep proof codes unchanged under inclusion. For every $g$ provably total in $T$, each sufficiently large standard $i$ gives $S\vdash\forall k\;g(d,k)\le F_i(d,k)$. The proof of totality of $g$ is by then available and its code is below $d$.
 
-**Proposition.** Condition (30k) holds precisely when for some standard $i$,
+**Proposition.** Condition (30k) asks for a fixed finite $G\subset T$ with $S\vdash\Box_G\sigma\lor\Box_G\neg\sigma$. Such a fragment exists precisely when for some standard $i$,
 $$
  S\vdash\quad \sigma\ \longleftrightarrow\
         \exists k\le F_{i+1}(d,0)\;\neg M(k,F_i(d,k)).
@@ -2082,7 +2100,7 @@ $$
 $$
 In that case (30n) holds for every sufficiently large standard $i$, with a separate proof for each.
 
-Take the deciding fragment $G$ of (30k). In each of two races return zero unless $p$ is a $T$-proof of contradiction. Alternate single machine steps, checking proof codes in increasing order. On $(p,k)$ race a $G$-proof of $\sigma$ against a miss at $k$. Return zero for the proof or the missed length. In $T$ one search succeeds, by (30k) and reflection for $G$. In $A=S+\neg\sigma$ only the miss can occur. Thus for all sufficiently large $i$,
+Take such a $G$. In each of two races return zero unless $p$ is a $T$-proof of contradiction. Alternate single machine steps, checking proof codes in increasing order. On $(p,k)$ race a $G$-proof of $\sigma$ against a miss at $k$. Return zero for the proof or the missed length. In $T$ one search succeeds, by (30k) and reflection for $G$. In $A=S+\neg\sigma$ only the miss can occur. Thus for all sufficiently large $i$,
 $$
                       A\vdash\forall k\; M(k,F_i(d,k)).
  \tag{30o}
@@ -2113,12 +2131,12 @@ $$
  \tag{30p}
 $$
 
-**Proposition.** Condition (30k) fails if and only if at least one of the following occurs.
+**Proposition.** There is no fixed deciding fragment as in (30k) if and only if at least one of the following occurs.
 
 1. In one countable model of $A$ some $k$ has $r(k)>g(d,k)$ for every $g$.
 2. In one countable model of $B$ some single $g$ satisfies (30p).
 
-Suppose (30k) holds. The first case contradicts (30o). In the second take $i$ large enough for (30n) and for $F_i$ to dominate $g$ at $d$. Taking $b(p)=F_{i+1}(p,0)$ contradicts (30n).
+Suppose (30k) holds. In $A$, (30o) gives one bound $F_i(d,k)$ on all first misses, excluding case 1. In case 2 take $i$ large enough for (30n) and for $F_i$ to dominate $g$ at $d$. By (30n) some clock $k\le F_{i+1}(d,0)$ passes even through $F_i(d,k)$. It passes through $g(d,k)$ too, contrary to (30p) with $b(p)=F_{i+1}(p,0)$.
 
 Conversely suppose (30k) fails. If no $i$ gives (30o), impose $\neg M(k,F_i(d,k))$ in $A$ for every standard $i$, using one new constant $k$. For a finite list take its largest index, since the maxima increase weakly. Compactness gives the first case.
 
@@ -2128,9 +2146,9 @@ $$
 $$
 is consistent. An inconsistency would give a passing clock within the indicated bound in $B$. By (30o) none passes in $A$. The last argument of §22l would give (30k). Take the largest $j$ in each finite list and apply compactness again. This gives (30p) with $g=F_i$, since the $F_j(d,0)$ bound every $b(d)$.
 
-We can recover (30f) in this very model. Let $a$ be provably total in $T+\neg\sigma$. On a contradiction proof $p$ race $a(p)$ against the search for $\kappa_g(p)$, returning the winner's output. Return zero on other inputs. This program $b$ is provably total in $T$ by cases on $\sigma$. In $N$ the second search cannot win at $d$. Its output $k=b(d)$ would violate (30p) at that very $k$. Thus $a(d)$ terminates and equals $b(d)<k_0$.
+We can recover (30f) in this very model $N$. Take any $a$ provably total in $T+\neg\sigma$. We want $a(d)$ to finish in $N$ with output below $k_0$. On a contradiction proof $p$ race $a(p)$ against the search for $\kappa_g(p)$, returning the winner's output. Return zero on other inputs. This program $b$ is provably total in $T$ by cases on $\sigma$. In $N$ the second search cannot win at $d$. Its output $k=b(d)$ would violate (30p) at that very $k$. Thus $a(d)$ terminates and equals $b(d)<k_0$.
 
-Conversely given (30o) and (30f), check (30p) with $g=F_i$ for any one $b$. On input $p$ halt immediately unless $p$ is the least contradiction proof. Otherwise halt only if every indicated test at $p$ finds a miss. By (30o) this program is provably total in $T+\neg\sigma$. By (30f) it halts at $d$, as required.
+Conversely take $i$ as in (30o) and a model of $B$ satisfying (30f). To check (30p) with $g=F_i$, fix $b$. On input $p$ halt immediately unless $p$ is the least contradiction proof. Otherwise halt only if $M(k,F_i(p,k))$ holds for every $k\le b(p)$. By (30o) this program is provably total in $T+\neg\sigma$. By (30f) it halts at $d$, as required.
 
 <!-- page break -->
 
@@ -2142,7 +2160,7 @@ Conversely given (30o) and (30f), check (30p) with $g=F_i$ for any one $b$. On i
 >
 > — Jan Struther, *Mrs. Miniver*, “A Country House Visit” (1939)
 
-For $N\models S$ write $\mathcal E(N)$ for the standard machines on blank input which halt in $N$ in a number of steps belonging to $I_N$. For each fixed machine $e$ and bound $b$ the question whether $e$ halts within $b(d)$ steps has two halting tests in $S$. Find $d$, simulate for the indicated time and halt on the designated answer. Both the search for $d$ and the bounded test finish within $I_N$. For the first search count the steps to check all codes through the given code $d$.
+For $N\models S$ let $\mathcal H(N)$ be the standard machines that halt on blank input in $N$. Write $\mathcal E(N)$ for those that halt within $I_N$, that is, by $b(d)$ steps for some $b$ provably total in $T$. For each fixed machine $e$ and bound $b$ the question whether $e$ halts within $b(d)$ steps has two halting tests in $S$. Find $d$, simulate for the indicated time and halt on the designated answer. Both the search for $d$ and the bounded test finish within $I_N$. For the first search count the steps to check all codes through the given code $d$.
 
 Consequently $N\preceq_h N'$ implies $\mathcal E(N)=\mathcal E(N')$. In fact there is always a countable $P\models S$ with
 $$
@@ -2159,19 +2177,23 @@ with each $u_i$ halting in $N$ by some $b_i(d)$ and every $v_j$ absent from $\ma
 
 For $D=S$ and $S\vdash H_e$, count the steps to the halt of $e$ on receipt of any $T$-contradiction proof, returning zero on invalid inputs. This count is provably total in $T$, giving the required bound at $d$.
 
-For $D=B$ the machine finding $d$ and computing $\kappa_g(d)$ provably halts in $B$. A halt within $I_N$ puts its output there. Conversely suppose every $\kappa_g(d)$ belongs to $I_N$ and $B\vdash H_e$. On $(p,k)$ race $e$ against the search for a miss at $k$, returning the halting time of $e$ or the missed length. As before, check $p$ first. This $g$ is provably total in $T$. At $k=\kappa_g(d)$ in $N$ the miss cannot win, since its length would be $g(d,k)$. Thus $e$ halts within $I_N$.
+For $D=B$ the machine finding $d$ and computing $\kappa_g(d)$ provably halts in $B$. A halt within $I_N$ puts its output there. Conversely suppose every $\kappa_g(d)$ belongs to $I_N$ and $B\vdash H_e$. On $(p,k)$ race $e$ against the search for a miss at $k$, returning the halting time of $e$ or the missed length. Return zero without starting the race unless $p$ is a $T$-proof of contradiction. This $g$ is provably total in $T$. At $k=\kappa_g(d)$ in $N$ the miss cannot win, since its length would be $g(d,k)$. Thus $e$ halts within $I_N$.
 
 Every halt of $P$ in (30q) occurs within $I_P$. Indeed $P\preceq_h N$, so
 $$
                     \mathcal E(P)=\mathcal E(N)=\mathcal H(P).
 $$
-Thus (30k) fails precisely when two countable models of $S$ disagree on $\sigma$ and have the same $\mathcal E$. A comparable pair in §22j has this property. Conversely for any two models with this property one $P$ as in (30q) precedes both and disagrees with at least one. We may always require the first model of a disagreeing pair to have every standard machine that halts there finish within its initial segment.
+Thus the fixed fragment of (30k) fails to exist precisely when two countable models of $S$ disagree on $\sigma$ and have the same $\mathcal E$. A comparable pair in §22j has this property. Conversely for any two models with this property one $P$ as in (30q) precedes both and disagrees with at least one. We may always require the first model of a disagreeing pair to have every standard machine that halts there finish within its initial segment.
 
 <!-- page break -->
 
 ## 22o. A working clock beyond the initial segment
 
-Suppose $N\models B$ and $k_0\notin I_N$. Every clock in $I_N$ fails. Must some single $g$ bound all their first misses as in (30p)? Section 22g rules out the inference for an arbitrary presentation. Here the clocks are those of §10.
+Suppose $N\models B$ and its least working exponent $k_0$ lies above every $b(d)$ for $b$ provably total in $T$. Every clock $k$ in $I_N$ therefore has a first missed length $r(k)$. Can we find one program $g$ provably total in $T$ such that
+$$
+                  r(k)\le g(d,k)\qquad\text{for every }k\in I_N\,?
+$$
+This is the demand in (30p). Section 22g rules out the inference for an arbitrary presentation. Here the clocks are those of §10.
 
 Fable distinguished a first miss outside the initial segment from the failure of a common bound on misses inside it. We can give an exact alternative by allowing a change of model. A counterexample to the question exists if and only if at least one of the following occurs, with all models countable.
 
@@ -2206,11 +2228,11 @@ $$
             S\vdash\forall k\;\bigl(R_g(d,k)\to\sigma\bigr).
  \tag{30s}
 $$
-In $A$ we have $q\ge1$ and at most $q-1$ trials can succeed before the first miss. After $q-1$ successes we can name the string certain to fail. Observing the miss costs one more call, as in §36. Obtaining $g$ is the difficulty. By domination in §22l, (30s) for some $g$ is equivalent to unrestricted (30o) for some standard $i$.
+In $A$ we have $\neg\sigma$, so (30s) promises a miss on this list. Thus $q\ge1$. After $q-1$ successes the only untried string must fail. We can name it now. To see the failure we have to call the search once more (§36). Obtaining $g$ is the difficulty. By domination in §22l, such a $g$ exists exactly when some standard $i$ gives $A\vdash\forall k\;M(k,F_i(d,k))$ as in (30o).
 
 Equivalently, for some fixed finite $G\subset T$ we have $B\vdash\Box_G\sigma$. Indeed in $B$ a working clock passes. The completed test, the check that $d$ is the least contradiction proof and the discharged derivation of (30s) give a proof of $\sigma$ in a fixed fragment. Conversely race a $G$-proof of $\sigma$ against a miss as in §22l. Only the positive half of (30k) is needed for this race.
 
-Let $e$ run the last test of §22f, finding $d$ and halting at the first passing clock. Thus $S\vdash\sigma\leftrightarrow H_e$. The two traces certifying $\neg\operatorname{Con}(T)$ and $H_e$ in a model of $B$ can both have nonstandard length.
+Let $e$ find the least contradiction proof $d$ and try $k=0,1,\ldots$, halting at the first $R_g(d,k)$ as in §22f. Thus $S\vdash\sigma\leftrightarrow H_e$. The two traces certifying $\neg\operatorname{Con}(T)$ and $H_e$ in a model of $B$ can both have nonstandard length.
 
 Assume (30s) and fix such a $G$ containing the proof of $\sigma\leftrightarrow\exists k\,W(k)$. Can we write down a second clock before the trials and guarantee
 $$
@@ -2232,7 +2254,7 @@ The second clock may differ from $k$. Write $\mathrm{LC}(p)$ for the test that $
 
 Given (30t), certify a passing test in $B$ as above, including the computation of $h(d,k)$. The resulting proof in $G'$ names the exponent, giving 1. To obtain 2 from 1, return zero unless the input proves a contradiction in $T$. Otherwise search $G'$-proofs in code order for a numeral instance of $W$ and return its exponent. In $T+\sigma$ the valid input permits the use of $B$, so the search terminates. Reflection for $G'$ on $W$ with a parameter gives correctness.
 
-Given 2, check both premises of (30u). Return zero on failure and otherwise run $b(p)$. Reflection for $G$ supplies $\sigma$ on this branch, so $T$ proves termination. Finally, given 3, return zero unless $\mathrm{LC}(p)$ and $R_g(p,k)$ hold. Then (30s) gives $\sigma$, so $B$ supplies a $G$-proof. Find the first such $\pi$ and return $f(\pi,p)$. This proves totality of $h$ in $T$ and gives (30t).
+Given 2, check that $\pi$ proves $\sigma$ in $G$ and $p$ is the least $T$-contradiction proof. Return zero on failure and otherwise run $b(p)$. Reflection for $G$ supplies $\sigma$ on this branch, so $T$ proves termination. Finally, given 3, return zero unless $\mathrm{LC}(p)$ and $R_g(p,k)$ hold. Then (30s) gives $\sigma$, so $B$ supplies a $G$-proof. Find the first such $\pi$ and return $f(\pi,p)$. This proves totality of $h$ in $T$ and gives (30t).
 
 <!-- page break -->
 
@@ -2251,7 +2273,7 @@ $$
 $$
 Both models say that a polynomial clock works. Take one that works in $P$. In $N$ it still gives a verified answer on every old satisfiable formula. Its first miss comes after **every length in $P$**. Even the least working exponent of $N$ exceeds every integer of $P$.
 
-**Proposition (Fable).** Under (30s), a given countable $P\models B$ admits such an extension if and only if in $P$ no standard finite fragment of $T$ proves $W$ at any numeral of $P$.
+**Proposition (Fable).** Assume (30s), so that passing a finite test suffices in $S$ to give $\sigma$. A given countable $P\models B$ admits such an extension if and only if in $P$ no standard finite fragment of $T$ proves $W$ at any numeral of $P$.
 
 Indeed a proof in a fixed fragment persists in $N$, where reflection for that fragment keeps the clock working. For the converse let $V_i$ consist of the axioms of $T$ through index $i$, together with $G$ and a fixed finite base proving nesting of the clocks. For every standard $i$,
 $$
@@ -2265,9 +2287,9 @@ is consistent. Otherwise $V_z$ proves a finite disjunction of instances $W(\bar 
 
 Apply completeness inside $P$ and take a countable model $N$. Externally $N$ satisfies all standard axioms of $T$. As in §22g, the numeral map embeds the old integers as an initial segment. Substitution in the fixed formula $W$ gives (30v). The old $d$ persists. So does the $G$-proof of $\sigma$ supplied in $P$ by the hypothesis of §22p. Reflection for $G$ in $N$ gives $\sigma$. This is where we keep equality in the extension.
 
-Thus (30t) holds for some $h$ exactly when no such pair exists. If condition 1 of §22p fails for every $G'$, compactness gives one $P$ satisfying the displayed exclusion for every standard $i$. The largest fragment covers each finite list. In the other direction a proof naming an exponent in $P$ rules out (30v).
+Thus we can turn a passing test into a working exponent as in (30t) exactly when no such pair exists. Suppose condition 1 of §22p fails. For each fixed $G'$ some model of $B$ has no $G'$-proof naming a working clock. Compactness gives one $P$ satisfying the displayed exclusion for every standard $i$. The largest fragment covers each finite list. In the other direction a proof naming an exponent in $P$ rules out (30v).
 
-Compare (30f). Failure of condition 2 of §22p gives, in one model of $B$, $b(d)<k_0$ for every $b$ provably total in $T+\sigma$. Again use compactness, taking the maximum for a finite list. This time all the programs terminate in the model by hypothesis. The programs in (30f) may use $\neg\sigma$ in proving termination.
+If condition 2 of §22p fails, so no $b$ provably total in $T+\sigma$ gives $B\vdash W(b(d))$, we get one model of $B$ with $b(d)<k_0$ for every such $b$. Again use compactness, taking the maximum for a finite list. This time all the programs terminate in the model by hypothesis. The programs in (30f) may use $\neg\sigma$ in proving termination.
 
 For $K'$ the extension in §22g realizes (30v) with decider indices in place of exponents. The negative first sign persists and both models say that a polynomial decider exists. The new contradiction proof uses only axiom indices below the old minimum. The new $q$ therefore exceeds every old integer, and $k_{K'}\ge q$. Every old decider now has an error.
 
@@ -2275,7 +2297,7 @@ For $K'$ the extension in §22g realizes (30v) with decider indices in place of 
 
 ## 22r. The first proof of equality
 
-Keep (30s) and the fixed $G$ of §22p. In $N\models B$ let $\pi_0$ be the least code of a $G$-proof of $\sigma$. How far apart can the first passing clock $\kappa_g(d)$, the first proof $\pi_0$ and the first working clock $k_0$ be?
+Assume (30s). In $S$ we can infer $\sigma$ from clock $k$ passing the test through length $g(d,k)$. Fix $G$ as in §22p, so $B\vdash\Box_G\sigma$. In $N\models B$ let $\pi_0$ be the least code of a $G$-proof of $\sigma$. How far apart can the first passing clock $\kappa_g(d)$, the first proof $\pi_0$ and the first working clock $k_0$ be?
 
 **Proposition.** In each such $N$, with $u$ ranging over standard programs provably total in $T$,
 $$
@@ -2286,9 +2308,9 @@ $$
 $$
 The first quantifier is external. In particular, under (30s), if the question opening §22o has an affirmative answer with $u$ chosen after $N$, the **one $g$ in (30s)** works in all those models.
 
-On $(p,k)$ return zero unless $\mathrm{LC}(p)$ and $R_g(p,k)$ hold. Otherwise find the first $G$-proof of $\sigma$ in code order and return its code. Call this program $a$. On the search branch (30s) gives $\sigma$ and $B$ supplies the proof. We stop before trying to extract a clock from it.
+On $(p,k)$ return zero unless $p$ is the least $T$-proof of contradiction and $k$ passes the test through $g(p,k)$. Otherwise find the first $G$-proof of $\sigma$ in code order and return its code. Call this program $a$. On the search branch (30s) gives $\sigma$ and $B$ supplies the proof. We stop before trying to extract a clock from it.
 
-In the other direction, given $(\pi,p)$, check the two premises of (30u). Return zero on failure. Otherwise try $k=0,1,\ldots$ until $R_u(p,k)$ holds and return $k$. Call this program $c_u$. Reflection for $G$ gives $\sigma$ on the search branch, so a working clock passes even this arbitrary test. Both $a$ and $c_u$ are provably total in $T$. In $N$,
+In the other direction, given $(\pi,p)$, check that $\pi$ is a $G$-proof of $\sigma$ and $p$ the least $T$-proof of contradiction, as in (30u). Return zero on failure. Otherwise try $k=0,1,\ldots$ and return the first clock with no miss through $u(p,k)$. Call this program $c_u$. Reflection for $G$ gives $\sigma$ on the search branch, so a working clock passes even this arbitrary test. Both $a$ and $c_u$ are provably total in $T$. In $N$,
 $$
          a(d,\kappa_g(d))=\pi_0,\qquad
          c_u(\pi_0,d)=\kappa_u(d)\le k_0 .
@@ -2299,7 +2321,7 @@ Consequently the counterexample sought in §22o under (30s) is exactly a model o
 $$
                          \pi_0\in I_N,\qquad k_0\notin I_N .
 $$
-Equation (30u) would exclude it since $k_0\le f(\pi_0,d)$. It would also give (30r) directly. For each $b$ use $b'(p)=\max_{k\le b(p)}h(p,k)$ in (30t).
+An extraction as in (30u) would exclude it since $k_0\le f(\pi_0,d)$. It would also give (30r) directly. If some $k\le b(d)$ passes the test, then $h(d,k)$ works by (30t). By nesting we can take $b'(p)=\max_{k\le b(p)}h(p,k)$.
 
 In §22q every named polynomial SAT searcher that works in $P$ must fail in $N$ if (30v) holds. Indeed its code and clock give a Levin exponent in $P$ by the simulation of §10. A surviving searcher would keep that exponent working.
 
@@ -2315,7 +2337,7 @@ For ordinary SAT we do not know whether (30s) implies (30u). The proof $\pi$ may
 
 ## 22s. How many candidates survive?
 
-Jeong Dongwoo (personal communication) suggested leaving the proof enumeration fixed and shifting the SAT search horizon instead. Enumerate polynomially clocked SAT deciders with the clocks of §5, testing SAT syntax in place of graph syntax. Invalid codes reject. Let $C(b,n)$ count the indices $i<b$ correct on every string through bit length $n$. Test in the order of §22l, using exhaustive search for the correct answers. Zero is permanent. A positive count can stay unchanged for a long time and then fall.
+Jeong Dongwoo (personal communication) suggested leaving the proof enumeration fixed and shifting the SAT search horizon instead. Enumerate polynomially clocked SAT deciders with the clocks of §5, testing SAT syntax in place of graph syntax. Invalid codes reject. Let $C(b,n)$ count the indices $i<b$ correct on every string through bit length $n$. Test by increasing length with lexicographic ties (§22l), using exhaustive search for the correct answers. Zero is permanent. A positive count can stay unchanged for a long time and then fall.
 
 In $T$ we have
 $$
@@ -2349,7 +2371,7 @@ This asks for more than a count at a finite horizon. It would supply a working L
 
 The hypothesis in (30o) is separation in $S$. In (30x) it is a particular first sign. **Suppose both lines of (25) hold.** Then $S\vdash E_+\leftrightarrow\neg\sigma$ and $S\vdash E_-\leftrightarrow\sigma$. In $B$ the negative trace and the second line of (25) give a proof of $\sigma$ in a fixed fragment, hence (30s) by §22p.
 
-Now (30y) is equivalent to (30u). Given the inputs of (30u), reflection gives $\sigma$. Run to the first sign, necessarily negative, and use (30y). Conversely a verified negative trace gives $\sigma$ by (25). Find $d$ and the $G$-proof promised in $B$, then apply (30u). In both programs return zero on invalid inputs.
+Now the batch bound (30y) is equivalent to the extraction (30u). Given a $G$-proof of $\sigma$ and the least $T$-contradiction proof, reflection gives $\sigma$. Run to the first sign, necessarily negative. Use (30y) to get the batch and take the largest simulation exponent. Conversely a verified first-negative trace gives $\sigma$ by (25). Find $d$ and the $G$-proof promised in $B$. Use (30u) to get a working exponent and end the batch at the corresponding decider. In both programs return zero on invalid inputs.
 
 <!-- page break -->
 
@@ -2362,7 +2384,9 @@ Now (30y) is equivalent to (30u). Given the inputs of (30u), reflection gives $\
 >
 > — Arthur Fine, “Science Made Up: Constructivist Sociology of Scientific Knowledge,” in *The Disunity of Science* (1996), [p. 236](https://faculty.washington.edu/afine/SCIENCE%20MADE%20UP.pdf#page=5).
 
-Suppose I give you the two proof codes in (30u). You name an exponent. If I say it fails I owe you a satisfiable formula it misses and an assignment satisfying that formula. You get one more try.
+Suppose I give you two numbers. One codes a proof of $\mathsf P=\mathsf{NP}$ in a fixed finite fragment $G$ of $T$. The other is the least code of a $T$-proof of contradiction. These are the inputs of (30u).
+
+You name an exponent for the SAT search of §10. If I say it fails I owe you a satisfiable formula it misses and an assignment satisfying that formula. You get one more try.
 
 There is a precedent for this rule. Carmosino, Kabanets, Kolokolova and Oliveira consider what would follow from a proof in bounded arithmetic of a circuit upper bound for SAT. By Krajíček–Pudlák–Takeuti witnessing they obtain a learner whose examiner supplies just such a pair. Their circuit has to work at a given length. Our exponent has to work at every length. [Witnessing, Theorems 2.16–2.17](https://wrap.warwick.ac.uk/id/eprint/158167/1/WRAP-LEARN-uniform-circuit-lower-bounds-provability-bounded-arithmetic-Carboni-Oliveira-2021.pdf#page=22) · [Search-SAT, proof of Theorem 4.5](https://wrap.warwick.ac.uk/id/eprint/158167/1/WRAP-LEARN-uniform-circuit-lower-bounds-provability-bounded-arithmetic-Carboni-Oliveira-2021.pdf#page=43)
 
@@ -2373,7 +2397,7 @@ $$
 $$
 Reflection gives $\sigma$ in $B_G$. Under (30s), choosing $G$ as in §22p, $B_G$ and $B$ prove the same sentences. We can play for a given $G$ even before settling (30s). Under consistency no standard $z$ passes the check.
 
-The examiner can equivalently give any length $n$ with $M(k,n)$. The search of §22l recovers a missed formula and assignment through $n$. Conversely the formula gives its length. All these checks are primitive recursive. There is no time limit on the player's computation. For two proposals we want programs $a,b$ provably total in $T$ with
+The examiner can equivalently give any length $n$ with $M(k,n)$. Try all formulas through length $n$ and check every assignment as in §22l. This recovers a miss at clock $k$ and a witness. Conversely the formula gives its length. All these checks are primitive recursive. There is no time limit on the player's computation. For two proposals we want programs $a,b$ provably total in $T$ with
 $$
        T\vdash\forall z,n\quad D(z)\land M(a(z),n)\to W(b(z,n)).
  \tag{30z}
@@ -2402,7 +2426,7 @@ $$
              N_0\rightsquigarrow N_1\rightsquigarrow\cdots
                       \rightsquigarrow N_r .
 $$
-Given the chain, choose a valid $z$ and compute the first proposal in $N_0$. In $N_1$ find a missed length and compute the next proposal if one remains. Continue. All computations and verified replies persist to $N_r$. There the examiner has answered every proposal.
+Given the chain, take the proof codes $z=(\pi,p)$ witnessing $D(z)$ in $N_0$ and compute the first proposal there. In $N_1$ that clock fails. Find a missed length and compute the next proposal if one remains. Continue. All computations and verified replies persist to $N_r$. There the examiner has answered every proposal.
 
 For the converse take the increasing fragments $V_i$ of §22q. For each fixed standard $s\ge1$ form the following finite theories and sentences, uniformly in $i$.
 $$
@@ -2416,7 +2440,7 @@ The lists of axioms are primitive recursively generated and increase with $i$. F
 
 **Claim.** A chain of $s$ steps starts at $P$ precisely when $P\models\neg Q_i^s$ for every standard $i$.
 
-For one step use §22q. The input $z$ witnessing $D$ in $P$ persists, so the extension belongs to $B_G$. Now suppose the claim proved for $s$ steps. If $P\rightsquigarrow N$ and $s$ steps remain, $N$ satisfies all the extra axioms of $V_{i,s+1}$ for each standard $i$. An old proof counted by $Q_i^{s+1}$ would persist. Discharge the extra axioms and reflect $V_i$ in $N$. The old exponent would still work.
+For one step use the construction of §22q. An old proof of $W(\bar a)$ in a standard fragment keeps clock $a$ working. In the absence of all such proofs we can make every old clock fail. Here the input $z$ witnessing $D$ in $P$ persists, so the extension belongs to $B_G$. Now suppose the claim proved for $s$ steps. If $P\rightsquigarrow N$ and $s$ steps remain, $N$ satisfies all the extra axioms of $V_{i,s+1}$ for each standard $i$. An old proof counted by $Q_i^{s+1}$ would persist. Discharge the extra axioms and reflect $V_i$ in $N$. The old exponent would still work.
 
 Conversely, if every standard $Q_i^{s+1}$ fails in $P$, overspill gives a nonstandard $u$ with $\neg Q_u^{s+1}$. Inside $P$ the theory
 $$
@@ -2470,7 +2494,7 @@ $$
              \Gamma+\exists z\,D(z)+\forall k\exists n\,M(k,n).
 $$
 
-Return to Jeong Dongwoo's question. In §§22t–22v we can use $e_-(t)$ for the input check $D(z)$ and $T+E_-$ for $B_G$. The check is primitive recursive and persists to the next model. The proof searches in §22u require nothing else of it. Thus even without (30s) or (25),
+If the first sign is negative at $t$, can $t$ bound Jeong Dongwoo's batch of deciders? Use $e_-(t)$ for $D(z)$ and $T+E_-$ for $B_G$ in §§22t–22v. The check is primitive recursive and persists to the next model, all §22u needs. By §22s a batch containing a correct decider gives one winning proposal and conversely. Thus even without (30s) or (25),
 $$
       \text{(30y)}\quad\Longleftrightarrow\quad
       \Gamma\vdash_{\rm intuitionistic}\forall t\,
@@ -2539,7 +2563,7 @@ In the chain of §22w use that same proof and the same $d$ throughout. At each n
 
 For $m=1$ the examiner's reply can tell us the only graph in the language. To choose that graph $J$ runs every clock with index below $t$. The argument gives no single polynomial bound for this computation as $t$ varies.
 
-For SAT we still ask whether (30z) implies (30u). Under (30s), if a pair as in (30v) exists, must there be a chain of two such steps, possibly starting elsewhere?
+Return to SAT. If we can win with two proposals, can we dispense with the examiner's reply? This asks whether (30z) implies (30u). Under (30s), if one extension can make every old clock fail as in (30v), must there be a chain of two such steps, possibly starting elsewhere?
 
 <!-- page break -->
 
@@ -2564,7 +2588,7 @@ Suppose we get $q$ replies in $P$. Then $q<s$ and the next proposal works there.
 
 Conversely each step uses up at least one member of $L$. A halt persists, so no member can serve twice. There is no chain of $s$ steps. Apply §22u.
 
-In particular (30z) is equivalent to **one fixed halting question changing its answer at every step**. For the programs $a,b$ of (30z) the question is whether $a(z_*)$ ever misses. That clock works in every source $P$. An old miss at $n$ would leave the old exponent $b(z_*,n)$ working in $N$. In every target $N$ the first miss is beyond all the integers of $P$. A fixed fragment can now name a working clock in $N$ by verifying the two proofs, the miss and the computations and applying (30z).
+In particular, winning in two proposals (30z) is equivalent to **one fixed halting question changing its answer at every step**. With proposals $a(z)$ and $b(z,n)$, ask whether $a(z_*)$ ever misses. That clock works in every source $P$. An old miss at $n$ would leave the old exponent $b(z_*,n)$ working in $N$. In every target $N$ the first miss is beyond all the integers of $P$. A fixed fragment can now name a working clock in $N$ by verifying the two proofs, the miss and the computations and applying (30z).
 
 Replace $b(z,n)$ by $\max_{i\le n}b(z,i)$. By nesting this loses nothing. For valid $z$ on which $a(z)$ fails, the whole demand of (30z) is now the single bound
 $$
@@ -2615,7 +2639,7 @@ If a witness exists, the least one is specified by a bounded formula. Write the 
 
 **From 4 to 1.** Take copies of $N$ and use $j$ between successive arithmetics. Each image exponent fails in the next copy. This gives chains of every length by repeating the very same step. Only the arithmetics are embedded.
 
-In particular, under (30s) the second case of §22o already suffices for 3. Make the machine searching for a value wait as many steps as its output before halting. If $\mathcal H(N)=\mathcal E(N)$, that output belongs to $I_N$. If $k_0$ is outside, the entire embedded arithmetic can fit below it.
+Under (30s) take $G$ as in §22p, so $B$ and $B_G$ prove the same sentences. Suppose $N$ realizes case 2 of §22o. Then $k_0\notin I_N$ and every standard machine that halts in $N$ does so within $I_N$. Make the search for a value wait as many steps as its output before halting. Its output too lies inside, giving 3. The entire embedded arithmetic can fit below $k_0$.
 
 For SAT we still have to decide whether exactly two proposals can be necessary. By §22y this asks whether there can be a step and yet one standard machine which first halts across **every** step.
 
@@ -2623,13 +2647,15 @@ For SAT we still have to decide whether exactly two proposals can be necessary. 
 
 ## 23. The length of an accepting computation
 
-Work above a first-positive stage $t$. A matching $x=G_z$ of encoded length $h\ge t$ carries the transition table of a nondeterministic machine $N$ and a binary exponent $e$. Write $A_s$ for the bit which is one if some branch of $N(x)$ accepts within $s$ steps. Fix $b\ge1$ and put
+Take up the refutation $\pi$ of $F+\theta$ and the clocked SAT searcher $w$ of §22. Discharge $\theta$ and replay the proof scan to its first sign, positive by (30). Call that step $t$. We still owe a satisfiable formula that $w$ misses. Can we get one from an error against $K$?
+
+Take a matching $x=G_z$ of length $h\ge t$, so $K(x)=H(x)$ by §7. Let $z$ encode a nondeterministic machine $N$ and a binary exponent $e$. Put $A_s=1$ if some branch of $N(x)$ accepts within $s$ steps, zero otherwise. Fix $b\ge1$ and put
 $$
               D=(h+2)^e,\qquad \ell=(h+2)^{\min(e,b)} .
 $$
-Here $K(x)=1-A_D$. Form the Cook–Levin formula $\Phi$ for an accepting computation of $N(x)$ within $\ell$ steps. A satisfying assignment gives the computation, and an accepting computation supplies a satisfying assignment. The construction takes polynomial time in the table size, $h$ and $\ell$, hence polynomial time in $h$ for fixed $b$. [Cook–Levin tableau construction, §15.1](https://people.seas.harvard.edu/~cs125/fall14/lec15.pdf#page=1)
+Thus $K(x)=1-A_D$. Form the Cook–Levin formula $\Phi$ for an accepting computation of $N(x)$ within $\ell$ steps. A satisfying assignment gives the computation, and an accepting computation supplies a satisfying assignment. The construction takes polynomial time in the table size, $h$ and $\ell$, hence polynomial time in $h$ for fixed $b$. [Cook–Levin tableau construction, §15.1](https://people.seas.harvard.edu/~cs125/fall14/lec15.pdf#page=1)
 
-For a clocked solver $w$ take the polynomial-time candidate $M_{w,b}(x)=1-v_w(\Phi)$ on these inputs. To define it on every string, run the bounded proof scan. Before either sign use $w$ on the ordinary three-colouring formula and check its answer. After a negative sign return zero. After a positive sign return zero on strings outside the machine encoding. Reject malformed graph strings throughout.
+Put $v_w(\Phi)=1$ if $w$ returns a satisfying assignment and zero otherwise. On these inputs take the polynomial-time candidate $M_{w,b}(x)=1-v_w(\Phi)$. To define it on every string, run the bounded proof scan. Before either sign use $w$ on the ordinary three-colouring formula and check its answer. After a negative sign return zero. After a positive sign return zero on strings outside the machine encoding. Reject malformed graph strings throughout.
 
 Since $v_w(\Phi)\le A_\ell\le A_D$, the two alternatives in
 $$
@@ -2669,7 +2695,7 @@ Outside $S$ one of the two bits is correct. On $S$ both programs are correct bef
 
 The diagonal argument of §7 can give each program an error outside $S$. In fact, take any polynomial-time candidate $D$. Encode it with a clock exponent large enough to cover its running time and different from $e_0$. Pad its table past the positive stage. Its own matching $x$ then lies outside $S$ and satisfies $K(x)=1-D(x)$. This works for arbitrarily large $x$.
 
-By (30) and (32) the question for a refutation $\pi$ is whether $T$ can prove that, for each $w$, the two specified programs err on *one and the same input*. Their separate diagonal errors are already available from $\pi$. A derivation of the common error is still missing.
+Give us a refutation $\pi$ of $F+\theta$. By (30) we can recover the first positive stage $t$. We can now pad the diagonal matching for each of $D_w^0,D_w^1$ past $t$ and exhibit an error for each. Can $T$ prove that, for every $w$, they err on *one and the same input*? By (32) that would give us the missed formula. A derivation of the common error is still missing.
 
 <!-- page break -->
 
@@ -2682,13 +2708,13 @@ $$
 $$
 since $u/\log_2(u+2)$ increases. For large $t$ this costs less than $t$. Any miss at exponent $t$ then has $n>t$. Its matching $X(\varphi,0)$ already reaches the sign in (32).
 
-We can use the padding for a different purpose. **Two fixed polynomial-time programs suffice for all the clocks together.** Write $J$ for the set of graphs on which both err against $K$. In $T$ we shall have
+We can use the padding for a different purpose. **Two fixed polynomial-time programs suffice for all the clocks together.** Write $J$ for the graphs on which both err against $K$. Let $e_+(t)$ say that the first sign occurs at $t$ and is positive. Write $W(b)$ if the search at exponent $b$ works on every satisfiable formula. In $T$ we shall have
 $$
  e_+(t)\ \longrightarrow\ \forall b\,\bigl(|J|\ge b+1\ \longleftrightarrow\ \neg W(b)\bigr).
 \tag{32a}
 $$
 
-Start a machine on blank input at clock $k=0$. Try formulas in the order of §22l. For each $\varphi$ run the clock, check the answer and enter a marked control state for one instruction with the current $(k,\varphi,v_k(\varphi))$, where $v_k$ is the verified bit. **Only then** try all assignments. On a miss advance to $k+1$ and restart the list. Otherwise continue at $k$. Count every instruction from one.
+Start a machine on blank input at clock $k=0$. Try formulas in order of bit length, breaking ties lexicographically as in §22l. For each $\varphi$ run the clock, check the answer and enter a marked control state for one instruction with the current $(k,\varphi,v_k(\varphi))$, where $v_k$ is the verified bit. **Only then** try all assignments. On a miss advance to $k+1$ and restart the list. Otherwise continue at $k$. Count every instruction from one.
 
 On $X(\varphi,j)$ run the proof scan of §7. If the first sign is positive at $t<j$, replay $j-t$ instructions of the blank-input machine. If the last instruction is marked with this very $\varphi$, both programs return $1-v_k(\varphi)$ from the mark. On every other valid graph they return opposite bits. Both reject malformed strings. The explicit table has $j$ unreachable states, so replay costs polynomial time in the graph length.
 
@@ -2706,7 +2732,7 @@ Thus infinitude of common errors can express any $\Pi^0_2$ sentence on this one 
 
 ## 25. How many graphs a refutation inspects
 
-There is a sufficient condition on the use of a candidate program in a refutation. Fix $\pi,w$ as in §22. On $S$ use the common rule of §24. Outside $S$ start with zero and permit any finite table of changes. Each resulting program is polynomial-time, with its own clock. Suppose a deterministic procedure $Q$ consults such a program only by giving it a graph and receiving one bit. Suppose $T$ proves that $Q$ returns a genuine $K$-error for every such finite table.
+Fix a refutation $\pi$ of $F+\theta$ and a clocked SAT searcher $w$. By §22 the first sign is positive, say at step $t$. Keep the common rule of §24 on the set $S$ of matchings $X(\varphi,j)$. Return one if the graph is shorter than $t$. Otherwise return $1-v_w(\varphi)$, where $v_w$ records whether $w$ found a satisfying assignment. Outside $S$ start with zero and permit any finite table of changes. Each resulting program is polynomial-time, with its own clock. Suppose a deterministic procedure $Q$ consults such a program only by giving it a graph and receiving one bit. Suppose $T$ proves that $Q$ returns a genuine $K$-error for every such finite table.
 
 **Proposition (in $T$).** If a number $q=q(\pi,w)$ bounds the number of *distinct* graphs outside $S$ queried on every such run, one can obtain a satisfiable formula missed by $w$. Queries on $S$, repeated queries, graph lengths and elapsed time require no bounds.
 
@@ -2732,7 +2758,7 @@ For a list of substituted terms guaranteed to include an error, the same questio
 >
 > Editor's note: Sam is still 82 pages from supper.
 
-The positive trace gives a sequence of distinct matchings $y_1,y_2,\ldots$ outside $S$ with $K(y_i)=1$. Use the machine that rejects immediately, give it an exponent different from $e_0$, and increase the padding beyond $t$. Fix a search through pairs $(\varphi,a)$ for a satisfiable formula missed by $w$. Count one tick per instruction of the search, starting at one, and let $s_w$ be its first reporting tick or $\infty$ if it never reports.
+Keep the first positive stage $t$ of §25. We need distinct matchings $y_1,y_2,\ldots$ outside $S$ with $K(y_i)=1$. Encode a machine that rejects immediately. Give it an exponent different from the fixed $e_0$ used on $S$, and increase the padding beyond $t$. Then $K$ complements the rejection on every $y_i$. Fix a search through pairs $(\varphi,a)$ for a satisfiable formula missed by $w$. Count one tick per instruction of the search, starting at one, and let $s_w$ be its first reporting tick or $\infty$ if it never reports.
 
 On turn $i$ ask the candidate for its bit at $y_i$. If it gives zero, return $y_i$. Otherwise take one step of the search. On finding a missed formula, return its matching $X(\varphi,j)$ padded past $t$. Every finite table of §25 receives a genuine $K$-error. Indeed, either the formula is found or the procedure reaches a $y_i$ outside the table. This supplies the bit-query procedure of §25 for every $\pi,w$.
 
@@ -2745,7 +2771,7 @@ Every $k$ occurs. Thus the least uniform bound over finite tables is $s_w$ when 
 
 There is a control for this count. Take $w$ to return all zeroes, so the formula $(u)$ and a satisfying assignment are known beforehand. In place of the search, run $e(e)$ one instruction per turn and release $(u)$ if it halts. Equation (33) still holds with the running time of $e(e)$ in place of $s_w$. This calculation also makes sense on abstract inputs labelled with the prescribed bits, without a proof trace. Over indices $e$ of length at most $m$, the greatest *finite* uniform query bound is exactly the greatest finite self-input halting time $B(m)$ of that programming system. An empty maximum is taken to be zero. Throughout this control the formula missed by the solver is the same unit clause.
 
-If one tests for completion only at times $50^k$, the first test strictly beyond every finite stopping time has index $\min\{k\ge0:50^k>B(m)\}$. More generally, let a halt at step $s$ first affect a payment at round $n(s)$, with $n$ computable and increasing. The latest finite first change is $n(B(m))$ whenever some program halts. In (33) one instruction is performed per new matching. The count is $B(m)$ itself.
+If one tests for completion only at times $50^k$, the first test strictly beyond every finite stopping time has index $\min\{k\ge0:50^k>B(m)\}$. More generally, fix a computable increasing function $n$. If the program halts at step $s$, pay one unit at round $n(s)$. Otherwise pay nothing. The latest finite first payment is at $n(B(m))$ whenever some program halts. In (33) one instruction is performed per new matching. The count is $B(m)$ itself.
 
 <!-- page break -->
 
@@ -2774,7 +2800,16 @@ Conversely suppose $g$ is a total computable upper bound. Fix an arbitrary searc
 
 Write a program $p$ which on input $u$ computes $g(|d(w,u)|)$, then waits more than that many steps and halts. Put $d=d(w,p)$ and $b=g(|d|)$. The run $p(p)$ halts strictly after step $b$. Hence $d$ and $w$ give the same answer on every formula of length at most $b$. On all sufficiently long formulas $d$ gives no assignment, and satisfiable formulas have unbounded length. Thus $b(d)<\infty$. The upper bound gives $b(d)\le b$. Searching the formulas through length $b$ and checking assignments now produces a satisfiable formula that $w$ misses. This works for every $w$, proving separation. Under equality, take $w$ to be a correct solver in the same compiler. Then $b(d(w,u))$ is finite exactly when $u(u)$ halts, and is at least the halting time in that case.
 
-From a refutation $\pi$ recover the first positive stage $t$ by §22. This gives a short $K$-error. For a clocked candidate of code length $m$, pad its table with $t$ unreachable states, retaining its clock. Its own matching then has length at least $t$ and at most a fixed polynomial in $m+t$. By (30) its answer there is wrong. On the SAT side take a fixed program that on inputs of length $h$ waits $2^h$ steps and then searches all assignments. A binary clock exponent $C2^k$ with $C$ fixed sufficiently large lets it finish on all inputs of length at most $2^k$. On sufficiently long inputs it times out during the wait. This gives codes of length $O(k)$ with finite first misses longer than $2^k$. Thus polynomial rescaling of the diagonal length bound is insufficient even for fixed $t$.
+From a refutation $\pi$ of $F+\theta$ recover the first positive stage $t$ by (30) in §22. Take a clocked graph decider $D$ of code length $m$. Add $t$ unreachable states to its table, retaining its clock. Let $z$ be the padded code and $x=G_z$ its matching. Its length is at least $t$ and at most a fixed polynomial in $m+t$. By §7,
+$$
+ \begin{aligned}
+ K(x)&=H(x) &&\text{since the scan reaches the positive proof},\\
+ H(x)&=1-D(x) &&\text{since }H\text{ accepts iff the padded }D\text{ fails to accept }x\text{ in time}.
+ \end{aligned}
+$$
+The padding leaves the answer of $D$ unchanged. We have a short $K$-error.
+
+On the SAT side take a fixed program that on inputs of length $h$ waits $2^h$ steps and then searches all assignments. A binary clock exponent $C2^k$ with $C$ fixed sufficiently large lets it finish on all inputs of length at most $2^k$. On sufficiently long inputs it times out during the wait. This gives codes of length $O(k)$ with finite first misses longer than $2^k$. Thus polynomial rescaling of the diagonal length bound is insufficient even for fixed $t$.
 
 A computable upper bound certified by $\pi$ for the *finite first SAT misses* would suffice for the first line of (25). For a given $w$ the extraction uses its value at the single length $|d(w,p)|$. Obtaining that bound from $\pi$ is open.
 
@@ -2803,7 +2838,7 @@ A starting point and the continuous report path determine a unique lift on this 
 
 ## 29. Transport of a graph error
 
-Write $e_i(x)=[D_w^i(x)\ne K(x)]$ for the two error bits of §24, and write $\oplus$ for addition modulo two. At every graph,
+The programs $D_w^0,D_w^1$ of §24 agree on the matchings $X(\varphi,j)$ in $S$ and give opposite bits on every other graph. Write $e_i(x)=[D_w^i(x)\ne K(x)]$ and let $\oplus$ denote addition modulo two. At every graph,
 $$
 \begin{aligned}
  e_0(x)\oplus e_1(x)&=D_w^0(x)\oplus D_w^1(x)=[x\notin S],\\
@@ -2828,7 +2863,7 @@ Then $e_i(y)=e_{\tau(i)}(x)$. With $\tau$ the identity, an error of program zero
 
 There is a relaxation of the finite-query condition in §25. Suppose that outside $S$ each graph has a polynomial-time computable class label $c(x)$ and bit $u(x)$ such that $K(x)\oplus u(x)$ is constant in each class. One stored bit per visited class then reproduces $K$ on every graph in those classes. A finite table of such bits gives a polynomial-time program, using a fixed default bit for the other classes and the common prescription on $S$.
 
-Suppose the procedure in §25 returns a genuine error for every such class table. If its run against the reply function $O$ visits only finitely many classes outside $S$, store their bits. This reproduces every query, even if infinitely many different graphs were visited. The run must therefore halt. If the reported error is outside $S$, store the bit for its class as well. The same run would now report a correct answer as an error. Thus the reported graph is in $S$ and gives a missed satisfiable formula.
+Suppose the procedure in §25 returns a genuine error for every such class table. Let $O$ give the common answer on $S$ and the true $K$-bit elsewhere. If the run against $O$ visits only finitely many classes outside $S$, store their bits. This reproduces every query, even if infinitely many different graphs were visited. The run must therefore halt. If the reported error is outside $S$, store the bit for its class as well. The same run would now report a correct answer as an error. Thus the reported graph is in $S$ and gives a missed satisfiable formula.
 
 The matchings $y_i$ of §26 can all be put in one recognizable class by using a fixed rejector and varying only the padding. A single table entry answers one on all of them. On that program the search of §26 returns exactly when $w$ misses a satisfiable formula. Its guarantee for the original finite tables does not establish the guarantee for this class table.
 
