@@ -588,7 +588,7 @@ The term $B=S$ determines $h(S)$ by induction.
 
 ## 12b. The weight of a return
 
-On the twelve-mark torus of *Back Where?*, fix the Rim rule and a starting vertex. Allow just two walks. One takes twelve steps right, the other twelve steps up. Both return. Give a walk the product of its edge signs, with a minus sign for each crossing of the rim seam. The first walk crosses once and the second never crosses. A listener told only that the walk returned in twelve steps receives the same report on both. Its count is two and its signed weight is zero. Sheet 9 also shows the final coin. Heads and tails then distinguish the two returns. [*Back Where?*, sheet 9](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf) · [A coin on the torus](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/notes/closed-diagrams.md#a-coin-on-the-torus)
+On the twelve-mark torus of *Back Where?*, fix the Rim rule and a starting vertex. Allow just two walks. One takes twelve steps right, the other twelve steps up. Both return. Give a walk the product of its edge signs, with a minus sign for each crossing of the rim seam. The first walk crosses once and the second never crosses. Both walks give the same report, “Returned in twelve steps.” Its count is two and its signed weight is zero. Sheet 9 also shows the final coin. Heads and tails then distinguish the two returns. [*Back Where?*, sheet 9](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf) · [A coin on the torus](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/notes/closed-diagrams.md#a-coin-on-the-torus)
 
 For a finite set of histories, let $n_+(r),n_-(r)$ count the two signs at report $r$. With $C(r)=n_+(r)+n_-(r)$ and $Z(r)=n_+(r)-n_-(r)$,
 $$
@@ -1367,7 +1367,7 @@ $$
 $$
 The first order preserves the original first sign, and the second reverses it. A delay before the first sign changes the language on at most finitely many inputs. When neither proof appears, both languages are $L_p$. Thus (25b) follows from (25a). Here $B$ describes the complexity of the second language. Its code is never needed by either receiver.
 
-Let a private bit select the list. The scan sees the order. A later examiner receives the pair unordered, all other emissions in order and no timing information. The question is which sign the scan retained. On a completed pair, even the entire remaining list is common to the two choices. One bit recorded before the order is lost is necessary and sufficient. With a fair choice of order the least error without the bit is $1/2$. These assertions concern either ordering of a given pair. By (11b) either original sign can come first in a model of $T$ if $T$ is consistent. No standard run then reaches such a pair.
+Let a private bit select the list. The scan sees the order. Now erase the order within the pair and all timing information. Keep all other emissions in order. Which sign did the scan retain? On a completed pair, even the entire remaining list is common to the two choices. One bit recorded before the order is lost is necessary and sufficient. With a fair choice of order the least error without the bit is $1/2$. These assertions concern either ordering of a given pair. By (11b) either original sign can come first in a model of $T$ if $T$ is consistent. No standard run then reaches such a pair.
 
 There is a corresponding test on the languages. In $T$,
 $$
@@ -3211,11 +3211,11 @@ There is an easy answer for every standard list if $T$ is consistent. Test the l
 
 In R. Tyson Smith's account of professional wrestling, a wrestler whose partner has repeatedly hit him too hard can send back a *receipt*. The partners settle how they are to work together with a move the paying customer came to see. Even a breakdown of their cooperation can pass unnoticed in the audience. [Smith, *Passion Work*, pp. 172–173](https://www.asanet.org/wp-content/uploads/savvy/documents/spq/Smith_2008_SPQ_Snap.pdf#page=18)
 
-Give the builder and the verifier the same finite list $I$. Let them take turns writing satisfiable formulas. The receiver checks satisfiability by exhaustion. For a formula $A$ write
+Give the builder and the verifier the same finite list $I$. Let them take turns writing satisfiable formulas. Each checks the other's formula by exhaustion. For a formula $A$ write
 $$
               D_I(A)=\{k\in I:v_k(A)=0\}.
 $$
-Keep the standing formula until somebody supplies one missed by strictly more of the listed clocks. Ties leave it in place. This is our rule. The sets are initial segments of $I$, so a receipt against $A$ is any member of
+Keep the standing formula until either writes one missed by strictly more of the listed clocks. Ties leave it in place. This is our rule. The sets are initial segments of $I$, so a receipt against $A$ is any member of
 $$
               R_I(A)=\{B\in\mathrm{SAT}:D_I(A)\subsetneq D_I(B)\}.
 $$
@@ -3240,7 +3240,7 @@ There can be at most $|I|$ corrections. For $I=I_L$ the standing formula answers
 
 <!-- page break -->
 
-## 31d.5. Who rings the bell?
+## 31d.5. When may the bell ring?
 
 Give the machines a schedule. On alternate turns take the next satisfiable formula in length order, breaking ties lexicographically. Both use the same advancing list. Try all assignments to find the next entry. Start with $(x)$ standing at turn zero. Each turn finishes. We have told them to play forever.
 
@@ -3405,9 +3405,9 @@ Take clock zero. One step cannot write an arbitrarily long assignment. Thus $T$ 
 
 Assume $T$ consistent. For standard $n$, take the shortest $G_s$-proof, of length $a$, supplied by the miss. An $F$-proof exists [exactly when](../formal/Communication.lean#L2421) the estimate finishes on every input through $n+a$. Then §31d.8 constructs one. Otherwise $D(c)$ fails at every length $c$. An actual proof of length $c$ would let $F$ certify $P(c)$ and $\neg D(c)$, hence prove $\alpha_s$, contrary to §7. One hung calculation costs both columns their entire tails.
 
-Now test both columns at $n=0,1,\ldots$ in turn. Admit only proofs fitting their own allowances. The same argument excludes every standard admission, since $D(n)$ always fails. In $T$ a first admission would tell us which sign came first.
+Now let a reader test both columns at $n=0,1,\ldots$ in turn. Admit only proofs fitting their own allowances. The same argument excludes every standard admission, since $D(n)$ always fails. In $T$ a first admission would tell us which sign came first.
 
-Can somebody tell the second reader when to go home? Suppose $T$ proves that after a certain machine signals, no further admission will occur. Assume $T$ consistent. If the signal ever came, $T$ could certify that finite run. By the last line of (39d.5) either sign would give arbitrarily late admissions. Hence $T$ would prove that neither sign comes, contradicting (11a) and the second incompleteness theorem. No such machine actually signals.
+Can this reader ever be sure it's time to go home? Give it a program. Suppose $T$ proves that once the program signals, no further admission will occur. Assume $T$ consistent. If the signal ever came, $T$ could certify that finite run. By the last line of (39d.5) either sign would give arbitrarily late admissions. Hence $T$ would prove that neither sign comes, contradicting (11a) and the second incompleteness theorem. No such program actually signals.
 
 <!-- page break -->
 
@@ -3441,9 +3441,9 @@ Start a deterministic reader on blank tape with a lamp out. It lights the lamp p
 
 Assume $T$ consistent. The lamp stays out forever. **No complete configuration of the reader ever recurs.** If one did, $T$ could verify the finite run through the repetition and prove by induction that the lamp stays out. By (39d.5) this proves $\operatorname{Con}(T)$ in $T$. Even a machine that halted with its lamp out would be caught by this argument. Let the halted state repeat.
 
-The lamp has never had to remember more than one bit. What has the rest of the machine had to remember?
+The lamp has only one bit to remember. Between turns, what must the reader leave itself?
 
-Have the reader hand over its work between turns. Count the bits in the complete private record at handover, allowing all finite binary words, including the empty word. In its first $N\ge1$ handovers it must use at least $\lfloor\log_2 N\rfloor$ bits at least once. There are fewer than $N$ shorter words. This is sharp.
+Count the bits in each handover, the complete private record needed to resume. Allow all finite binary words, including the empty word. In its first $N\ge1$ handovers it must use at least $\lfloor\log_2 N\rfloor$ bits at least once. There are fewer than $N$ shorter words. This is sharp.
 
 Start with the empty word. At handover $i$, counting from zero, keep the binary expansion of $i+1$ with its leading one struck off. Restore the one, replay the proof scan from the start for $i+1$ steps, check the admissions, advance the count and clear the scratch work. This reader meets the bound for every $N$. We charged neither the time nor the temporary space between handovers. We gave it no clock. It made one.
 
@@ -3584,7 +3584,7 @@ Compare the inverse $r_{k+1}=(r_k^2-1)/k$ for Ramanujan's radical in §38b. Alon
 >
 > — Earl Mac Rauch, *The Adventures of Buckaroo Banzai Across the 8th Dimension* (1984).
 
-Keep the starting corner on square two fixed and hidden. Restore the labels $1,2,3,4$ of §31e. In group $n$ let $z_n$ be the probability that both programs err on the same walk. Give one receiver the limiting mean of the rounded readings and another the limiting mean of the exact readings. By (39f) the first gets $\Gamma$. Write $Z$ for what the second gets.
+Keep the starting corner on square two fixed and hidden. Restore the labels $1,2,3,4$ of §31e. In group $n$ let $z_n$ be the probability that both programs err on the same walk. Round each $z_n$ to the nearest quarter. By (39f) the limiting mean of these readings is $\Gamma$. Write $Z$ for the limiting mean of the unrounded $z_n$.
 
 Let $\xi$ be the density of the ones in $x_n$. We have $0<\xi\le1/4$ since some machine halts and $U_0$ loops. The digits of $\xi$ decide self-input halting. Write $p(i)$ for the probability of exit $i$ from the hidden corner.
 
@@ -3709,7 +3709,7 @@ For independent fair input bits the mean shortest certificate has size $5n/4$. E
 
 Let $\widehat w$ copy the input to a reserved tape, simulate $w$ with its original step limit, and return the same string on each completed run. A larger polynomial clock suffices. On a simulated timeout, reporting failure gives the same verification bit. If the receiver distinguishes a timeout from a returned failure, $\widehat w$ can wait for its own deadline on that branch. On every fixed formula $v_{\widehat w}(\varphi)=v_w(\varphi)$, so $b(\widehat w)=b(w)$. The code and the physical time of return can change.
 
-For example, let $w$ write a fixed string immediately. Cut each run just before its first output symbol. At that cut $w$ has read no fields of $v$ and $\widehat w$ has read all $n$. For $n>0$ the early-read condition with $p=0$ holds on every trial for $w$ and on none for $\widehat w$. Different inputs remain distinguishable on the reserved tape. A copy of a bit can be made and undone by the same operation $(x,y)\mapsto(x,y\mathbin{\oplus}x)$ on a work bit initially zero. An external step counter still charges the read. A symbol already delivered stays on the receiver's tape. [Bennett, *Logical Reversibility of Computation*](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
+For example, let $w$ write a fixed string immediately. Cut each run just before its first output symbol. At that cut $w$ has read no fields of $v$ and $\widehat w$ has read all $n$. For $n>0$ the early-read condition with $p=0$ holds on every trial for $w$ and on none for $\widehat w$. Different inputs remain distinguishable on the reserved tape. A copy of a bit can be made and undone by the same operation $(x,y)\mapsto(x,y\mathbin{\oplus}x)$ on a work bit initially zero. The read still counts. A symbol already delivered stays on the receiver's tape. [Bennett, *Logical Reversibility of Computation*](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 
 Suppose delivery of the parity also resets the inputs and all work cells. For one pair, three initial states give the same zero output. For $n\ge1$ pairs, this fibre has $(4^n+2^n)/2$ members. All $2^n$ masks work for $u=0$ and half work for each other $u$. To invert the completed delivery we need that many distinct records on the zero branch. The index within the fibre suffices. Count elapsed time if the receiver gets it. Reversible steps alone allow three starts on a single cycle to reach the same clean output after three, two and one steps respectively.
 
@@ -3846,7 +3846,7 @@ $$
 $$
 The factor in parentheses is at least $17d/16>1$, as required.
 
-Suppose an observer learns the time and address of the first sign probe. To make this record independent of $S$, Alice must have $\Pr(D\ne S)\ge a/16$, since $A$ is the more probable cycle. Reading a fixed sign of $A$ at the first tick and then following the minimum procedure, counting that sign if needed, costs exactly $a/16$ extra.
+Record the time and address of Alice's first sign probe. To make this record independent of $S$, Alice must have $\Pr(D\ne S)\ge a/16$, since $A$ is the more probable cycle. Reading a fixed sign of $A$ at the first tick and then following the minimum procedure, counting that sign if needed, costs exactly $a/16$ extra.
 
 <!-- page break -->
 
@@ -4394,7 +4394,7 @@ $$
 $$
 When he gets up there are still more than $m$ payments to come.
 
-Let him name his own price for staying. His program prints a positive integer $b$ at $\tau$. Charge $1/b$ per further length and even let the house stop charging at the last payment. Since $j$ fixes $b$ too,
+Let him name his own price for staying. His program prints a positive integer $b$ at $\tau$. At $1/b$ per further length, what would it cost him to stay through the last payment? Since $j$ fixes $b$ too,
 $$
                  j(\tau+bt)=\tau+bt<u,\qquad \frac{u-\tau}{b}>t .
 $$
