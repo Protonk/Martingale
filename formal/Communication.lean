@@ -1188,6 +1188,37 @@ theorem silence :
     obtain ⟨u, _, paid⟩ := (delivery r ok s a b h).1
     exact none ⟨u, paid⟩
 
+/-- Fix the questions before extending the record of answers. -/
+def pending (questions answers : Finset ℕ) : ℕ := (questions \ answers).card
+
+theorem frozen_list (qs early late : Finset ℕ) (grow : early ⊆ late) :
+    pending qs early = pending qs late + (qs ∩ (late \ early)).card := by
+  have sub : qs \ late ⊆ qs \ early := by
+    intro k hk
+    obtain ⟨mem, un⟩ := Finset.mem_sdiff.mp hk
+    exact Finset.mem_sdiff.mpr ⟨mem, fun h => un (grow h)⟩
+  have diff : (qs \ early) \ (qs \ late) = qs ∩ (late \ early) := by
+    ext k
+    simp only [Finset.mem_sdiff, Finset.mem_inter]
+    tauto
+  unfold pending
+  rw [Nat.add_comm, ← diff, Finset.card_sdiff_add_card_eq_card sub]
+
+/-- Fix the answers before admitting a single new question. -/
+theorem one_question (qs answers : Finset ℕ) (k : ℕ) (fresh : k ∉ qs) :
+    pending (insert k qs) answers =
+      pending qs answers + if k ∈ answers then 0 else 1 := by
+  unfold pending
+  by_cases h : k ∈ answers
+  · rw [Finset.insert_sdiff_of_mem qs h, if_pos h, Nat.add_zero]
+  · rw [Finset.insert_sdiff_of_notMem qs h, Finset.card_insert_of_notMem (by simp [fresh]), if_neg h]
+
+theorem parity_change (qs answers : Finset ℕ) (k : ℕ) (fresh : k ∉ qs) :
+    pending (insert k qs) answers % 2 ≠ pending qs answers % 2 ↔ k ∉ answers := by
+  rw [one_question qs answers k fresh]
+  by_cases answered : k ∈ answers <;> simp [answered]
+  omega
+
 end Envelope
 
 namespace Halting
