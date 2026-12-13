@@ -2774,6 +2774,42 @@ A bound on the end depending on $t,m$, provably total in $T$ and proved correct 
 
 <!-- page break -->
 
+## 31c.1. A gambler at the end of the universe?
+
+*A riddle*
+
+One day the last casino in the universe will make its last payment. It will remain open thereafter.
+
+A gambler is given a positive integer $t$. At each tick, starting at zero, the house displays an integer between zero and $t$. The number never falls. Whenever it rises, by however much, the gambler receives one dollar.
+
+After each reading, with the dollar in hand if one was due, he may get up or wait for the next tick. He may continue forever. The house makes no charge for his seat. The display runs on whether he stays or goes.
+
+There is one peculiarity about this universe. The gambler can compute the reading at any given tick from $t$ and the tick number. Yet every deterministic program that takes $t$ alone and halts with a tick number names a tick strictly before the last payment.
+
+*The universe is a nonstandard model of ZFC. The programs have standard codes. Times, computations, coin tosses and probabilities are reckoned inside the model.*
+
+The gambler produces a fair coin.
+
+“I should like to be here for the last payment,” he says, “and then get up.”
+
+“What chance are you willing to take of sitting here forever?” asks the proprietor.
+
+“Name any positive fraction you can compute from $t$. I'll take a smaller chance than that.”
+
+“And what is your chance of getting up precisely when we make our last payment?”
+
+“Once you've named your fraction, I'll tell you mine exactly. It will be positive.”
+
+The proprietor considers this.
+
+“Then surely you can tell me the chance that you'll sit here forever. I don't even need it exactly. I'll allow you an error of half your chance of winning.”
+
+“If I could do that,” says the gambler, putting the coin back in his pocket, “I wouldn't need this.”
+
+When does he get up?
+
+<!-- page break -->
+
 ## 31d. When the count settles
 
 Return to the **original pair** of §24a. Under $e_+(t)$ let $q(n)$ count advances confirmed in the first $\max(0,n-t)$ instructions of its blank-input machine. Count an advance only after the exhaustive check. Leave the marks on the graphs where they were. On round $n\ge1$ record
