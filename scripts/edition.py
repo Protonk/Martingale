@@ -12,6 +12,9 @@ from reading_copy import render_paper
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper/the-masters-tools.md"
 PDF = PAPER.with_suffix(".pdf")
+PAGE_BREAK = "<!-- page break -->"
+BLANK_NOTICE = "[This Page is Intentionally Left Blank]"
+BLANK_PAGE = "<!-- blank page -->"
 LINK = re.compile(r"\]\(([^()\s]+)\)")
 REV = (ROOT / "references/edition").read_text().strip()
 if not re.fullmatch("[0-9a-f]{40}", REV):
@@ -44,12 +47,26 @@ def fonts():
             break
 
 
+def prepare_pages(text):
+    """Keep a blank leaf through TeX's page break and suppress its folio."""
+    pages = text.split(PAGE_BREAK)
+    for i, page in enumerate(pages):
+        content = page.strip()
+        if content not in (BLANK_NOTICE, BLANK_PAGE):
+            continue
+        layout = r"\thispagestyle{empty}\null"
+        if content == BLANK_NOTICE:
+            layout += r"\vfill\centerline{" + content + r"}\vfill\null"
+        pages[i] = "\n\n~~~{=latex}\n" + layout + "\n~~~\n\n"
+    return PAGE_BREAK.join(pages)
+
+
 def main():
     fonts()
     text = LINK.sub(lambda m: "](" + published(m[1]) + ")", PAPER.read_text(encoding="utf-8"))
     with TemporaryDirectory() as tmp:
         source = Path(tmp) / PAPER.name
-        source.write_text(text, encoding="utf-8")
+        source.write_text(prepare_pages(text), encoding="utf-8")
         data = render_paper(source)
     PDF.write_bytes(data)
     files = [PAPER, PDF, ROOT / "references/edition", ROOT / "scripts/reading_copy.py"]

@@ -2908,45 +2908,9 @@ A bound on the end depending on $t,m$, provably total in $T$ and proved correct 
 
 <!-- page break -->
 
-## 31c.1. A gambler at the end of the universe?
-
-*A riddle*
-
-One day the last casino in the universe will make its last payment. It will remain open thereafter.
-
-A gambler is given a positive integer $t$. At each tick, starting at zero, the house displays an integer between zero and $t$. The number never falls. Whenever it rises, by however much, the gambler receives one dollar.
-
-After each reading, with the dollar in hand if one was due, he may get up or wait for the next tick. He may continue forever. The house makes no charge for his seat. The display runs on whether he stays or goes.
-
-There is one peculiarity about this universe. The gambler can compute the reading at any given tick from $t$ and the tick number. Yet every deterministic program that takes $t$ alone and halts with a tick number names a tick strictly before the last payment.
-
-*The universe is a nonstandard model of ZFC. The programs have standard codes. Times, computations, coin tosses and probabilities are reckoned inside the model.*
-
-The gambler produces a fair coin.
-
-“I should like to be here for the last payment,” he says, “and then get up.”
-
-“What chance are you willing to take of sitting here forever?” asks the proprietor.
-
-“Name any positive fraction you can compute from $t$. I'll take a smaller chance than that.”
-
-“And what is your chance of getting up precisely when we make our last payment?”
-
-“Once you've named your fraction, I'll tell you mine exactly. It will be positive.”
-
-The proprietor considers this.
-
-“Then surely you can tell me the chance that you'll sit here forever. I don't even need it exactly. I'll allow you an error of half your chance of winning.”
-
-“If I could do that,” says the gambler, putting the coin back in his pocket, “I wouldn't need this.”
-
-When does he get up?
-
-<!-- page break -->
-
 ## 31d. When the count settles
 
-Return to the **original pair** of §24a. Under $e_+(t)$ let $q(n)$ count advances confirmed in the first $\max(0,n-t)$ instructions of its blank-input machine. Count an advance only after the exhaustive check. Leave the marks on the graphs where they were. On round $n\ge1$ record
+In §31c we gave every solver a turn. The **original pair** of §24a will stay with the first clock until it fails, then take up the second, and so on. Under $e_+(t)$ let $q(n)$ count advances confirmed in the first $\max(0,n-t)$ instructions of its blank-input machine. Each advance waits for the exhaustive check. The marks on the graphs stay where they were. On round $n\ge1$ record
 $$
       p_n=[\nu_2(n)<q(n)],\qquad D=1-2^{-k_0},
  \tag{39d}
@@ -2971,46 +2935,106 @@ In §22q the extension had to defeat all the old clocks together. Here one lost 
 
 <!-- page break -->
 
+[This Page is Intentionally Left Blank]
+
+<!-- page break -->
+
+<a name="31c1-a-gambler-at-the-end-of-the-universe"></a>
+
+## A gambler at the end of the universe?
+
+*A riddle*
+
+One day the last casino in the universe will make its last payment. It will remain open thereafter.
+
+The proprietor gives a gambler a positive integer $t$ and shows him a sign. At each tick of the clock, beginning at tick zero, the sign displays an integer between zero and $t$. The number can go up or stand still. Each time it goes up the proprietor pays him a dollar.
+
+“Suppose it goes from six to nine?”
+
+“A dollar.”
+
+“Six, seven, eight, nine?”
+
+“Three dollars.”
+
+After each reading, with the dollar in hand if one was due, the gambler may get up or wait for the next tick. He can sit there forever for all the proprietor cares. His seat is free. The sign will go on working after he leaves.
+
+There is one peculiarity about this universe. The gambler can compute what the sign will say at any tick he cares to name. Give a deterministic program $t$ alone. If it prints a tick number and halts, the last dollar will be paid later than that.
+
+*The universe is a nonstandard model of ZFC. The programs have standard codes. The readings are computable from $t$ and the tick number. Times, computations, coin tosses and probabilities are reckoned inside the model.*
+
+The gambler produces a fair coin.
+
+“I should like to be here for the last payment,” he says, “and then get up.”
+
+“What chance are you willing to take of sitting here forever?” asks the proprietor.
+
+“Name any positive fraction you can compute from $t$. I'll take a smaller chance than that.”
+
+“And what is your chance of getting up precisely when we make our last payment?”
+
+“Once you've named your fraction, I'll tell you mine exactly. It will be positive.”
+
+The proprietor considers this.
+
+“Then surely you can tell me the chance that you'll sit here forever. I don't even need it exactly. I'll allow you an error of half your chance of winning.”
+
+“If I could do that,” says the gambler, putting the coin back in his pocket, “I wouldn't need this.”
+
+When does he get up?
+
+<!-- page break -->
+
+<!-- blank page -->
+
+<!-- page break -->
+
 ## 31d.1. Which dollar?
 
-He chooses the dollar on which to leave before the house pays him a cent.
+On his seventh dollar, if he draws seven.
 
-In §31c.1 let the proprietor name $\delta>0$. Take a power of two $N\ge t$ with $t/N\le\delta$ and use $\log_2 N$ tosses to draw a uniform ticket $J$ from $1$ through $N$. If $J>t$, get up at tick zero. Otherwise get up on the $J$th payment. If it never comes, keep waiting.
+I can tell you already that he'll get the seven dollars. I can also tell you he'll lose the bet. If the house paid just six, the program “wait for the sixth dollar and print the tick” would name the last payment. The same goes for seven, or any positive standard integer you care to put in the program.
 
-Write $m$ for the number of payments. There is a last one, so $1\le m\le t$. Precisely ticket $m$ wins. Fable pointed out that the proprietor has two different counts to make at the last payment. Count the people still seated once just before the decision to leave and once just after. Give one person each ticket. Nobody gets up later.
+He draws before the house pays him a cent. Once the proprietor names $\delta>0$, take the least power of two $N\ge t$ with $t/N\le\delta$. With $\log_2 N$ tosses draw a ticket uniformly from $1$ through $N$. Over $t$, leave at tick zero. Otherwise get up on the dollar with that number. If it never comes, sit tight.
+
+Seat a gambler for each ticket. Fable suggested two head counts at the last payment, the $m$th, where $1\le m\le t$. How many people does the proprietor see? It depends when he looks.
 $$
 \begin{array}{c|c|c}
- &\text{tickets}&\text{probability}\\ \hline
- \text{present for the last dollar}&m,\ldots,t&S=(t-m+1)/N\\
- \text{seated forever}&m+1,\ldots,t&Q=(t-m)/N
+ &\text{tickets held by those seated}&\text{probability}\\ \hline
+ \text{as he pays}&m,\ldots,t&S=(t-m+1)/N\\
+ \text{after one man gets up}&m+1,\ldots,t&Q=(t-m)/N
 \end{array}
 $$
-His risk $Q$ is strictly below $\delta$. His chance of winning is $S-Q=1/N$.
+Nobody else ever gets up. Ticket $m$ wins. The risk is $Q<\delta$ and the chance of winning is $S-Q=1/N$.
 
-Knowing either $S$ or $Q$ would give him $m$. He could wait for that many dollars and print the tick, contrary to the premise. Even an estimate of $Q$ to within half a ticket leaves at most two candidates for $m$. As Astra and Fable observed, write one program for each candidate. One would halt at the forbidden tick. We need never decide which.
+Why did he put the coin away? Knowing $Q$ gives him $m=t-NQ$. Just wait for that many dollars. Knowing $S$ would do as well. Even an error of $1/(2N)$ leaves at most two candidates for $m$. As Astra and Fable observed, write a program for each. One would print the forbidden tick. We need never decide which.
 
-Suppose the proprietor makes his two counts after every dollar, each time on the supposition that he has just paid the last one. On payment $i$ he gets
+There is a small difficulty with our instructions to the proprietor. Who tells him when to look?
+
+Let him look twice **every** time he pays, as if dollar $i$ were the last. He gets
 $$
  S_i=\frac{t-i+1}{N},\qquad Q_i=\frac{t-i}{N},\qquad
  S_i-S=Q_i-Q=\frac{m-i}{N}.
 $$
 **The difference is right on the first dollar. Both counts are wrong until the last.**
 
-How sensitive is this subtraction? Allow each input a relative error of magnitude at most $\eta$. With opposite signs the absolute errors add. The greatest relative error in the difference is
+Allow the two inputs independent relative errors of magnitude at most $\eta$. With opposite signs the absolute errors add. The greatest relative error in the difference is
 $$
                    \eta\,\frac{S+Q}{S-Q}=\eta\,[2(t-m)+1].
 $$
-The factor exceeds every standard integer. If $t-m$ were standard we could put it in the program and subtract it from $t$. Yet the two actual errors cancel exactly. No rounding has occurred. [Ticket counts](../experiments/turnpike.py#L2059)
+The factor exceeds every standard integer. Otherwise we could put $t-m$ in the program and subtract it from $t$. Yet the proprietor's two errors cancel exactly. No rounding has occurred. [Ticket counts](../experiments/turnpike.py#L2059)
 
-The proprietor sees a different game if he looks round the room as he pays the last dollar. Among the people there, just one in $t-m+1$ gets up. No matter how small he made the gambler's risk allowance, [the fraction is the same](../notes/getting-up.md#one-ticket-wins).
+Could he do better? For **any** standard rule, let $Q$ be his risk and $p>0$ a rational lower bound on his chance of winning computable from $t$. Then $Q>np$ for every positive standard integer $n$. Otherwise some standard $i\le n+1$ has $(i-1)p\le Q<ip$. Simulate all strings of $s$ tosses for $s$ steps, at most one toss per step. Increase $s$ until the fraction of departures seen exceeds $1-ip$. It will, since $1-Q>1-ip$. Early departures account for at most $1-Q-p\le1-ip$. Print the latest departure tick seen. It can't be early.
 
-Try **any** standard rule. Let $p>0$ be a rational lower bound he can compute from $t$ on his chance of winning, and $Q$ his new risk. Then $Q>np$ for every positive standard integer $n$. Otherwise some standard $i\le n+1$ has $(i-1)p\le Q<ip$. Simulate all strings of $s$ tosses for $s$ steps, at most one toss per step. Increase $s$ until the fraction of departures seen exceeds $1-ip$. This happens since $1-Q>1-ip$. Early departures account for at most $1-Q-p\le1-ip$. Printing the latest departure tick seen would therefore violate the premise.
+Go back to the tickets and double $N$. We've halved the risk of sitting forever. Where did we put all the extra people? They went home at tick zero. When the proprietor pays the last dollar he sees [exactly the same people](../notes/getting-up.md#one-ticket-wins), and one in $t-m+1$ gets up.
 
 <!-- page break -->
 
 ## 31d.2. Half the chance of staying forever
 
-Let him toss **on receipt of each dollar** and leave on the first head. Pay once per confirmed advance of §31d. Now the display goes up by ones and may go on forever. After round $n$ he is still seated precisely if the first $q(n)$ tosses were tails. With $\tau$ his departure round,
+Leave the coin in his pocket until the first dollar arrives. Then let him toss it. Heads, he goes home. Tails, back in the pocket until the next dollar.
+
+Keep the casino and dispense with its peculiar universe. Let the sign read $q(n)$ of §31d. Each confirmed advance pays a dollar. The house no longer promises to stop at $t$, or to stop at all. After round $n$ he's still there just in case his first $q(n)$ tosses were tails. With $\tau$ his departure round,
 $$
        \Pr(\tau\le n)=1-2^{-q(n)},\qquad
        \Pr(\tau<\infty)=D,\qquad
@@ -3020,7 +3044,7 @@ The density in (39d) is his chance of ever leaving. The first line of (25) asks 
 
 If $0<k_0<\infty$, the chance of being there for the last dollar is $S=2Q$. He can offer even odds on getting up then against sitting forever. This time $(S+Q)/(S-Q)=3$. Finding the price of either event still gives the least working clock.
 
-Give a second program $t$ and a fair coin of its own. Its chance of halting is $a$. How much of the first gambler's risk can it account for?
+When can the proprietor safely send everybody home? At a second table a program gets $t$ and its own fair coin. How much of the gambler's risk can its halting probability $a$ account for?
 
 **Proposition.** The uniform rate in §31d exists exactly when a single standard program satisfies
 $$
@@ -3030,7 +3054,7 @@ Simulate $s$ transitions on all $2^s$ coin strings, using at most one fresh bit 
 $$
                             a_s>2^{-q(s)-1}.
 $$
-One more payment would put $Q$ below what we have already counted. If the payments end, the test eventually succeeds. Thus we can safely let everybody go.
+One more dollar would halve $2^{-q(s)}$ and put $Q$ below what the second table has already counted. If the payments end, the test eventually succeeds.
 
 On input $(t,j)$ check the trace, returning zero if invalid. Otherwise wait for payment $j+1$ or the release, whichever comes first. Return that round. The proof in $R$ gives totality in $T$ and a deadline for payment $j+1$ if it ever comes.
 
@@ -3040,7 +3064,7 @@ Each factor of two counts one clock. Replace $Q/2$ by $2^{-r-1}Q$ for fixed stan
 
 Why strictly more than half? In an [artificial nested test](../notes/half-the-risk.md#why-strictly-more-than-half) the house pays one dollar for certain and a second only on finding a proof that can come later than every $T$-provably total bound on $t$. There is no deadline for the second dollar. Yet $Q$ is either $1/2$ or $1/4$. Halting on two tails gives $Q/2\le a\le Q$ in both cases.
 
-The first table gives $2^{-q(s)}$ approaching $Q$ from above. The second must count from below. Whether such a program exists for the fixed SAT search remains open.
+Buy the proprietor a hundred copies of the first table. Each gives him $2^{-q(s)}\downarrow Q$. He needs one that counts from below. Whether he can have it for the fixed SAT search remains open.
 
 <!-- page break -->
 

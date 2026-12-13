@@ -8,14 +8,16 @@ import subprocess
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
-from edition import LINK, PAPER, PDF, REV, ROOT, published
+from edition import BLANK_NOTICE, BLANK_PAGE, LINK, PAGE_BREAK, PAPER, PDF, REV, ROOT, published
 from sources import MANIFEST
 
 
 @cache
 def headings(path):
-    titles = re.findall(r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.M)
-    return {re.sub(r"[^\w -]", "", title.casefold()).replace(" ", "-") for title in titles}
+    text = path.read_text(encoding="utf-8")
+    titles = re.findall(r"^#+ (.+)$", text, re.M)
+    anchors = set(re.findall(r'^<a name="([\w-]+)"></a>$', text, re.M))
+    return anchors | {re.sub(r"[^\w -]", "", title.casefold()).replace(" ", "-") for title in titles}
 
 
 def links():
@@ -87,14 +89,24 @@ def edition():
     pages = subprocess.check_output(["pdftotext", "-layout", PDF, "-"], text=True).split("\f")
     if not pages[-1].strip():
         pages.pop()
-    sections = re.findall(r"^## (\d\S*) ", source, re.M)
-    if len(pages) != source.count("<!-- page break -->") + 1:
+    leaves = source.split(PAGE_BREAK)
+    if len(pages) != len(leaves):
         raise ValueError("Unexpected page count. Check for a section extending onto a second page.")
-    # Sections 0 and 1 share page 4. Each subsequent section starts a new page.
-    for index, section in enumerate(sections):
-        number = 4 + max(0, index - 1)
-        if not re.search(r"^\s*" + re.escape(section) + r"\s", pages[number-1], re.M):
-            raise ValueError(f"Missing section {section} on page {number}")
+    sections = []
+    for number, (leaf, page) in enumerate(zip(leaves, pages), 1):
+        titles = re.findall(r"^## (\d\S*) ", leaf, re.M)
+        if len(titles) > 1 and titles != ["0.", "1."]:
+            raise ValueError(f"Multiple numbered sections on page {number}")
+        for section in titles:
+            if not re.search(r"^\s*" + re.escape(section) + r"\s", page, re.M):
+                raise ValueError(f"Missing section {section} on page {number}")
+        sections.extend(titles)
+    i, = (j for j, leaf in enumerate(leaves) if "## A gambler at the end of the universe?" in leaf)
+    if (leaves[i-1].strip() != BLANK_NOTICE or pages[i-1].strip() != BLANK_NOTICE
+            or "When does he get up?" not in pages[i]
+            or leaves[i+1].strip() != BLANK_PAGE or pages[i+1].strip()
+            or "Which dollar?" not in pages[i+2]):
+        raise ValueError("Check the pages around the gambler's riddle.")
     doc = ET.fromstring(subprocess.check_output(["pdftotext", "-bbox", PDF, "-"]))
     for n, page in enumerate(doc.findall(".//{*}page"), 1):
         for word in page.findall(".//{*}word"):
