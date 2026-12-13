@@ -1056,6 +1056,297 @@ theorem Race.signed_records (r : Race) (D bad fp fn rp rn : Prop) (x y : ℕ →
 
 end ProofComparison
 
+namespace Receipt
+
+/- Each proposed formula x is satisfiable. rank x is its first successful
+   exponent. A finite list of labels can have gaps. -/
+variable {α : Type} (rank : α → ℕ) (labels : Finset ℕ)
+
+def improves (x y : α) : Prop :=
+  ∃ k ∈ labels, rank x ≤ k ∧ k < rank y
+
+theorem spent {x y : α} (h : improves rank labels x y) :
+    ¬ improves rank labels y y ∧
+    ∀ z, improves rank labels y z → improves rank labels x z := by
+  obtain ⟨k, hk, hx, hy⟩ := h
+  constructor
+  · rintro ⟨i, _, hi, hj⟩
+    omega
+  · rintro z ⟨i, hi, u, v⟩
+    exact ⟨i, hi, by omega, v⟩
+
+theorem terminal (x : α) :
+    (∀ y, ¬ improves rank labels x y) ↔
+      ∀ k ∈ labels, (k < rank x ↔ ∃ y, k < rank y) := by
+  constructor
+  · intro h k hk
+    refine ⟨fun u => ⟨x, u⟩, ?_⟩
+    rintro ⟨y, hy⟩
+    exact lt_of_not_ge (fun hx => h y ⟨k, hk, hx, hy⟩)
+  · rintro h y ⟨k, hk, hx, hy⟩
+    exact (not_lt_of_ge hx) ((h k hk).mpr ⟨y, hy⟩)
+
+theorem representative [Nonempty α] : ∃ x, ∀ y, ¬ improves rank labels x y := by
+  classical
+  let missed := labels.filter (fun k => ∃ y, k < rank y)
+  by_cases h : missed.Nonempty
+  · obtain ⟨_, x, hx⟩ := Finset.mem_filter.mp (missed.max'_mem h)
+    refine ⟨x, fun y ⟨k, hk, h₁, h₂⟩ => ?_⟩
+    have le : k ≤ missed.max' h :=
+      Finset.le_max' missed k (Finset.mem_filter.mpr ⟨hk, y, h₂⟩)
+    omega
+  · obtain ⟨x⟩ := ‹Nonempty α›
+    exact ⟨x, fun y ⟨k, hk, _, hy⟩ => h ⟨k, Finset.mem_filter.mpr ⟨hk, y, hy⟩⟩⟩
+
+/-- At a permanent record the strict tests below it have all occurred,
+    and no strict test above it is owed. The converse uses just one label. -/
+theorem final_record (q : ℕ → ℕ) (mono : Monotone q) (s : ℕ) :
+    (∀ u ≥ s, q u = q s) ↔
+      ∀ k, (∃ u, k < q u) → k < q s := by
+  constructor
+  · rintro h k ⟨u, hu⟩
+    rcases le_total s u with le | le
+    · rwa [h u le] at hu
+    · exact lt_of_lt_of_le hu (mono le)
+  · intro h u le
+    exact le_antisymm (le_of_not_gt (fun hl => (lt_irrefl (q s)) (h (q s) ⟨u, hl⟩)))
+      (mono le)
+
+/-- Only the responses in a single run are constrained. The result counts
+    calls, including a possible final echo, not steps within a call. -/
+theorem calls (play : ℕ → α)
+    (rule : ∀ i, rank (play i) < rank (play (i+1)) ∨
+      (play (i+1) = play i ∧ ∀ y, rank y ≤ rank (play i))) (k : ℕ) :
+    ∃ i ≤ k, (k < rank (play (i+1)) ∧ ∃ y, k < rank y) ∨
+      (play (i+1) = play i ∧ ∀ y, rank y ≤ k) := by
+  by_contra missing
+  have climb (i : ℕ) (hi : i ≤ k) :
+      rank (play i) < rank (play (i+1)) ∧ rank (play (i+1)) ≤ k := by
+    have top : rank (play (i+1)) ≤ k := by
+      by_contra! above
+      exact missing ⟨i, hi, Or.inl ⟨above, play (i+1), above⟩⟩
+    rcases rule i with h | ⟨same, final⟩
+    · exact ⟨h, top⟩
+    · rw [same] at top
+      exact (missing ⟨i, hi, Or.inr ⟨same, fun y => (final y).trans top⟩⟩).elim
+  have height (i : ℕ) (hi : i ≤ k) : i ≤ rank (play i) := by
+    induction i with
+    | zero => exact Nat.zero_le _
+    | succ i ih =>
+      have u := ih (by omega)
+      have v := (climb i (by omega)).1
+      omega
+  have h := height k le_rfl
+  obtain ⟨a, b⟩ := climb k le_rfl
+  omega
+
+/-- Equal complete handovers have equal continuations. A nondecreasing
+    reading cannot change on the resulting cycle, however long it is. -/
+theorem cycle {β : Type} (state : ℕ → β) (readout : β → ℕ)
+    (closed : ∀ i j, state i = state j → state (i+1) = state (j+1))
+    (mono : Monotone (fun i => readout (state i)))
+    {i j : ℕ} (before : i < j) (same : state i = state j) :
+    ∀ t ≥ i, readout (state t) = readout (state i) := by
+  have shifted (d : ℕ) : state (i+d) = state (j+d) := by
+    induction d with
+    | zero => exact same
+    | succ d ih => exact closed _ _ ih
+  intro t
+  induction t using Nat.strong_induction_on with
+  | h t ih =>
+    intro ht
+    by_cases late : j ≤ t
+    · have hp := shifted (t-j)
+      rw [show j + (t-j) = t by omega] at hp
+      rw [← hp]
+      exact ih _ (by omega) (by omega)
+    · have upper : readout (state t) ≤ readout (state j) := mono (by omega : t ≤ j)
+      rw [← same] at upper
+      exact le_antisymm upper (mono ht)
+
+/-- With the public record fixed, n distinct complete handovers require
+    at least n distinct private records on any interval of length n. -/
+theorem private_records {β : Type} (publicPart : ℕ → α) (hidden : ℕ → β)
+    (distinct : Function.Injective (fun i => (publicPart i, hidden i)))
+    (s n : ℕ) (fixed : ∀ i < n, publicPart (s+i) = publicPart s)
+    (codes : Finset β) (bounded : ∀ i < n, hidden (s+i) ∈ codes) :
+    n ≤ codes.card := by
+  classical
+  let f := fun i => hidden (s+i)
+  have inj : Set.InjOn f (Finset.range n : Set ℕ) := by
+    intro i hi j hj eq
+    have h := distinct (a₁ := s+i) (a₂ := s+j)
+      (Prod.ext ((fixed i (Finset.mem_range.mp hi)).trans
+        (fixed j (Finset.mem_range.mp hj)).symm) eq)
+    omega
+  have sub : (Finset.range n).image f ⊆ codes := by
+    intro b hb
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hb
+    exact bounded i (Finset.mem_range.mp hi)
+  have bound := Finset.card_le_card sub
+  rwa [Finset.card_image_of_injOn inj, Finset.card_range] at bound
+
+end Receipt
+
+namespace Excursion
+
+variable {β : Type} (step : β → β) (inj : Function.Injective step)
+  (state : ℕ → β) (next : ∀ i, state (i+1) = step (state i))
+
+include inj next in
+theorem rewind (i d : ℕ) (again : state i = state (i+d)) : state 0 = state d := by
+  induction i with
+  | zero => simpa using again
+  | succ i ih =>
+    rw [show i.succ + d = (i+d)+1 by omega, next, next] at again
+    exact ih (inj again)
+
+include inj next in
+/-- A run with n+1 consecutive visits away uses n away predecessors in
+    addition to all the distinct predecessors at home. -/
+theorem away_bound (home away : Finset β) (apart : Disjoint home away)
+    (depart : ∀ x ∈ home, step x ∈ away) (start : state 0 ∈ home)
+    (n : ℕ) (out : ∀ i ≤ n, state (i+1) ∈ away) :
+    home.card + n ≤ away.card := by
+  classical
+  let visit := fun j => state (j+1)
+  have distinct (i j : ℕ) (before : i < j) (hj : j < n) : visit i ≠ visit j := by
+    intro eq
+    have again : state (i+1) = state (i+1+(j-i)) := by
+      rw [show i+1+(j-i) = j+1 by omega]
+      exact eq
+    have restart := rewind step inj state next (i+1) (j-i) again
+    have returned := out (j-i-1) (by omega)
+    rw [show j-i-1+1 = j-i by omega, ← restart] at returned
+    exact Finset.disjoint_left.mp apart start returned
+  have unique : Set.InjOn visit (Finset.range n : Set ℕ) := by
+    intro i hi j hj eq
+    rcases lt_trichotomy i j with h | h | h
+    · exact (distinct i j h (Finset.mem_range.mp hj) eq).elim
+    · exact h
+    · exact (distinct j i h (Finset.mem_range.mp hi) eq.symm).elim
+  let visited := (Finset.range n).image visit
+  have disj : Disjoint home visited := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hy
+    exact Finset.disjoint_left.mp apart hx (out i (Nat.le_of_lt (Finset.mem_range.mp hi)))
+  have sub : (home ∪ visited).image step ⊆ away := by
+    intro x hx
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx
+    rcases Finset.mem_union.mp hy with h | h
+    · exact depart y h
+    · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp h
+      change step (state (i+1)) ∈ away
+      rw [← next]
+      exact out (i+1) (Finset.mem_range.mp hi)
+  have count := Finset.card_le_card sub
+  rw [Finset.card_image_of_injective _ inj, Finset.card_union_of_disjoint disj] at count
+  have size : visited.card = n := by
+    exact (Finset.card_image_of_injOn unique).trans (Finset.card_range n)
+  rwa [size] at count
+
+end Excursion
+
+namespace DelayedProof
+
+/-- One fixed clock and orientation. ready n a l includes completion of
+    the actual computation. The compiler and finite checks are hypotheses. -/
+structure Tests where
+  small : ℕ → ℕ → Prop
+  large : ℕ → ℕ → Prop
+  cost : ℕ → ℕ
+  ready : ℕ → ℕ → ℕ → Prop
+  missedBy : ℕ → Prop
+  sign : Prop
+  opposite : Prop
+  universal : Prop
+  tailProof : ℕ → Prop
+  dominates : ∀ n, n ≤ cost n
+  increasing : Monotone cost
+  extract : ∀ n l, small n l → missedBy l
+  discharge : ∀ n l, small n l → sign ∨ ∃ a < l, large n a ∧ ready n a l
+  output : ∀ n a l, ready n a l → cost (n+a) < l
+  checkLarge : ∀ n l, large n l → missedBy l ∨ opposite
+  explode : opposite → ∀ n, ∃ l, large n l
+  useMiss : ∀ n b, missedBy b → (∀ l < b, ¬large n l) → ∃ l, large n l
+  wait : ∀ n a, ∃ d, ∀ l ≥ d, ready n a l
+  finish : ∀ n a b d, missedBy b → large n a → b ≤ d →
+    (∀ l ≥ d, a < l ∧ ready n a l) → (∀ l < d, ¬small n l) → ∃ l, small n l
+  literal : ∀ b, ∃ N, ∀ n ≥ N, ∀ l < b, ¬large n l
+  tail : ∀ b N, sign → missedBy b → (∀ n ≥ N, ∀ l < b, ¬large n l) → tailProof N
+  cases : ∀ N, tailProof N → (∀ n < N, ∃ l, small n l) → universal
+  specialize : universal → ∃ b, ∀ n ≥ b, small n n
+
+variable (r : Tests)
+
+def Tests.miss (t : Tests) : Prop := ∃ b, t.missedBy b
+
+theorem extension_instances (n : ℕ) : (∃ l, r.large n l) ↔ r.miss ∨ r.opposite := by
+  constructor
+  · rintro ⟨l, p⟩
+    exact (r.checkLarge n l p).imp_left (fun h => ⟨l, h⟩)
+  · rintro (⟨b, miss⟩ | bad)
+    · by_cases early : ∃ l < b, r.large n l
+      · obtain ⟨l, _, p⟩ := early
+        exact ⟨l, p⟩
+      exact r.useMiss n b miss (fun l lt p => early ⟨l, lt, p⟩)
+    · exact r.explode bad n
+
+theorem instances (n : ℕ) : (∃ l, r.small n l) ↔ r.miss := by
+  constructor
+  · rintro ⟨l, p⟩
+    exact ⟨l, r.extract n l p⟩
+  · rintro ⟨b, miss⟩
+    obtain ⟨a, ha⟩ := (extension_instances r n).mpr (Or.inl ⟨b, miss⟩)
+    obtain ⟨t, late⟩ := r.wait n a
+    let d := b + a + t + 1
+    by_cases early : ∃ l < d, r.small n l
+    · obtain ⟨l, _, p⟩ := early
+      exact ⟨l, p⟩
+    exact r.finish n a b d miss ha (by omega)
+      (fun l _ => ⟨by omega, late l (by omega)⟩) (fun l lt p => early ⟨l, lt, p⟩)
+
+theorem longer (quiet : ¬r.sign) {n l a : ℕ} (proof : r.small n l)
+    (least : ∀ b, r.large n b → a ≤ b) : r.cost (n+a) < l := by
+  obtain ⟨b, _, hb, h⟩ := (r.discharge n l proof).resolve_left quiet
+  exact lt_of_le_of_lt (r.increasing (Nat.add_le_add_left (least b hb) n)) (r.output n b l h)
+
+theorem single_hit {n : ℕ} (hit : r.small n n) : r.sign ∧ r.miss := by
+  refine ⟨?_, n, r.extract n n hit⟩
+  rcases r.discharge n n hit with yes | ⟨a, _, _, h⟩
+  · exact yes
+  have dom := r.dominates (n+a)
+  have out := r.output n a n h
+  omega
+
+theorem three_readings :
+    ((∃ n, r.small n n) ↔ r.sign ∧ r.miss) ∧
+    (r.universal ↔ r.sign ∧ r.miss) ∧
+    ((∃ b, ∀ n ≥ b, r.small n n) ↔ r.sign ∧ r.miss) := by
+  have forward : r.sign ∧ r.miss → r.universal := by
+    rintro ⟨sign, b, hb⟩
+    obtain ⟨N, noShort⟩ := r.literal b
+    exact r.cases N (r.tail b N sign hb noShort) (fun n _ => (instances r n).mpr ⟨b, hb⟩)
+  have once : (∃ b, ∀ n ≥ b, r.small n n) → ∃ n, r.small n n := by
+    rintro ⟨b, hb⟩
+    exact ⟨b, hb b le_rfl⟩
+  have read : (∃ n, r.small n n) → r.sign ∧ r.miss := by
+    rintro ⟨n, p⟩
+    exact single_hit r p
+  exact ⟨⟨read, once ∘ r.specialize ∘ forward⟩,
+    ⟨read ∘ once ∘ r.specialize, forward⟩, ⟨read ∘ once, r.specialize ∘ forward⟩⟩
+
+/-- Once n includes the certificate for a total program g, its value at
+    a is among the computations counted at n+a. -/
+theorem beats (quiet : ¬r.sign) (g : ℕ → ℕ) {p : ℕ}
+    (counted : ∀ m ≥ p, ∀ i ≤ m, g i ≤ r.cost m)
+    {n l a : ℕ} (licensed : p ≤ n) (proof : r.small n l)
+    (least : ∀ b, r.large n b → a ≤ b) : g a < l :=
+  lt_of_le_of_lt (counted (n+a) (by omega) a (by omega)) (longer r quiet proof least)
+
+end DelayedProof
+
 namespace PaymentObserver
 
 /-- For one proposed clock, a denial concerns the output of the observer

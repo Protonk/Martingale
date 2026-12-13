@@ -2094,6 +2094,40 @@ def check_last_payment():
     print("Last-payment tickets through 32 and first heads on all 1024 ten-round schedules checked")
 
 
+def check_three_mark_returns():
+    """§31d.12. Each permutation acts on labelled complete states."""
+    checked = 0
+    for m in range(1, 65):
+        for h in range(1, 2 * m + 1):
+            limit = 2 * m - h + 1
+            away = [1, 2] * m
+            cycle = [0] + away[:limit]
+            for mark in away[limit:]:
+                cycle.extend([0, mark])
+            assert [cycle.count(i) for i in range(3)] == [h, m, m]
+            assert all(a != b for a, b in zip(cycle, cycle[1:] + cycle[:1]))
+            assert (cycle + [0]).index(0, 1) - 1 == limit
+
+            if len(cycle) > 9:
+                continue
+            marks = [0] * h + away
+            longest = 0
+            for step in permutations(range(len(marks))):
+                if any(marks[i] == marks[j] for i, j in enumerate(step)):
+                    continue
+                for start in range(h):
+                    state = step[start]
+                    visits = 0
+                    while marks[state]:
+                        visits += 1
+                        state = step[state]
+                    longest = max(longest, visits)
+                checked += 1
+            assert longest == limit
+    print(f"Three-mark returns checked on {checked} legal permutations through nine states "
+          "and extremal cycles through 64 states at each away mark")
+
+
 if __name__ == "__main__":
     from exceptional_vertices import check_family_examples, check_four_cards
     from port_tables import check_port_tables
@@ -2135,6 +2169,7 @@ if __name__ == "__main__":
     check_harmonic_payments()
     check_first_mark()
     check_last_payment()
+    check_three_mark_returns()
     check_clause_boundary()
     check_parity_clauses()
     check_one_bit_marks()

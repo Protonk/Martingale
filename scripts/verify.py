@@ -98,6 +98,8 @@ def edition():
         if len(titles) > 1 and titles != ["0.", "1."]:
             raise ValueError(f"Multiple numbered sections on page {number}")
         for section in titles:
+            if section in sections:
+                raise ValueError(f"Repeated section {section} on page {number}")
             if not re.search(r"^\s*" + re.escape(section) + r"\s", page, re.M):
                 raise ValueError(f"Missing section {section} on page {number}")
         sections.extend(titles)
