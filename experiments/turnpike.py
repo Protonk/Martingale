@@ -2032,6 +2032,30 @@ def check_pell_records():
     print("Odd numerators through a million pentagon counts and the first 15 minimum sizes checked")
 
 
+def check_remaining_capital():
+    """Work backwards from each possible continuation after the first bet in §36a."""
+    def needed(entries, word):
+        if not entries:
+            return 0
+        assert word
+        stake = entries[0] if len(entries) == 1 else entries[0] + entries[-1]
+        if word[0] == "W":
+            return max(stake, needed(entries[1:-1], word[1:]) - stake)
+        return stake + needed(entries + (stake,), word[1:])
+
+    for entries, wins, cash, worst, margin in (
+            ((1, 2, 3, 4, 5, 6), 5, 53, "WWLLLLWWW", 2),
+            ((2, 3, 4), 4, 65, "LLLLLWWWW", -1)):
+        costs = {}
+        for positions in combinations(range(9), wins):
+            word = "".join("W" if i in positions else "L" for i in range(9))
+            costs[word] = needed(entries, word)
+        assert len(costs) == 126
+        assert cash - max(costs.values()) == margin
+        assert [w for w, cost in costs.items() if cost == cash - margin] == [worst]
+    print("Labouchere after one bet: 53 covers 51, 65 falls short of 66")
+
+
 if __name__ == "__main__":
     from exceptional_vertices import check_family_examples, check_four_cards
     from port_tables import check_port_tables
@@ -2083,6 +2107,7 @@ if __name__ == "__main__":
     check_unfinished_strings()
     check_signed_returns()
     check_labouchere()
+    check_remaining_capital()
     check_symmetric_cores()
     check_trial_lists()
     check_forced_choices()

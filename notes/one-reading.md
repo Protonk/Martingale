@@ -148,3 +148,21 @@ for every standard program $g$, with halting evaluated in $P$. The upper bound $
 Thus even a partial program asked to halt **only at the last record** faces a difficulty. If it halts at $u$, it also halts at every $x_i$. It can reconstruct the entire finite record through the supplied length. At $x_i$ its running time and any further horizon it prints belong to the image, as does their sum with $x_i$. The next record starts later still. The machine that simply waits for another record has exactly the reverse behaviour.
 
 Reading any finite list $x_m,\ldots,x_1$ in that order gives arbitrarily many such waits. Inside $P$ the number of increases is bounded by $t$. The open step is the existence of a copy moving $k_0$ for SAT, or a proof that every such embedding fixes it. For the artificial machine on positive unit lists the same proof applies with upper bound $2t$ and least working clock $t+c$. In that example the moving copy exists under consistency alone.
+
+## One more
+
+There is a difference between handing the gambler a proposed last record and letting him choose when to get up. Give him $t$ and show him $\varepsilon(x)$ at each successive length $x=0,1,\ldots$. Pay one unit on every strict increase. Play continues without him when he stops. He may also continue forever. There is no cost for waiting in this version.
+
+Take any standard deterministic program using this information. If it ever stops in $P$, let $\tau$ be the length then on view. The entire play through his decision can be computed from $t$. The computation is finite in $P$, even if its time is nonstandard. Its image under $j$ has the same program and input, so $j(\tau)=\tau$ by determinism.
+
+Even the weaker hypothesis $j(k_0)<k_0$ suffices. If $\tau\ge u$, the finite computation of $\varepsilon(\tau)$ gives $k_0$. Its output would be fixed too. Thus $\tau<u$, and for every positive standard $m$,
+$$
+             \tau=j^m(\tau)<j^m(u)<\cdots<j(u)<u .
+$$
+Here each $j^i(u)$ is an actual increase by the two adjacent finite tests. The successive starts move strictly down since their heights do. The gambler leaves at least $m+1$ more payments on the table, for every standard $m$. He did not receive an outside signal, a private stream of random bits or the code of a nonstandard strategy. The quantifier over standard programs is external. In $P$ itself a program with the numeral for $u$ built in can stop there.
+
+**What would it cost him to stay?** At his stopping time let the same program print any positive integer $b$ to set a price of $1/b$ per further length. For this comparison even let the house waive all charges after the last payment. The input $t$, the time $\tau$ and the denominator $b$ are fixed by $j$. Every fixed length $v$ is less than $u$, since otherwise $\varepsilon(v)=k_0$ would be fixed. Apply this to $v=\tau+bt$ to get
+$$
+             \tau+bt<u,\qquad \frac{u-\tau}{b}>t .
+$$
+There can be at most $t$ payments altogether. At any positive rate he can compute then, the cost of staying through the last one exceeds all of them combined. This does not price a shorter stay. In particular, the length of the wait for the very next payment at $\tau$ need not exceed $b$.
