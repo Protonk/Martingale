@@ -3654,6 +3654,50 @@ In the random models of Gurevich and Shelah each allowed pair table has a comput
 
 <!-- page break -->
 
+## 36a. One more
+
+> *Getting up*
+>
+> “If you can't spot the sucker in your first half hour at the table, then you are the sucker.”
+>
+> — Mike McDermott (Matt Damon), *Rounders* (1998). Screenplay by David Levien and Brian Koppelman.
+
+The man who just lost six units to you may have arranged it.
+
+Give the gambler of §36 his 59 units. After the first bet there are $\binom94=126$ orders left in either case. Work backwards from zero at completion. If the stake is $s$ and the next position requires $b$, he needs $\max(s,b-s)$ before a win and $s+b$ before a loss. Take the [largest requirement](../experiments/turnpike.py#L2035) in each row.
+$$
+\begin{array}{c|rrcr}
+ \text{first bet}&\text{cash in hand}&\text{cash required}&\text{costliest continuation}&\text{margin}\\ \hline
+ L&53&51&\mathrm{WWLLLLWWW}&+2\\
+ W&65&66&\mathrm{LLLLLWWWW}&-1
+\end{array}
+$$
+With 53 he can cover every continuation. With 65 he cannot. Mike never said that spotting a loser was a reason to stay.
+
+How long can he be encouraged? In the second game of §36 let the examiner choose distinct trials by a deterministic rule. Follow the rule for $M/2$ calls on the supposition that every answer succeeds. Put precisely those words in $A$. The table can be filled before the first call. His perfect record now guarantees that every remaining trial will fail.
+
+Give him the choice to get up. For the fixed SAT search Fable suggested keeping the least clock passing through length $x$. With the miss test of §22l this is
+$$
+                 \varepsilon(x)=\min\{k:\neg M(k,x)\}.
+$$
+Give the player the first-positive stage $t$. At each successive length $x=0,1,\ldots$ show him $\varepsilon(x)$ and pay one unit for a strict increase. He may stop after any reading or continue forever. The search goes on without him.
+
+Suppose a countable $P\models T+E_+$ has $W(t)$ and an initial self-embedding $j$ of its arithmetic fixing $t$ with $j(k_0)<k_0$. Whether [such a model](../notes/one-reading.md#can-the-same-record-be-beaten-again) exists for this search is open. In $P$ the record rises to the least working clock $k_0\le t$, so there are at most $t$ payments. The last comes at $u=r(k_0-1)$. Every length fixed by $j$ is less than $u$. Otherwise the finite test at that length would give $k_0$ and fix it too.
+
+If a standard deterministic program stops him at $\tau$, replay from $t$ gives $j(\tau)=\tau$. The tests at $u-1,u$ give a rise at $j(u)$ to $j(k_0)<k_0$, hence $j(u)<u$. Iterating gives, for every positive standard $m$,
+$$
+                 \tau=j^m(\tau)<j^m(u)<\cdots<j(u)<u .
+$$
+When he gets up there are still more than $m$ payments to come.
+
+Let him name his own price for staying. His program prints a positive integer $b$ at $\tau$. Charge $1/b$ per further length and even let the house stop charging at the last payment. Since $j$ fixes $b$ too,
+$$
+                 j(\tau+bt)=\tau+bt<u,\qquad \frac{u-\tau}{b}>t .
+$$
+Staying through the last payment would cost him more than all the payments put together.
+
+<!-- page break -->
+
 ## 37. One distribution for the short solvers
 
 > *Unity?*
@@ -4265,7 +4309,7 @@ I made this with robots that lie to me every day. They lie about little things, 
 
 This work exists because of teachers, patient and impatient. I remember a history teacher who limited me to one interjection per class. I remember an English teacher who forced me to close-read a newspaper clipping. I remember an economics teacher (Scott Drewianka) with a welcoming heart and a sharp mind. A full professor of anthropology (Thomas Malaby) who listened to me spout some ev-psych bullshit and gently asked “Isn’t that a just-so story?”. A master of coordination, Charlotte Lee, who did not let my repeated and defiant unwillingness to coordinate ruin a continuation—**she** finished work I started and repaired things I broke. Jerome Coonen, to whom I owe an apology. You made me feel loved when I came to you with the strangest of obsessions and I broke a promise to you. Mr. Olsen, who decided that middle-school was the right age for peer learning about electromagnetism. Brock Craft, who gave me space to make tiny machines. Lt. Hardy (no relation?) who did a little dance to teach the logarithm.
 
-I don’t expect those folks to read this book, or all of it. Some of them have passed. Some of them might not relish 60-odd pages of integers. It is not written to them and in a way it is not for them.
+I don’t expect those folks to read this book, or all of it. Some of them have passed. Some of them might not relish 140-odd pages of integers. It is not written to them and in a way it is not for them.
 
 It is for you. This is my *Gift* and my gift. I offer it freely, but it is not inalienable. Some of me, and some of them, passes with it into you. I can’t spur you into action. I’ve got an above-average self-regard, but it’s not that extreme. For me, I hope through this I can repay my debt to my teachers, even if only I hold the ledger. For you, I hope to show you’re already impelled by your own teachers.
 

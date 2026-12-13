@@ -66,6 +66,8 @@ Fable suggested keeping the record $\varepsilon(x)$ of the least clock passing t
 
 [One fixed machine](notes/one-reading.md#one-machine-at-all-the-clocks) realizes this behaviour on positive unit lists with the ordinary power clocks, under consistency. It deliberately delays its answer. Levin search can solve those lists directly at a fixed standard exponent. The construction and the embedding argument are proofs on paper.
 
+[§36a](paper/the-masters-tools.md#36a-one-more) gives the player the choice of when to stop. In the hypothesized model every standard deterministic rule that stops at $\tau$ leaves more than any standard number of payments ahead. If it also prints a positive denominator $b$, the last payment comes after $\tau+bt$. At that rate staying through the last payment costs more than all the payments combined. The question for SAT is still whether the least working exponent can move while $t$ stays fixed.
+
 ### Counting common errors on the jeep trip
 
 [Counting the errors two answers have in common](notes/common-errors.md) compares this problem with crossing counts, Ramanujan sums and signed counts in geometry. For a fixed finite batch, [two readings that go to zero](notes/common-errors.md#two-readings-that-go-to-zero) recover the common count when multiplied and averaged over a period before taking the pointwise limit. The resulting harmonic sum can grow on a single common error.
