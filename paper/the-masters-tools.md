@@ -375,7 +375,7 @@ There is a perfectly good ending available to it. In any model of §8a with a fi
 
 Now relieve $J$ of the duty of attending the match. This saves it a scan and changes none of its answers, provably in $T$. Can we relieve $K$ of the same duty and prove in $T$ that we have preserved membership in $\mathsf P$? This is (11).
 
-In §31d.4 we'll give another pair of machines a match in which they have only finitely many corrections to make. We'd like to know who rings the bell.
+In §31d.4 we'll give another pair of machines a match in which they have only finitely many corrections to make. Can either of them tell the match is over without letting go?
 
 <!-- page break -->
 
