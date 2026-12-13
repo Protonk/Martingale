@@ -68,6 +68,10 @@ Fable suggested keeping the record $\varepsilon(x)$ of the least clock passing t
 
 [§36a](paper/the-masters-tools.md#36a-one-more) gives the player the choice of when to stop. In the hypothesized model every standard deterministic rule that stops at $\tau$ leaves more than any standard number of payments ahead. If it also prints a positive denominator $b$, the last payment comes after $\tau+bt$. At that rate staying through the last payment costs more than all the payments combined. The question for SAT is still whether the least working exponent can move while $t$ stays fixed.
 
+[When does he get up?](notes/getting-up.md) gives the player a private fair coin. In the same conditional model he can name his chance of leaving on the last payment and put an arbitrarily small named upper bound on the chance of staying forever. He cannot name both probabilities. For a rule that leaves almost surely the chance of leaving with all the payments is below every positive rational computable from $t$ by a standard program halting in the model.
+
+[Without the model assumption](notes/getting-up.md#back-to-a-proof-in-the-theory), cap the display at $t+1$. Can $T+E_+$ prove for one standard rule that the player leaves almost surely and leaves at or after the start of the final record with probability at least $1/L(t)$ for some positive $T$-provably total $L$? This is equivalent to a common conditional deadline for all clocks through $t$. It remains open for the unchanged SAT search.
+
 ### Counting common errors on the jeep trip
 
 [Counting the errors two answers have in common](notes/common-errors.md) compares this problem with crossing counts, Ramanujan sums and signed counts in geometry. For a fixed finite batch, [two readings that go to zero](notes/common-errors.md#two-readings-that-go-to-zero) recover the common count when multiplied and averaged over a period before taking the pointwise limit. The resulting harmonic sum can grow on a single common error.
