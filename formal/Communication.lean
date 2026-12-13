@@ -312,6 +312,98 @@ theorem first_quarter (d : ℕ) (count : ℕ → ℕ)
 
 end Passage
 
+namespace Disagreement
+
+/-- Counts include both signals at depth n+1 before any extra label is printed. -/
+def printed (a b : ℕ → ℕ) (n k : ℕ) : Prop :=
+  k = n+1 ∨ ((a n < a (n+1) ∨ b n < b (n+1)) ∧
+    min (a (n+1)) (b (n+1)) < k ∧ k ≤ max (a (n+1)) (b (n+1)))
+
+theorem first_appearance {a b : ℕ → ℕ} (ha : ∀ n, a n ≤ n) (hb : ∀ n, b n ≤ n) (n : ℕ) :
+    printed a b n (n+1) ∧ ∀ i < n, ¬ printed a b i (n+1) := by
+  refine ⟨Or.inl rfl, ?_⟩
+  intro i hi hit
+  have := max_le (ha (i+1)) (hb (i+1))
+  rcases hit with h | ⟨_, _, h⟩ <;> omega
+
+def continues (a : ℕ → ℕ) : Prop := ∀ k, ∃ n, k ≤ a n
+
+private theorem settles {a : ℕ → ℕ} (ha : Monotone a) (stops : ¬ continues a) :
+    ∃ d, ∀ n ≥ d, a n = a d := by
+  unfold continues at stops
+  push Not at stops
+  obtain ⟨k, bound⟩ := stops
+  induction k with
+  | zero => exact (Nat.not_lt_zero _ (bound 0)).elim
+  | succ k ih =>
+    by_cases hit : ∃ d, a d = k
+    · obtain ⟨d, hd⟩ := hit
+      refine ⟨d, fun n hn => ?_⟩
+      have := ha hn
+      have := bound n
+      omega
+    · apply ih
+      intro n
+      have hn : a n ≠ k := fun h => hit ⟨n, h⟩
+      have := bound n
+      omega
+
+private theorem later_signal {a : ℕ → ℕ} (ha : Monotone a) (go : continues a) (d k : ℕ) :
+    ∃ n ≥ d, a n < a (n+1) ∧ k ≤ a (n+1) := by
+  classical
+  obtain ⟨m, hm⟩ := go k
+  let t := max d m
+  have h : ∃ j, a t + 1 ≤ a j := go _
+  have ht : t < Nat.find h := by
+    by_contra! le
+    exact (Nat.not_succ_le_self _) ((Nat.find_spec h).trans (ha le))
+  have prev := Nat.find_min h (show Nat.find h - 1 < Nat.find h by omega)
+  have hk := hm.trans (ha (show m ≤ Nat.find h from (le_max_right d m).trans ht.le))
+  have hnext := Nat.find_spec h
+  refine ⟨Nat.find h - 1, (le_max_left d m).trans (show t ≤ Nat.find h - 1 by omega), ?_⟩
+  rw [Nat.sub_add_cancel (show 1 ≤ Nat.find h by omega)]
+  omega
+
+/-- §9a. A permanent gap between two stopped counters causes no recurrence.
+    In the mixed case the labels above the final count recur exactly. -/
+theorem recurs_iff {a b : ℕ → ℕ} (ha : Monotone a) (hb : Monotone b) (k : ℕ) :
+    (∀ d, ∃ n ≥ d, printed a b n k) ↔
+    (continues a ∧ ∀ i, b i < k) ∨ (continues b ∧ ∀ i, a i < k) := by
+  constructor
+  · intro recurs
+    have moving : continues a ∨ continues b := by
+      by_contra! both
+      obtain ⟨i, fi⟩ := settles ha both.1
+      obtain ⟨j, fj⟩ := settles hb both.2
+      obtain ⟨n, hn, hit⟩ := recurs (max k (max i j))
+      have ni : i ≤ n := by omega
+      have nj : j ≤ n := by omega
+      have ea := (fi n ni).trans (fi (n+1) (by omega)).symm
+      have eb := (fj n nj).trans (fj (n+1) (by omega)).symm
+      rcases hit with h | ⟨h, _⟩ <;> omega
+    rcases moving with go | go
+    · obtain ⟨i, hi⟩ := go k
+      refine Or.inl ⟨go, fun j => ?_⟩
+      obtain ⟨n, hn, hit⟩ := recurs (max k (max i j))
+      have := hi.trans (ha (show i ≤ n+1 by omega))
+      have := hb (show j ≤ n+1 by omega)
+      rcases hit with h | ⟨_, h, _⟩ <;> omega
+    · obtain ⟨j, hj⟩ := go k
+      refine Or.inr ⟨go, fun i => ?_⟩
+      obtain ⟨n, hn, hit⟩ := recurs (max k (max i j))
+      have := hj.trans (hb (show j ≤ n+1 by omega))
+      have := ha (show i ≤ n+1 by omega)
+      rcases hit with h | ⟨_, h, _⟩ <;> omega
+  · rintro (⟨go, low⟩ | ⟨go, low⟩) d
+    · obtain ⟨n, hn, up, high⟩ := later_signal ha go d k
+      exact ⟨n, hn, Or.inr ⟨Or.inl up, (min_le_right _ _).trans_lt (low _),
+        high.trans (le_max_left _ _)⟩⟩
+    · obtain ⟨n, hn, up, high⟩ := later_signal hb go d k
+      exact ⟨n, hn, Or.inr ⟨Or.inr up, (min_le_left _ _).trans_lt (low _),
+        high.trans (le_max_right _ _)⟩⟩
+
+end Disagreement
+
 namespace Terminals
 
 def bitColour (b : Bool) : Fin 3 := if b then 1 else 0
@@ -498,6 +590,31 @@ theorem proof_order_transfer (scan : ℕ → Option Bool) (θ σ : Prop)
 
 namespace ProofOrder
 
+/-- §16c. If both signs occur, recovering the sign from the answer
+    is equivalent to having a unique orientation that works everywhere. -/
+theorem identification {M : Type*} (sign answer : M → Bool)
+    (left : ∃ m, sign m = false) (right : ∃ m, sign m = true) :
+    (∀ x y, sign x ≠ sign y → answer x ≠ answer y) ↔
+      ∃! i : Bool, ∀ x, answer x = if sign x then !i else i := by
+  obtain ⟨a, ha⟩ := left
+  obtain ⟨b, hb⟩ := right
+  have flip (x y : Bool) (h : x ≠ y) : x = !y := by
+    cases x <;> cases y <;> simp_all
+  constructor
+  · intro sep
+    refine ⟨answer a, ?_, fun i works => ?_⟩
+    · intro x
+      cases hx : sign x with
+      | true => exact flip _ _ (sep x a (by simp [hx, ha]))
+      | false =>
+        have leftEq := flip _ _ (sep x b (by simp [hx, hb]))
+        have rightEq := flip _ _ (sep a b (by simp [ha, hb]))
+        exact leftEq.trans rightEq.symm
+    · simpa [ha] using (works a).symm
+  · rintro ⟨i, works, _⟩ x y h
+    rw [works x, works y]
+    cases hx : sign x <;> cases hy : sign y <;> cases i <;> simp [hx, hy] at h ⊢
+
 /- In the Lindenbaum algebra x ≤ y means T proves x → y. The hypotheses here
    are the derivability conditions and diagonal lemma, not reflection. -/
 variable {F : Type*} [BooleanAlgebra F] (box : F → F)
@@ -513,6 +630,95 @@ theorem formalized_lob (d : F) : box (box d ⇨ d) ≤ box d := by
     (le_inf (lift fixed.le) (iterate j)).trans (mp (box j) d)
   have reflect : (box d ⇨ d) ≤ j := (himp_le_himp_right step).trans fixed.ge
   exact (lift reflect).trans step
+
+include lift mp in
+/-- A finite first-event trace w proves its own occurrence. On that event
+    a proof of x can be converted to a proof of y, without reflecting x. -/
+theorem replay (w x y : F) (cert : w ≤ box w) (useTrace : w ⊓ x ≤ y) :
+    w ⊓ box x ≤ box y := by
+  have link : w ≤ box (x ⇨ y) := cert.trans (lift (le_himp_iff.mpr useTrace))
+  exact (inf_le_inf_right _ link).trans (mp x y)
+
+include lift mp in
+/-- §16e. For either sign x of a held sentence, the first event selects
+    one of two signed conclusions d. A proof of either forces a restart. -/
+theorem paired_release (x : F) (w d : Bool → F)
+    (covered : box x ≤ w false ⊔ w true) (cert : ∀ i, w i ≤ box (w i))
+    (orders : ∀ i, w i ⊓ x ≤ d i) (restart : ∀ i, box (d i) ≤ box ⊥) :
+    box x ≤ box ⊥ := by
+  have step (i) : w i ⊓ box x ≤ box ⊥ :=
+    (replay box lift mp _ _ _ (cert i) (orders i)).trans (restart i)
+  apply le_trans (le_inf covered (le_refl _))
+  rw [inf_comm, inf_sup_left, inf_comm (box x), inf_comm (box x)]
+  exact sup_le (step false) (step true)
+
+include lift mp iterate diagonal in
+/-- The comparison cannot be won by a proof whose own arrival would
+    make its conclusion imply consistency. This includes a refuted conclusion. -/
+theorem agreement_first (w x : F) (cert : w ≤ box w) (proof : w ≤ box x)
+    (response : w ⊓ x ≤ (box ⊥)ᶜ) : w ≤ box ⊥ := by
+  have self : w ≤ box (box ⊥ ⇨ ⊥) := by
+    apply le_trans (le_inf (le_refl w) proof)
+    apply replay box lift mp _ _ _ cert
+    exact response.trans (le_himp_iff.mpr
+      (le_of_eq (by simp : (box ⊥)ᶜ ⊓ box ⊥ = ⊥)))
+  exact self.trans (formalized_lob box lift mp iterate diagonal ⊥)
+
+/-- The two agreement questions in §16d share a row by (25c). -/
+inductive Reading
+  | transfer (order : Bool)
+  | agreement (positive : Bool)
+  | held (component positive : Bool)
+
+def Reading.order : Reading → Bool → Bool
+  | .transfer i, _ => i
+  | .agreement false, _ => false
+  | .agreement true, j | .held .., j => j
+
+/-- In the Lindenbaum algebra actual proofs give the following constraints.
+    For disagreement it suffices that equality is impossible. -/
+def Reading.constraint (J : Bool → F) : Reading → Prop
+  | .transfer _ => True
+  | .agreement true => J false = J true
+  | .agreement false => J false ≠ J true
+  | .held j true => J j = ⊤
+  | .held j false => J j = ⊥
+
+/-- Filter the original scan to the table, preserving the silent ticks.
+    Under consistency the old columns are distinct and neither is decided.
+    Any hit therefore has a transfer at or before it, strictly before an
+    agreement proof. The winning column is forced on both components. -/
+theorem calibration_precedence (D J : Bool → F) (scan : ℕ → Option Reading)
+    (distinct : D false ≠ D true)
+    (openColumn : ∀ i, D i ≠ ⊤ ∧ D i ≠ ⊥)
+    (proofs : ∀ n q, scan n = some q → q.constraint J)
+    (trace : ∀ n q, scan n = some q → (∀ u < n, scan u = none) →
+      ∀ j, J j = D (q.order j))
+    (t : ℕ) (q : Reading) (hit : scan t = some q) :
+    ∃ u ≤ t, ∃ i, scan u = some (.transfer i) ∧
+      (∀ j, J j = D i) ∧ (q ≠ .transfer i → u < t) := by
+  classical
+  have existsHit : ∃ n, scan n ≠ none := ⟨t, by simp [hit]⟩
+  let u := Nat.find existsHit
+  have early : u ≤ t := Nat.find_min' existsHit (by simp [hit])
+  have before : ∀ m < u, scan m = none :=
+    fun m h => not_not.mp (Nat.find_min existsHit h)
+  obtain ⟨r, hr⟩ := Option.ne_none_iff_exists'.mp (Nat.find_spec existsHit)
+  have route := trace u r hr before
+  have valid := proofs u r hr
+  cases r with
+  | transfer i =>
+    refine ⟨u, early, i, hr, route, fun ne => lt_of_le_of_ne early ?_⟩
+    intro eq
+    exact ne (Option.some.inj (hit.symm.trans (eq ▸ hr)))
+  | agreement positive =>
+    cases positive
+    · exact (valid ((route false).trans (route true).symm)).elim
+    · exact (distinct ((route false).symm.trans (valid.trans (route true)))).elim
+  | held j positive =>
+    cases positive
+    · exact ((openColumn j).2 ((route j).symm.trans valid)).elim
+    · exact ((openColumn j).1 ((route j).symm.trans valid)).elim
 
 include lift mp iterate diagonal in
 /-- In §16a take (f,d) = (B,¬A) or (¬B,A), and bad = ¬Con(T).
