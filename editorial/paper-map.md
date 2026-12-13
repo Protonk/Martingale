@@ -25,9 +25,9 @@ flowchart LR
 
 [Gates](#the-two-gate-papers) · [Proof order](#two-routes-to-25) · [Common errors](#the-dial-the-penny-and-the-common-error) · [The next move](#who-chooses-the-next-move) · [Returns](#three-papers-about-returns)
 
-The [manuscript](../paper/the-masters-tools.md) has 78 PDF links. **Eleven point to Adam’s work, across seven PDFs and ten book pages.** The first four tables give those eleven citations. The last table adds three papers cited through Markdown. The passages below the tables trace other uses. Notes and calculation files are omitted.
+The [manuscript](../paper/the-masters-tools.md) has 79 PDF links. **Twelve point to Adam’s work, across eight PDFs and ten book pages.** The tables give those twelve citations and two more papers cited through Markdown. The passages below the tables trace other uses. Notes and calculation files are omitted.
 
-Book pages refer to the [171-page edition at 5560c98](https://github.com/Protonk/Martingale/blob/5560c98b067b9a30fa8e26b6205b07d15e795edf/paper/the-masters-tools.pdf). Section links open the manuscript. Source pages count from the first page of each PDF. The [edition list](../SOURCES.md) distinguishes *Landfall* the 99-page collection from *Landfall* the nine-page paper.
+Book pages refer to the [171-page edition at 6752f55](https://github.com/Protonk/Martingale/blob/6752f5569a736057ebcccb800cac7e383c9dceb7/paper/the-masters-tools.pdf). Section links open the manuscript. Source pages count from the first page of each PDF. The [edition list](../SOURCES.md) distinguishes *Landfall* the 99-page collection from *Landfall* the nine-page paper.
 
 ## The two gate papers
 
@@ -76,13 +76,13 @@ The real $R$ of (13a) and the comparison of selectors for $K$ and SAT in (24) bo
 
 ## Three papers about returns
 
-The manuscript links these papers as text. Two are also in the 99-page *Landfall*. The page links below go straight to the relevant passages in the collection.
+The triangle has its own PDF. The book links the other two papers through Markdown. Their PDF page numbers below refer to the 99-page *Landfall*.
 
 | Paper and source | Book | What the book does with it |
 |---|---|---|
+| [*How Far Must We Go to Report a Return?*, §§2–3, pp. 2–3](../references/papers/report-a-return.pdf#page=2) | [§6 · p. 9](../paper/the-masters-tools.md#6-what-reaches-the-receiver) | Here is where *Back Where?* gets a triangle. The sides $3,4,5$ give excesses $6,4,2$ by $d_a=P-2a$. Keep all three payments and change their order to $6,2,4$. The two starts now tick on different payments. |
 | [*What a Return Remembers*, §§2–3](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md) · [PDF pp. 52–54](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf#page=52) | [§12c · p. 22](../paper/the-masters-tools.md#12c-the-closing-matching) | Ask for a specified digit before erasure and one bit suffices. Allow the choice of any of $t$ independent positions afterwards and it takes $t$ bits. For a path cover, announcing the closing matching first costs one answer bit. Announcing it afterwards forces the record to distinguish all $m!$ permutations. |
 | [*There and Back Again*, §10](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md) · [PDF p. 23, §10.3](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf#page=23) and [*What a Return Remembers*, PDF p. 54](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf#page=54) | [§35 · p. 145](../paper/the-masters-tools.md#35-random-signs-with-a-fixed-return) | One payment short and one long give the right total. One saved parity tells which continuation follows a stopped value. Bring both ideas to a binary path. Every legal path closes, yet a transcript of rank $r$ leaves $2^{k-1-r}$ possible sign words. A printed assignment fits at most one of them, giving (42). |
-| [*How Far Must We Go to Report a Return?*, §§2–3](../references/papers/report-a-return.md#2-three-delays) | [§6 · p. 9](../paper/the-masters-tools.md#6-what-reaches-the-receiver) | Here is where *Back Where?* gets a triangle. The sides $3,4,5$ give excesses $6,4,2$ by $d_a=P-2a$. Keep all three payments and change their order to $6,2,4$. The two starts now tick on different payments. |
 
 **The same ledger, eight times larger.** In §12c the heads $(2)$ and $(1,1)$ stop at 4 and continue to 3 or 5. Divide the row by eight to get the ledger in *What Must Be Put Right*, p. 75, behind §19. If the stopped value is known, one parity bit tells us which continuation to write. If the order is to correct the magnitude of the change, $1/8$ works in both rows without the bit.
 
