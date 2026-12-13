@@ -2377,6 +2377,12 @@ for all standard $f,h$ provably total in $T$. The first inequalities ensure the 
 
 ## 22z. When a step repeats
 
+> *Reckoning*
+>
+> “A great reckoning in a little room.”
+>
+> — Shakespeare, *As You Like It*, [Act III, Scene III](https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/3/3/).
+
 Suppose every finite list of machines can miss a change of clocks. Can we find a single step which changes no halting answer at all?
 
 **Proposition (after Fable).** The following are equivalent for the fixed $G$ of §22t.
