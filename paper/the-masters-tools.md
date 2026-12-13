@@ -1394,6 +1394,36 @@ What if a proof that the instruments agree could change the order in which they 
 
 <!-- page break -->
 
+## 16c.1. Half past
+
+At what time did the first proof come in?
+
+Run the enumeration of §7. At every step mark off one more unit on the real line. Stop at the first proof of either sign of $\theta$. Call the reading $t$.
+
+**Theorem.** Assume $T$ consistent and grant the complete axiomatization in [OpenAI, *Schanuel's conjecture*, December 2026 preprint, Corollary 1.4](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=3). We can choose a model of $T+E_+$ and a model of $T+E_-$ with the very same ordered exponential field and the same reading $t$. One gets a positive proof first, the other a negative proof. We can even arrange an earlier reading $0<s<t$ which both call an integer. One calls it even and the other odd.
+
+Each model of $T$ satisfies the stated axioms on its reals. The ordered field axioms hold, $\exp'=\exp$, $\exp(0)=1$, and every nonempty bounded above definable set of reals has a supremum. Thus each field satisfies every first-order sentence true in $\mathbb R_{\exp}=(\mathbb R,<,+,\cdot,\exp)$. We use completeness here from outside the two models. [Berarducci and Gallinaro, Theorem 14.4, assuming real Schanuel](https://arxiv.org/pdf/2603.08365v3#page=31)
+
+Start with any two models supplied by §8a, one for each sign. By [Wilkie, *O-minimal structures*, Theorem 5.2](https://numdam.org/item/AST_2009__326__131_0.pdf#page=11), a definable subset of the real line in $\mathbb R_{\exp}$ is a finite union of points and intervals. Each parameter-free question in one real variable therefore has a constant answer beyond some standard integer. In either model $t$ exceeds every standard integer, since we can check any standard initial stretch of the enumeration. So the two fields with $t$ named agree on every sentence.
+
+To name $s$ too, take any parameter-free formula $\varphi(u,v)$ of the field language with $\exp$. Choose for $\psi$ whichever of $\varphi$ and $\neg\varphi$ makes the following sentence true in $\mathbb R_{\exp}$.
+$$
+             \exists a\ \forall u>a\ \exists b\ \forall v>b\quad\psi(u,v).
+$$
+Hold $u$ fixed and ask $\varphi(u,v)$ for larger and larger $v$. The answer settles. The set of $u$ giving an eventual yes is itself definable. So that answer settles too as $u$ increases.
+
+Require $\psi(s,t)$ for every such choice. For any finite list take $s$ a sufficiently large standard even integer in the first model and a sufficiently large standard odd integer in the second. For each choice the finitely many bounds $b$ can be taken to be standard integers. The resulting tail assertions at these numerals hold in both fields, and $t$ is past every bound.
+
+Compactness now gives each side the whole list with its prescribed parity. Use separate languages for the two set theories, sharing just a field sort with $<,+,\cdot,\exp,s,t$. Each side has its own isomorphism from its reals onto this field, taking the first proof time to $t$ and the chosen integer to $s$. The list decides every sentence in the common language. [Robinson's consistency theorem, Theorem 3.3](https://staff.fnwi.uva.nl/b.vandenberg3/Onderwijs/Model_theory_2015/modeltheory_notes.pdf#page=10) therefore lets us satisfy both theories together.
+
+If the pair asked for in §16c exists, add its common answer to $\sigma$ to both theories at the outset. Whether we can get that answer to agree remains open. Without $\exp$, Tarski's theorem on real closed fields suffices in place of the preprint and Wilkie's theorem.
+
+The shared field is nonstandard. Each clock strikes at its own natural numbers. At $s/2$ one strikes. The other is exactly halfway between two strokes.
+
+There is no first stroke on which they disagree. If there were, subtract one.
+
+<!-- page break -->
+
 ## 16d. A proof that changes the order
 
 We build two graph programs $U_0,U_1$. Both run the same machine emitting pairs of proofs. Program $U_j$ reads component $j$ for the first sign of its own sentence $J_j$ saying $L(U_j)\in\mathsf P$. As in §7, run for $|x|$ machine steps on input $x$, including all waits. Use $L_p$ before a sign, $H$ after a positive sign and rejection after a negative sign. Put
@@ -4493,6 +4523,45 @@ $$
 Each root class contributes at most $N/p^a+1$ terms. Summing the extra $\log p$ over powers through $N^2$ costs $O(\log N)$ per prime. Use [Petrow, Theorems 4.4–4.5, (4.2)](https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf#page=30) for the prime count and sum. Replacing $1/p$ by $1/(p-1)$ changes the sum by $O(1)$.
 
 Primes above $2N$ therefore contribute at least $N\log N-O(N)$, at most $2\log N$ per row. Dropping $O(\sqrt N)$ square exceptions leaves $s=|D|=\Omega(N)$. Thus $\sum_{n\in D}(n-2)\ge s(s+1)/2$. Computing each row separately gives the quadratic upper bound.
+
+<!-- page break -->
+
+## 38c.1. Which goes first?
+
+Put two more keys on the calculator of §38b. One gives the real exponential and the other the natural logarithm of a positive number. Choose an order for the keys. Use either as often as you like, for free. Once you use the second you must leave the first alone. Start with rational constants. The four field operations and the paid square root are available throughout.
+
+Ask the builder for the positive number $x_m$ which gives two after $m$ squarings.
+
+**Theorem.** Grant the real case of [OpenAI, *Schanuel's conjecture*, December 2026 preprint, Theorem 1.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=1). For $m\ge1$ the least numbers of paid square roots are
+$$
+ \begin{array}{c|c}
+     \text{order of the keys}& x_m=2^{1/2^m}\\ \hline
+     \log\text{ then }\exp & 0\\
+     \exp\text{ then }\log & m .
+ \end{array}
+$$
+One press of each key suffices in the first order. Take $\exp((\log 2)/2^m)$. In the second order we can always take $m$ square roots.
+
+Consider any finished calculation in the second order using $k$ square roots. We shall give the builder a few numbers for free at the outset and let him do it again without either key. To cover §38c too, let the starting constants belong to a real number field $K$, here $\mathbb Q$.
+
+Choose a rational basis $a_1,\ldots,a_r$ from the inputs to the exponential key. Take a common positive denominator $q$ for the coordinates of all those inputs in this basis. Put $u_i=a_i/q$. Extend the list $u$ to a rational basis of the span of $u$ and all the logarithm outputs by choosing some of those outputs $b_1,\ldots,b_s$.
+
+Give him the generators of
+$$
+                    F=K(e^{u_1},\ldots,e^{u_r},b_1,\ldots,b_s).
+$$
+Every exponential he took is a product of integer powers of the $e^{u_i}$. Every logarithm he took is a rational linear combination of the $u_i$ and the $b_j$. When he takes his first logarithm he has already computed every $a_i$. Thus he can replay the calculation using just field operations and the original $k$ square roots.
+
+Let $L$ be the field generated over $F$ by all the values in the replay. Then $[L:F]\le 2^k$. It contains $u$ and $b$ and all their exponentials. In particular $e^{b_j}$ was the number on the display just before he took that logarithm. Schanuel's inequality applied to the rationally independent list $u,b$ gives
+$$
+       r+s\ \le\ \operatorname{trdeg}_{\mathbb Q} L
+           =\operatorname{trdeg}_{\mathbb Q} F\ \le\ r+s .
+$$
+Since $K$ is algebraic over $\mathbb Q$, the $r+s$ generators are algebraically independent over $K$ and over any finite extension $A$ of $K$. Thus $[AF:F]=[A:K]$. A basis of $A$ over $K$ stays independent over $F$ by clearing denominators and comparing coefficients of the monomials in the generators.
+
+For $K=\mathbb Q$ the polynomial $X^{2^m}-2$ is Eisenstein at two. Hence $[F(x_m):F]=2^m$ and $k\ge m$. Every degree bound of §§38b–38c survives. With the first roots free as in §38c, take its $K$ and $A=K(R_n:n\in D)$. At $N=100$ we still owe 3317 roots.
+
+Give the answer to the verifier. Check that it is positive. Square it $m$ times and compare with two. Which key did the verifier need?
 
 <!-- page break -->
 

@@ -20,6 +20,8 @@ Each would give one half of independence under consistency. A fixed finite fragm
 
 Keep the enumeration $e$ of §7 and assume $T$ consistent. [§16c](paper/the-masters-tools.md#16c-which-question-identifies-the-other) asks for two models of $S=T+\neg C$ with the **same** truth value of $\sigma$ and opposite first signs in $e$. Such a pair exists exactly when neither sentence $P_i=(D_i\leftrightarrow\sigma)$ has a $T$-proof. Here $D_0$ keeps the original order and $D_1$ reverses it. Ruling out the pair would still leave the orientation to determine. One model of $S$ with $E_+\land\neg\sigma$ or $E_-\land\sigma$ would then select $P_0$.
 
+[§16c.1](paper/the-masters-tools.md#16c1-half-past) assumes consistency and the complete axiomatization in Corollary 1.4 of the December 2026 Schanuel preprint. Opposite signs can occur at the same time in a shared nonstandard ordered exponential field. The models have separate sets of natural numbers. Requiring this common field and time leaves the question about agreement on $\sigma$ unchanged.
+
 [§§16d–16e](paper/the-masters-tools.md#16d-a-proof-that-changes-the-order) build two new scans. A proof of their graph agreement $G$ or of binary normality $N$ for their §9a number must be preceded in $e$ by a proof of one of the two $P_i$. Conversely a proof of either $P_i$ suffices for both $G$ and $N$. Neither negation is provable. Thus the pair of models exists exactly when $G$ is independent of $T$. With only $P_0$ admitted to the comparison, (25d) tests provability for the original order alone. The new programs do not modify $e$. Finding or excluding the pair and proving either line of (25) remain open.
 
 ## The first stage as a SAT exponent
@@ -175,6 +177,8 @@ The next test for the **fixed SAT search** is whether (30z) implies (30u). Can t
 [§6a](paper/the-masters-tools.md#6a-what-the-clock-keeps) uses the two denominator updates from Brocot's gear calculation. Their working pair recovers every stroke in order. A final sum $H$ alone allows $\varphi(H)$ histories. All the sums together allow two histories after at least one stroke, distinguished by the next left update. This realizes (8) without a separate record of the initial order.
 
 [§§38b–38c](paper/the-masters-tools.md#38b-one-stopping-time-or-all-of-them) compare the half-angle iteration with John D. Cook's question about Ramanujan's radical. With rational constants and free field operations, keeping all exact answers available through $N$ costs $N-1$ square roots for the former and $\Theta(N^2)$ for the latter. The latter rounds to 3 on the quarter grid from the seventh term on. The degree argument applies to exact values and gives no lower bound for a SAT clock.
+
+[§38c.1](paper/the-masters-tools.md#38c1-which-goes-first) assumes real Schanuel. Free exponentials followed by free logarithms preserve all the square-root degree bounds. For $2^{1/2^m}$ the exact cost is $m$ roots in that order and zero in the reverse order.
 
 [§38d](paper/the-masters-tools.md#38d-which-errors-count) gives the exact least worst error of a degree-bounded polynomial reporting whether the supplied count of satisfying assignments is zero. For $N=2^m$ with $m\ge1$, every degree bound $d\ge2$ permits strictly smaller error on the actual counts than on $\{0\}\cup[1,N]$. The Chebyshev polynomial is optimal on the latter domain. This leaves the cost of obtaining the count open.
 

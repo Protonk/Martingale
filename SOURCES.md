@@ -20,6 +20,8 @@ The paper cites results at their point of use. These are the editions needed to 
 * The [99-page collection](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf) also bears the title *Landfall*. For §16 see “Which Way Is Out?”, pp. 85–86. For §19 see “What Must Be Put Right”, pp. 75–76.
 * The manifest also pins the arithmetic and geometry notes, the two November preprints on the permanent, the typesetter and the fourteen imported Lean files. The [turnpike formalization](https://github.com/raresbuhai/ai-papers-lean-turnpike/tree/000e53c01ba30f411022360252ab896b673ecb4a) is cited at its Git revision. Third-party articles remain with their publishers or authors. A DOI identifies a publication and may lead to restricted full text.
 
+Two proofs take hypotheses from OpenAI's [*Schanuel's conjecture*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf), December 11, 2026 edition, dated December 9 on the title page. [§16c.1](paper/the-masters-tools.md#16c1-half-past) uses the complete axiomatization in Corollary 1.4. [§38c.1](paper/the-masters-tools.md#38c1-which-goes-first) uses the real case of Theorem 1.1. The checks here do not establish either result of the preprint.
+
 The clock in §26 is defined and evaluated there. Section 28 gives the formulas needed to check the three branches from the student draft *Find the lady*. Neither argument requires access to a separate draft.
 
 ## Rebuilding

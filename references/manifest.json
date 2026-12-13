@@ -96,6 +96,11 @@
     "sha256": "a5c07d8591d5d5cd93620c429e4ba4f9e86cf0ff5b6c3a5f213d36edcd94e811"
   },
   {
+    "title": "Schanuel's conjecture (OpenAI, December 11, 2026 edition)",
+    "source": "https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+    "sha256": "4b5ca366769736b4180acd575dfda50019d01c17b34af0d052d5cb83a38d7da9"
+  },
+  {
     "file": "scripts/reading_copy.py",
     "source": "https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/reading_copy.py",
     "sha256": "61d446398d62e1c4183cc5798e50bbcf365a8bf1e986b7b0c9a96f50eed3cffe"
