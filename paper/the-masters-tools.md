@@ -66,7 +66,7 @@ Suppose a constructor takes a description $d$ giving the parts of a circuit, the
 
 For a finite set $S$ of integers write $\Delta(S)$ for the multiset of $y-x$ over $x,y\in S$ with $x<y$. Normalize $S$ by placing its least element at zero. If its greatest element is $L$, write $S^*=L-S$. A normalized ruler and its reflection will count as different settings whenever their increasing lists differ.
 
-Bloom's two rulers $A$ and $B$ have the common distance multiset $D_0$ given by
+Gary S. Bloom gives two rulers $A$ and $B$ with the same distance multiset $D_0$ in [“A Counterexample to a Theorem of S. Piccard,” *J. Combin. Theory A* **22** (1977), 378–379](https://doi.org/10.1016/0097-3165%2877%2990013-9).
 $$
 \begin{aligned}
 A&=(0,1,4,10,12,17),\\
@@ -75,7 +75,7 @@ D_0=\Delta(A)=\Delta(B)&=\{1,2,\ldots,13,16,17\}.
 \end{aligned}
 \tag{1}
 $$
-Every distance occurs once. The complete list of normalized realizations is $A,B,A^*,B^*$. Indeed, distance 17 fixes the endpoints. Distance 16 forces either 1 or 16 as a mark. Reflection permits us to take 1, and having both would repeat distance 1. The possible further marks, tested against $0,1,17$, are $4,5,6,7,8,10,11,12,13$. To make distance 13 requires either 4 or 13. With 4 in place the remaining candidates are $6,10,11,12$, of which only the pair $10,12$ completes (1). With 13 in place they are $6,8,10,11$, of which only $8,11$ completes it.
+Every distance occurs once. The complete list of normalized realizations is $A,B,A^*,B^*$. Indeed, distance 17 fixes the endpoints. Distance 16 forces either 1 or 16 as a mark. Reflection permits us to take 1, and having both would repeat distance 1. The possible further marks, tested against $0,1,17$, are $4,5,6,7,8,10,11,12,13$. To make distance 13 requires either 4 or 13. With 4 in place the remaining candidates are $6,10,11,12$, of which only the pair $10,12$ completes (1). With 13 in place they are $6,8,10,11$, of which only $8,11$ completes it. The [check](../experiments/turnpike.py) tries all $\binom{16}{4}$ choices of interior marks.
 
 Write $S=(0,s_1,s_2,s_3,s_4,17)$. A contact at the left end of the ruler can read the first gap $p(S)=s_1$. A contact that reads the larger of the two end gaps gives $u(S)=\max(s_1,17-s_4)$, a quantity preserved by reflection.
 
@@ -111,7 +111,7 @@ $$
 $$
 To prove this, observe that reflection changes every one of the four settings in (1). Hence a description reproduces itself precisely when the contact values differ across every edge. The possible values of $u$ are 4 and 5. Those of $p$ are 1, 4 and 5. Each colour in either set has a representative which can be installed independently at every vertex of that colour. This proves both equivalences.
 
-Thus $L_u$ is decidable by a traversal of the graph. The language $L_p$ is NP-complete, even for graphs of maximum degree four, by the bounded-degree three-colour theorem of Garey, Johnson and Stockmeyer. The reduction in (3) preserves the vertex and edge sets. Each certificate consists of six five-bit coordinates per vertex, and each edge requires one comparison after the settings have been checked. In the bounded-degree case the number of gates per cell that compute the new setting is bounded by an absolute constant.
+Thus $L_u$ is decidable by a traversal of the graph. The language $L_p$ is NP-complete, even for graphs of maximum degree four, by the bounded-degree three-colour theorem of M. R. Garey, D. S. Johnson and L. Stockmeyer, [“Some simplified NP-complete graph problems,” *Theoretical Computer Science* **1** (1976), 237–267, §2](https://doi.org/10.1016/0304-3975%2876%2990059-1). The reduction in (3) preserves the vertex and edge sets. Each certificate consists of six five-bit coordinates per vertex, and each edge requires one comparison after the settings have been checked. In the bounded-degree case the number of gates per cell that compute the new setting is bounded by an absolute constant.
 
 On a triangle the contact $p$ allows twelve reproducing descriptions. The three colours may be assigned in six orders, and either $A$ or $B$ represents colour 1. A fourth mutually adjacent cell leaves no reproducing description.
 
@@ -128,7 +128,7 @@ $$
  a_n(j)=n\left(1+j+\left\lfloor\frac{j}{n-1}\right\rfloor\right).
 \tag{4}
 $$
-Indeed, in each block $qn+1,\ldots,qn+n$ of positive cofactors the first $n-1$ occur. At $n=2$ the address is $4j+2$. Moving each mark to this address multiplies all distances and both contact values by four, and reflection becomes $x\mapsto72-x$. The same two languages in (3) result when the cell coordinates are atom addresses.
+Indeed, in each block $qn+1,\ldots,qn+n$ of positive cofactors the first $n-1$ occur. At $n=2$ the address is $4j+2$. Moving each mark to this address multiplies all distances and both contact values by four, and reflection becomes $x\mapsto72-x$. The same two languages in (3) result when the cell coordinates are atom addresses. The [check of (4)](../experiments/turnpike.py) lists the positive multiples of $n$ whose cofactor is not divisible by $n$.
 
 For which $n$ do the addresses of $A$ and $B$ still give the same distance multiset? For $n\ge19$ every index in (1) is less than $n-1$, and (4) is affine on the whole ruler. For the remaining cases put $b_n(j)=(a_n(j)-n)/n$. For six marks $X$ one has
 $$
@@ -144,7 +144,7 @@ Substitution in $H(b_n(A))-H(b_n(B))$ gives the following integers in order of i
 
 Thus the distance multisets agree exactly at $n=2$ and at every $n\ge19$.
 
-There is a different observation available on the original ruler. Apply the same triangular gate $T_c(x)=x(x-1)/2+c$ to each mark. In *Would An Alien Count in Tens?* and *One Silent Gate* the identity
+There is a different observation available on the original ruler. Apply the same triangular gate $T_c(x)=x(x-1)/2+c$ to each mark. The identity
 $$
  2\bigl(T_c(y)-T_c(x)\bigr)=(y-x)(x+y-1)
 $$
@@ -154,11 +154,15 @@ $$
 $$
 The triangular values are nondecreasing on these marks, and the shift cancels from every difference. The sums for $A,B,A^*,B^*$ are respectively $917,941,1067,1043$. In particular this observation cannot be recovered from (1).
 
+For a sequence of gates, look at the gap between the last two readings to merge. How many inputs can reach one target if this gap is a power of an odd prime? In [*Would An Alien Count in Tens?*, pp. 3–4](../references/papers/would-an-alien-count-in-tens.pdf), Adam Hyland gives the sharp bounds $10,8,6$ according as the prime is three, five or larger. In [*One Silent Gate*, pp. 3–5](../references/papers/one-silent-gate.pdf), one fixed record of the order of the readings after each gate admits every gap $243t$ for odd $t\ge123$.
+
 <!-- page break -->
 
 ## 4. One distance list for several cells
 
-In the exact turnpike problem the input is a list $D$ of binary natural numbers, with one entry for each unordered pair of point occurrences. The points may be real. After translation to least point zero, each coordinate is an integer, being its distance from zero. Theorem 1.1 of *The exact turnpike problem in polynomial time* enumerates every normalized realization in total deterministic time polynomial in the bit length of the list. Corollary 1.2 gives decision in $\mathsf P$. The theorem allows coincident points and counts both orientations when they differ.
+In the exact turnpike problem the input is a list $D$ of binary natural numbers, with one entry for each unordered pair of point occurrences. The points may be real. After translation to least point zero, each coordinate is an integer, being its distance from zero. Theorem 1.1 of [*The exact turnpike problem in polynomial time*](https://hexagonmath.org/2612.00321v1) (Hexagon 2612.00321v1, 3 December 2026) enumerates every normalized realization in total deterministic time polynomial in the bit length of the list. Corollary 1.2 gives decision in $\mathsf P$. The theorem allows coincident points and counts both orientations when they differ. Rares-Darius Buhai contributed the paper, which credits GPT-6.2 Astra with the initial proof and Claude Opus 5.5 with the [Lean 4 formalization](https://github.com/raresbuhai/ai-papers-lean-turnpike/tree/000e53c01ba30f411022360252ab896b673ecb4a) and manuscript.
+
+In (2) the list within each cell is complete and exact. The hardness results of Mark Cieliebak, Stephan Eidenbenz and Paolo Penna concern additional, missing or perturbed distances. [“Partial Digest is hard to solve for erroneous input data,” *Theoretical Computer Science* **349** (2005), 361–381](https://doi.org/10.1016/j.tcs.2005.08.030)
 
 Suppose a graph $G$ could be transformed in polynomial time into a single list $D_G$ such that $G\in L_p$ precisely when some realization $S$ passes a polynomial-time test on $(G,S)$. We could enumerate the realizations and apply the test to each. Both the total length of the output and the number of tests are polynomially bounded. By (3) this would give $\mathsf P=\mathsf{NP}$.
 
@@ -167,7 +171,7 @@ $$
  b\ \ge\ C^{-1/k}4^{m/k}-1 .
 \tag{5}
 $$
-Lemke, Skiena and Smith had already bounded the number of realizations by a polynomial in the number of marks. Their counting bound also suffices for (5).
+Paul Lemke, Steven S. Skiena and Warren D. Smith had already bounded the number of realizations by a polynomial in the number of marks. Their counting bound suffices for (5). [“Reconstructing Sets From Interpoint Distances,” DIMACS Report 2002-37, Theorem 2.11](https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-37.html)
 
 An explicit list of exponential length suffices for this injection. For any choices $S_0,\ldots,S_{m-1}$ from the four rulers put
 $$
@@ -175,7 +179,7 @@ $$
  P_X(z)=\sum_{x\in X}z^x=\prod_{j=0}^{m-1}P_{S_j}(z^{18^j}).
 \tag{6}
 $$
-Uniqueness of base-18 digits gives $6^m$ marks. Projecting onto the $j$th digit recovers $S_j$, so the $4^m$ sets are distinct. For each $S_j$ the Laurent polynomial $P_{S_j}(z)P_{S_j}(z^{-1})$ has constant coefficient six and coefficient one at $\pm d$ for each $d\in D_0$. It is the same for all four choices. By (6) the product $P_X(z)P_X(z^{-1})$, and hence $\Delta(X)$, is common to all $4^m$ sets. Its explicit list has $\binom{6^m}{2}$ entries, each at most $18^m-1$, and uses $O(m36^m)$ bits.
+Uniqueness of base-18 digits gives $6^m$ marks. Projecting onto the $j$th digit recovers $S_j$, so the $4^m$ sets are distinct. For each $S_j$ the Laurent polynomial $P_{S_j}(z)P_{S_j}(z^{-1})$ has constant coefficient six and coefficient one at $\pm d$ for each $d\in D_0$. It is the same for all four choices. By (6) the product $P_X(z)P_X(z^{-1})$, and hence $\Delta(X)$, is common to all $4^m$ sets. Its explicit list has $\binom{6^m}{2}$ entries, each at most $18^m-1$, and uses $O(m36^m)$ bits. For the factorization of the autocorrelation see J. Rosenblatt and P. D. Seymour, [“The Structure of Homometric Sets,” *SIAM J. Algebraic Discrete Methods* **3** (1982), 343–350](https://doi.org/10.1137/0603035).
 
 Let $s_m$ be the least number of marks on an integer ruler without coincidences whose list has at least $4^m$ normalized realizations. Equation (6) gives $s_m\le6^m$. The same digit construction applied to two such families gives $s_{m+n}\le s_ms_n$, using a radix larger than the first family's diameter. Thus $\lim_{m\to\infty}s_m^{1/m}=\inf_m s_m^{1/m}$. The polynomial bound in the number of marks puts this limit strictly above one. Its value measures how many marks are needed to retain independent choices of settings.
 
@@ -183,11 +187,11 @@ Let $s_m$ be the least number of marks on an integer ruler without coincidences 
 
 ## 5. Extension to the plane
 
-Let $T$ be a finite set of Wang tiles with specified colours on the four edges, and take one cell at each point of $\mathbb Z^2$. Its record consists of a tile from $T$ and a ruler $(0,1,3)$ or $(0,2,3)$. Each cell writes its tile and copies its ruler, reflecting the ruler if any facing tile colours disagree. Reflection interchanges the two rulers. A configuration therefore reproduces itself everywhere precisely when its tiles form a tiling. On a finite square use the same rule on the edges within the square.
+Let $T$ be a finite set of Wang tiles with specified colours on the four edges, and take one cell at each point of $\mathbb Z^2$. Its record consists of a tile from $T$ and a ruler $(0,1,3)$ or $(0,2,3)$. Each cell writes its tile and copies its ruler, reflecting the ruler if any facing tile colours disagree. Reflection interchanges the two rulers. A configuration therefore reproduces itself everywhere precisely when its tiles form a tiling. On a finite square use the same rule on the edges within the square. For tiles that simulate their own matching rules at a larger scale see Bruno Durand, Andrei Romashchenko and Alexander Shen, [“Fixed-point tile sets and their applications.”](https://arxiv.org/abs/0910.2415)
 
 Write $Q(T,r)$ for the existence of a reproducing configuration on $[-r,r]^2$. Exhaustive search decides $Q(T,r)$ for each $T,r$. Restriction of square configurations gives a finitely branching tree. If every level is nonempty, an infinite branch gives a configuration of the plane. Thus a plane configuration exists precisely when $\forall r\,Q(T,r)$. Berger's domino theorem implies that no algorithm decides this condition on input $T$. In particular there is no computable bound $r(T)$ such that testing that one square always suffices.
 
-This construction also gives a family of tile sets for the finite circuit problem. Enumerate deterministic machines $e$. Reject malformed graph encodings at the outset. On a valid input of bit length $h$, clock machine $e$ at $(h+2)^k$ steps, treating a timeout as rejection. Let $M_{e,k}$ compare this answer on successive valid encodings with exhaustive search for a setting in $L_p$, halting at the first disagreement. Berger's effective construction, in the form given by Jeandel and Vanier, assigns to $M_{e,k}$ a palette $T_{e,k}$ which tiles the plane precisely when the machine runs forever. It follows from (3) that
+This construction also gives a family of tile sets for the finite circuit problem. Enumerate deterministic machines $e$. Reject malformed graph encodings at the outset. On a valid input of bit length $h$, clock machine $e$ at $(h+2)^k$ steps, treating a timeout as rejection. Let $M_{e,k}$ compare this answer on successive valid encodings with exhaustive search for a setting in $L_p$, halting at the first disagreement. Berger's effective construction assigns to $M_{e,k}$ a palette $T_{e,k}$ which tiles the plane precisely when the machine runs forever. For this form of the construction see Emmanuel Jeandel and Pascal Vanier, [“The Undecidability of the Domino Problem,” *Substitution and Tiling Dynamics* (2020), 293–357, Theorems 1 and 2](https://doi.org/10.1007/978-3-030-57666-0_6). It follows from (3) that
 $$
  \mathsf P=\mathsf{NP}
  \quad\Longleftrightarrow\quad
@@ -198,7 +202,7 @@ Indeed, a correct polynomial-time decider admits one of the clocks. Conversely, 
 
 For comparison, let a machine enumerate ZFC proofs and halt upon finding a proof of $0=1$. Its palette admits a reproducing plane exactly when ZFC is consistent. The reduction and the tree argument are formalizable in ZFC. By Gödel's second incompleteness theorem, consistency of ZFC suffices for the unprovability in ZFC of existence for this particular palette. If ZFC is arithmetically sound, it cannot prove nonexistence either.
 
-Write $T=\mathrm{ZFC}$ and $\sigma=(\mathsf P=\mathsf{NP})$. Independence of $\sigma$ from $T$ would mean $T\nvdash\sigma$ and $T\nvdash\neg\sigma$. For the particular palette just described the question is whether a proof of a contradiction ever appears. In (7) the quantifier ranges over all clocked deciders for the one language $L_p$.
+Write $T=\mathrm{ZFC}$ and $\sigma=(\mathsf P=\mathsf{NP})$. Independence of $\sigma$ from $T$ would mean $T\nvdash\sigma$ and $T\nvdash\neg\sigma$. For the particular palette just described the question is whether a proof of a contradiction ever appears. In (7) the quantifier ranges over all clocked deciders for the one language $L_p$. [Stephen Cook, “The P versus NP Problem,” §1](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
 
 <!-- page break -->
 
@@ -212,11 +216,11 @@ Write $T=\mathrm{ZFC}$ and $\sigma=(\mathsf P=\mathsf{NP})$. Independence of $\s
 >
 > — A. A. Milne, [*Winnie-the-Pooh*, Chapter III](https://www.gutenberg.org/cache/epub/67098/pg67098-images.html) (1926).
 
-On the twelve-mark dial of *Back Where?* a payment of $j$ advances the hand $j$ marks. Each visit to 0 after departure gives a tick, including a visit on the last step. Each payment ends with an acknowledgement, home at 0 and away elsewhere. These are the only reports. Start at 3 or 4. A lap of three payments $(6,4,2)$ gives the same record from either mark. The tick falls on the second payment and its acknowledgement is away from home. On a lap $(8,2,2)$, a start at 3 gives a tick on the second payment, which ends away. A start at 4 gives a tick on the first payment, which ends at home. Each lap restores its initial mark. Thus the latter observation may be made after any number of the former laps.
+On the twelve-mark dial of [Adam Hyland's *Back Where?*, sheets 6 and 8](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf), a payment of $j$ advances the hand $j$ marks. Each visit to 0 after departure gives a tick, including a visit on the last step. Each payment ends with an acknowledgement, home at 0 and away elsewhere. These are the only reports. Start at 3 or 4. A lap of three payments $(6,4,2)$ gives the same record from either mark. The tick falls on the second payment and its acknowledgement is away from home. On a lap $(8,2,2)$, a start at 3 gives a tick on the second payment, which ends away. A start at 4 gives a tick on the first payment, which ends at home. Each lap restores its initial mark. Thus the latter observation may be made after any number of the former laps.
 
 At unit speed, a direct round trip along side $a$ of a triangle takes time $2a$. The detour through the third vertex with the same return leg takes time $P$, the perimeter. Its excess is $d_a=P-2a$, with inverse $a=(d_b+d_c)/2$. In an isosceles triangle with base $L$ and legs $r$, the base excess $2r-L$ tends to zero as $r\downarrow L/2$. Both leg excesses equal $L$ throughout. The sides $3,4,5$ give the payments $6,4,2$. Use the same three excesses in the order $6,2,4$. From mark 3 the successive landings are $9,11,3$, with the tick on the third payment. From mark 4 they are $10,0,4$, with the tick on the second. [Adam Hyland, *How Far Must We Go to Report a Return?*, §§2–3](../references/papers/report-a-return.md)
 
-On a second dial multiply the marks $0,3,1$ by $m=2$ or $14$ modulo 12 and report which pairs coincide. Since $2j\equiv14j\pmod{12}$ for every $j$, even the three positions agree after the stroke and after every common continuation. At departure fit another dial of modulus seven with marks 0 and 1. Apply the same private multiplier to both dials on the original stroke. The two marks on the seven-dial coincide just when $m=14$. Store this bit at the stroke.
+On a second dial multiply the marks $0,3,1$ by $m=2$ or $14$ modulo 12 and report which pairs coincide. Since $2j\equiv14j\pmod{12}$ for every $j$, even the three positions agree after the stroke and after every common continuation. At departure fit another dial of modulus seven with marks 0 and 1. Apply the same private multiplier to both dials on the original stroke. The two marks on the seven-dial coincide just when $m=14$. Store this bit at the stroke. [*What can Dido take home?*, §E](https://github.com/Protonk/swirl/blob/3c9f6105b74e753f82a7c1c23510ac1719b11fb7/NOTEBOOK.md)
 
 In each apparatus let a controller simulate one instruction of a fixed program $C$ per completed round. Until it detects a halt it orders the lap $(6,4,2)$, or transmits just the twelve-dial comparisons. Upon detection it orders $(8,2,2)$, or appends the stored bit. In the second apparatus take every subsequent multiplier to be 1. The receiver sees just the messages and the acknowledgement of each round. Let $w_i(n)$ be the complete public record through round $n$ for secret $i=0,1$. Then
 $$
@@ -226,7 +230,7 @@ $$
 $$
 Before detection the records agree word for word. The first enabled observation distinguishes the two secrets. A receiver can identify the secret at that round, and any deterministic receiver has the same state on equal records.
 
-Choose a Rosser sentence $R_T=\forall j\,r_T(j)$ with a primitive recursive matrix. Let $C$ examine successive $j$ and halt at a failure. The equivalence (8) is provable in $T$, and its right side is equivalent there to $\neg R_T$. If $T$ is consistent, it decides neither whether this receiver can distinguish the two secrets nor whether the palette assigned to this $C$ in §5 tiles the plane. The same program gives a polynomial-time test for $L_u$ whose correctness is independent of $T$. On an input of length $h$ simulate $h$ steps of $C$. Reject upon detection and otherwise test bipartiteness. If $C$ halts, every sufficiently large edgeless graph witnesses an error. Hence correctness is equivalent in $T$ to $R_T$, although the ordinary traversal already proves $L_u\in\mathsf P$.
+Choose a [Rosser sentence](https://doi.org/10.2307/2269028) $R_T=\forall j\,r_T(j)$ with a primitive recursive matrix. Let $C$ examine successive $j$ and halt at a failure. The equivalence (8) is provable in $T$, and its right side is equivalent there to $\neg R_T$. If $T$ is consistent, it decides neither whether this receiver can distinguish the two secrets nor whether the palette assigned to this $C$ in §5 tiles the plane. The same program gives a polynomial-time test for $L_u$ whose correctness is independent of $T$. On an input of length $h$ simulate $h$ steps of $C$. Reject upon detection and otherwise test bipartiteness. If $C$ halts, every sufficiently large edgeless graph witnesses an error. Hence correctness is equivalent in $T$ to $R_T$, although the ordinary traversal already proves $L_u\in\mathsf P$.
 
 <!-- page break -->
 
@@ -269,7 +273,7 @@ For (8) start with the orders $LR$ and $RL$. Run one instruction of $C$ per roun
 
 ## 7. Two presentations of the circuit language
 
-Fix the graph encoding of §2, rejecting malformed strings. A program specifies a language by its accepted strings. Membership of this language in $\mathsf P$ means that *some* polynomial-time machine decides it. Hartmanis and Hopcroft used a search through proofs to construct an oracle for which the relativized $\mathsf P=\mathsf{NP}$ question is independent. The same method applies here to an ordinary graph language.
+Fix the graph encoding of §2, rejecting malformed strings. A program specifies a language by its accepted strings. Membership of this language in $\mathsf P$ means that *some* polynomial-time machine decides it. In [“Independence Results in Computer Science,” Cornell TR 76-296 (1976)](https://hdl.handle.net/1813/6063), Juris Hartmanis and John E. Hopcroft used a search through proofs to construct an oracle for which the relativized $\mathsf P=\mathsf{NP}$ question is independent. In [“Is P Versus NP Formally Independent?”, §3.1, Theorem 2](https://www.scottaaronson.com/papers/indep.pdf), Scott Aaronson gives the construction with an oracle that is empty if the theory is consistent. The same method applies here to an ordinary graph language.
 
 **Theorem.** There is a program $K$ which $T$ proves total. If $T$ is consistent, $K$ accepts exactly $L_p$ on the standard finite inputs, and $T$ proves neither $L(K)\in\mathsf P$ nor $L(K)\notin\mathsf P$.
 
@@ -283,6 +287,8 @@ $$
 \tag{9}
 $$
 Suppose either sign has a proof. The first such proof occurs at a definite step $t$, and $T$ verifies the finite trace through $t$. If the sign is positive, $T$ proves that $L(K)$ agrees with $H$ on all inputs of length at least $t$. Finite changes preserve $\mathsf P$, so $T$ proves $\neg\theta$. If the sign is negative, $T$ proves that $L(K)$ is finite, and hence proves $\theta$. Either case contradicts consistency. Thus neither sign has a proof. On every standard input the bounded search consequently takes the $L_p$ branch. This proves the theorem.
+
+For the diagonal lemma, the Rosser sentence used in §6 and the derivability conditions used below, see Panu Raatikainen, [“Gödel's Incompleteness Theorems,” *Stanford Encyclopedia of Philosophy*, §§2.4–2.5 and 3](https://plato.stanford.edu/entries/goedel-incompleteness/). See also J. Barkley Rosser, [“Extensions of some theorems of Gödel and Church,” *Journal of Symbolic Logic* **1** (1936), 87–91](https://doi.org/10.2307/2269028).
 
 <!-- page break -->
 
@@ -381,9 +387,9 @@ In §31d.4 we'll give another pair of machines a match in which they have only f
 >
 > — Jack Edmonds, “Paths, Trees, and Flowers,” *Canadian Journal of Mathematics* 17 (1965), [p. 450](https://www.cs.mun.ca/~kol/courses/6743-w15/papers/edmonds65-blossom.pdf#page=2), §2, “Digression.”
 
-Let $E$ be a total decider for a graph language. List the clocked candidates of §5, starting at zero. Test the first candidate against $E$ on successive graph inputs. On its first error, emit a signal and start testing the next candidate from the first input. Run one instruction of this search per depth $d=1,2,\ldots$ of the binary atom tree in *The Watched Pot*. Write $D_E$ for the set of depths at which a signal is emitted. If the least correct candidate has index $i$, there are exactly $i$ signals. If every candidate errs, each is reached and refuted in finite time. Thus $D_E$ is finite precisely when $L(E)\in\mathsf P$.
+Let $E$ be a total decider for a graph language. List the clocked candidates of §5, starting at zero. Test the first candidate against $E$ on successive graph inputs. On its first error, emit a signal and start testing the next candidate from the first input. Run one instruction of this search per depth $d=1,2,\ldots$ of the binary atom tree in [Adam Hyland's *The Watched Pot*, §§3 and 5](../references/papers/the-watched-pot.pdf). Write $D_E$ for the set of depths at which a signal is emitted. If the least correct candidate has index $i$, there are exactly $i$ signals. If every candidate errs, each is reached and refuted in finite time. Thus $D_E$ is finite precisely when $L(E)\in\mathsf P$.
 
-Let $C$ be the binary concatenation of the atoms $2,6,10,14,\ldots$ from (4). Form $C_E$ by interchanging the first two siblings at each depth in $D_E$. At depth $d$ these words have width $w_d=d+3$, their values differ by four, and the first starts at fractional digit $j_d=(d+1)2^d+2$, numbered from one. Moving the larger word forward adds $4\cdot2^{-(j_d-1+w_d)}$, and moving the smaller word back subtracts $4\cdot2^{-(j_d-1+2w_d)}$. Hence
+Let $C$ be the binary concatenation of the atoms $2,6,10,14,\ldots$ from (4). Form $C_E$ by interchanging the first two siblings at each depth in $D_E$. At depth $d$ these words have width $w_d=d+3$, their values differ by four, and the first starts at fractional digit $j_d=(d+1)2^d+2$, numbered from one. Advancing the larger word adds $4\cdot2^{-(j_d-1+w_d)}$, and delaying the smaller subtracts $4\cdot2^{-(j_d-1+2w_d)}$. Hence
 $$
           X_E=C_E-C
            =\sum_{d\in D_E}
@@ -394,7 +400,7 @@ The first possible block occupies places 8 through 11 and contributes $15/2048$.
 
 A digit of $X_E$ at binary address $j$ requires $O(\log(j+1))$ comparisons on $O(\log(j+1))$-bit integers to locate its depth, and at most $\log_2 j$ instructions of the fixed search machine. Digit access is polynomial in the length of the address.
 
-Allow any program to signal in (12). Finiteness of its signals has the form $\exists t\,\forall d>t\;(d\notin D)$. Conversely, given a primitive recursive predicate $R(a,i,r)$, use the same search with $R(a,i,r)$ in place of agreement on input $r$. The difference is rational precisely when $\exists i\,\forall r\,R(a,i,r)$. Thus the index set of signal programs giving rational differences is $\Sigma^0_2$-complete. For the one-swap program $P$ in *The Watched Pot*, the units digit of $C+(1-C_P)$ tests nonhalting, a $\Pi^0_1$ condition. No computable substitution of programs can reduce rationality for all these differences to one such digit.
+Allow any program to signal in (12). Finiteness of its signals has the form $\exists t\,\forall d>t\;(d\notin D)$. Conversely, given a primitive recursive predicate $R(a,i,r)$, use the same search with $R(a,i,r)$ in place of agreement on input $r$. The difference is rational precisely when $\exists i\,\forall r\,R(a,i,r)$. Thus the index set of signal programs giving rational differences is $\Sigma^0_2$-complete. For the finiteness index set see [Douglas Cenzer and Jeffrey B. Remmel, *Effectively Closed Sets* (2017 draft), §§1.10 and 5.1](https://people.clas.ufl.edu/cenzer/files/Closed-Sets-Book-2017.pdf#page=149). For the one-swap program $P$ in *The Watched Pot*, the units digit of $C+(1-C_P)$ tests nonhalting, a $\Pi^0_1$ condition. No computable substitution of programs can reduce rationality for all these differences to one such digit.
 
 Apply (12) first to the exhaustive decider for $L_p$, then to the program $K$ of §7. The argument is formalizable in $T$ and gives
 $$
@@ -442,7 +448,7 @@ One detail in implementing [Definition 4.7](https://arxiv.org/pdf/1311.0335#page
 
 ## 10. A first passage on a normal tape
 
-Where does a prescribed word occur in $C=C_2(2)$? Given a binary word $w$ of length $d$ and value $v$, the atom $4(2^d+v)+2$ has spelling $1w10$. Thus $w$ occurs starting at fractional digit $j_d+(d+3)v+1$, even when $w$ begins with zeros. [Atom addresses](../references/papers/the-watched-pot.pdf)
+Where does a prescribed word occur in $C=C_2(2)$? Given a binary word $w$ of length $d$ and value $v$, the atom $4(2^d+v)+2$ has spelling $1w10$. Thus $w$ occurs starting at fractional digit $j_d+(d+3)v+1$, even when $w$ begins with zeros. [*The Watched Pot*, §3](../references/papers/the-watched-pot.pdf)
 
 Let $n_d=j_d-1$ and let $u_d$ count the ones in those $n_d$ digits. The initial word $10$ has equal counts. In the $2^r$ words $1w10$ at depth $r$, the payloads have equal total counts and the fixed bits contribute one excess one per word. Consequently
 $$
@@ -454,7 +460,7 @@ For $n_d<N\le n_{d+1}$ the first bit of the next atom supplies at least $u_d+1$ 
 
 In $C_E$ the first $0^d$, for $d\ge2$, starts at $n_d+2+(d+3)\mathbf1_{\{d\in D_E\}}$. Each payload lies between ones, and the final zero of an atom is followed by a one. The first possible run is thus the all-zero payload at depth $d$, in the first or second atom.
 
-The digit at $j_d+d$ already gives the swap indicator for every $d\ge1$. It is the last payload bit of the first atom there. Exchanging the siblings changes two digits, affecting at most $O(m\log(j+1))$ occurrences of length-$m$ words through place $j$. The binary normality of $C$ therefore gives that of $C_E$.
+At depth $d\ge1$ the last payload bit of the first atom, at $j_d+d$, records the swap. A swap changes two digits. All the swaps together affect at most $O(m\log(j+1))$ occurrences of length-$m$ words through place $j$. The atoms $4j+2$ have density $1/4$, so $C$ is normal in base two by [A. H. Copeland and P. Erdős, “Note on Normal Numbers” (1946)](https://users.renyi.hu/~p_erdos/1946-01.pdf). Hence $C_E$ too is normal in base two.
 
 Use explicit CNF lists and one answer bit per occurring variable in increasing label order. Fix one implementation of Levin's SAT search throughout. At round $s=1,2,\ldots$ run explicit tables numbered through $s$ in order for $s$ steps each, halting on the first verified assignment. Count transitions including verification. Through round $s$ this costs at most $(n+s+2)^a$ for a fixed $a$ on length $n$. For table $j$ running in $(n+2)^k$ steps put $s=\max(j,(n+2)^k)$. Then $a(j+k+2)$ suffices as exponent, uniformly in $T$.
 
@@ -5018,33 +5024,3 @@ This work exists because of teachers, patient and impatient. I remember a histor
 I don’t expect those folks to read this book, or all of it. Some of them have passed. Some of them might not relish 140-odd pages of integers. It is not written to them and in a way it is not for them.
 
 It is for you. This is my *Gift* and my gift. I offer it freely, but it is not inalienable. Some of me, and some of them, passes with it into you. I can’t spur you into action. I’ve got an above-average self-regard, but it’s not that extreme. For me, I hope through this I can repay my debt to my teachers, even if only I hold the ledger. For you, I hope to show you’re already impelled by your own teachers.
-
-<!-- page break -->
-
-## Sources
-
-Gary S. Bloom, “A Counterexample to a Theorem of S. Piccard,” *Journal of Combinatorial Theory, Series A* **22** (1977), 378–379. The rulers in (1) are Bloom's. [Article](https://doi.org/10.1016/0097-3165%2877%2990013-9)
-
-“The exact turnpike problem in polynomial time,” Hexagon 2612.00321v1, 3 December 2026, Theorem 1.1 and Corollary 1.2. Contributed by Rares-Darius Buhai. The paper credits GPT-6.2 Astra with the initial proof and Claude Opus 5.5 with the Lean 4 formalization and manuscript. [Paper and provenance](https://hexagonmath.org/2612.00321v1) · [Formalization](https://github.com/raresbuhai/ai-papers-lean-turnpike/tree/000e53c01ba30f411022360252ab896b673ecb4a)
-
-Paul Lemke, Steven S. Skiena and Warren D. Smith, “Reconstructing Sets From Interpoint Distances,” DIMACS Report 2002-37, Theorem 2.11. J. Rosenblatt and P. D. Seymour, “The Structure of Homometric Sets,” *SIAM Journal on Algebraic and Discrete Methods* **3** (1982), 343–350, treat the factorization of the autocorrelation used in (6). [DIMACS report](https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-37.html) · [Rosenblatt and Seymour](https://doi.org/10.1137/0603035)
-
-Mark Cieliebak, Stephan Eidenbenz and Paolo Penna, “Partial Digest is hard to solve for erroneous input data,” *Theoretical Computer Science* **349** (2005), 361–381. Their hardness results concern additional, missing or perturbed distances. Every within-cell list in (2) is complete and exact. [Article](https://doi.org/10.1016/j.tcs.2005.08.030)
-
-Adam Hyland, *Would An Alien Count in Tens?*, pp. 3–4, and *One Silent Gate*, pp. 3–5. The first gives the sharp fibre sizes $10,8,6$ for a prime-power gap according as the prime is three, five, or larger. In the second, one fixed record of within-frame order admits every gap $243t$ for odd $t\ge123$. [Would An Alien Count in Tens?](../references/papers/would-an-alien-count-in-tens.pdf) · [One Silent Gate](../references/papers/one-silent-gate.pdf)
-
-The calculation for (1) visits all $\binom{16}{4}$ choices of the interior marks. For (4) it enumerates the positive multiples of $n$ whose cofactor is not divisible by $n$. [Rulers and addresses](../experiments/turnpike.py)
-
-M. R. Garey, D. S. Johnson and L. Stockmeyer, “Some simplified NP-complete graph problems,” *Theoretical Computer Science* **1** (1976), 237–267, §2. Stephen Cook, “The P versus NP Problem,” §1. [Graph three-colourability](https://doi.org/10.1016/0304-3975%2876%2990059-1) · [Cook's problem statement](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
-
-Emmanuel Jeandel and Pascal Vanier, “The Undecidability of the Domino Problem,” *Substitution and Tiling Dynamics* (2020), 293–357, Theorems 1 and 2. For a tile set which simulates its own matching rules at a larger scale, see Bruno Durand, Andrei Romashchenko and Alexander Shen, “Fixed-point tile sets and their applications.” [Jeandel and Vanier](https://doi.org/10.1007/978-3-030-57666-0_6) · [Durand, Romashchenko and Shen](https://arxiv.org/abs/0910.2415)
-
-Adam Hyland, *Back Where?*, sheets 6 and 8. The first lap and the restoring observation in §6 are taken from its dial. Section E of his notebook *What can Dido take home?* gives the coincident twelve-dial histories and the seven-dial observation. [Back Where?](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf) · [What can Dido take home?](https://github.com/Protonk/swirl/blob/3c9f6105b74e753f82a7c1c23510ac1719b11fb7/NOTEBOOK.md)
-
-Adam Hyland, *The Watched Pot*, §§3 and 5, gives the binary atom addresses, normality in the writing base, and the dyadic difference for one transposition. Its density argument uses the theorem of A. H. Copeland and P. Erdős, “Note on Normal Numbers” (1946). [The Watched Pot](../references/papers/the-watched-pot.pdf) · [Copeland and Erdős](https://users.renyi.hu/~p_erdos/1946-01.pdf)
-
-Douglas Cenzer and Jeffrey B. Remmel, *Effectively Closed Sets* (2017 draft), §§1.10 and 5.1, on the arithmetical hierarchy and the finiteness index set. [Text](https://people.clas.ufl.edu/cenzer/files/Closed-Sets-Book-2017.pdf#page=149)
-
-Juris Hartmanis and John E. Hopcroft, “Independence Results in Computer Science,” Cornell TR 76-296 (1976). Scott Aaronson, “Is P Versus NP Formally Independent?”, §3.1, Theorem 2, gives the proof-search construction for an oracle which is empty if the theory is consistent. [Cornell report](https://hdl.handle.net/1813/6063) · [Aaronson](https://www.scottaaronson.com/papers/indep.pdf)
-
-J. Barkley Rosser, “Extensions of some theorems of Gödel and Church,” *Journal of Symbolic Logic* **1** (1936), 87–91. Panu Raatikainen, “Gödel's Incompleteness Theorems,” *Stanford Encyclopedia of Philosophy*, §§2.4–2.5 and 3, treats the diagonal lemma, Rosser's theorem and the derivability conditions. [Rosser](https://doi.org/10.2307/2269028) · [Raatikainen](https://plato.stanford.edu/entries/goedel-incompleteness/)
