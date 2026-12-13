@@ -2243,4 +2243,152 @@ theorem terminal_witness {V : Type*} [DecidableEq V] (passes : Finset V → Prop
 
 end VertexChoice
 
+namespace LastPayment
+
+/-- Tickets 1 through N. Those above the cap leave at tick zero. -/
+def seated (N t i : ℕ) : Finset ℕ :=
+  (Finset.Icc 1 N).filter fun j => j ≤ t ∧ i ≤ j
+
+theorem count {N t i : ℕ} (cap : t ≤ N) (paid : 1 ≤ i) :
+    (seated N t i).card = t + 1 - i := by
+  have h : seated N t i = Finset.Icc i t := by
+    ext j
+    simp only [seated, Finset.mem_filter, Finset.mem_Icc]
+    omega
+  rw [h, Nat.card_Icc]
+
+/-- The two counts are taken at payment i and immediately after it.
+    At the last payment m the second count is the number who stay for ever. -/
+theorem common_error {N t m i : ℕ} (cap : t ≤ N) (last : m ≤ t)
+    (paid : 1 ≤ i) (early : i ≤ m) :
+    (seated N t i).card = (seated N t (i+1)).card + 1 ∧
+    (seated N t i).card - (seated N t m).card = m-i ∧
+    (seated N t (i+1)).card - (seated N t (m+1)).card = m-i ∧
+    (seated N t m).card + (seated N t (m+1)).card = 2*(t-m)+1 := by
+  rw [count cap paid, count cap (show 1 ≤ i+1 by omega),
+    count cap (show 1 ≤ m by omega), count cap (show 1 ≤ m+1 by omega)]
+  omega
+
+/-- Split each toss string just after payment q. Survivors have a forced
+    prefix and an arbitrary suffix. -/
+def survivors (q d : ℕ) :=
+  {w : (Fin q → Bool) × (Fin d → Bool) // ∀ j, w.1 j = false}
+
+def tails (q d : ℕ) : survivors q d ≃ (Fin d → Bool) where
+  toFun w := w.val.2
+  invFun x := ⟨(fun _ => false, x), fun _ => rfl⟩
+  left_inv w := by
+    apply Subtype.ext
+    exact Prod.ext (funext fun i => (w.property i).symm) rfl
+  right_inv _ := rfl
+
+instance (q d : ℕ) : Fintype (survivors q d) :=
+  Fintype.ofEquiv _ (tails q d).symm
+
+/-- After q tails, a surviving string is determined by its remaining k-q bits.
+    Count in units of the single all-tails string. -/
+theorem threshold (k q r : ℕ) :
+    (Fintype.card (survivors q (k-q)) < 2^(r+1) ↔ k ≤ q+r) ∧
+    (Fintype.card (survivors q (k-q)) = 2 ↔ k = q+1) := by
+  rw [Fintype.card_congr (tails q (k-q)), Fintype.card_fun, Fintype.card_bool, Fintype.card_fin,
+    Nat.pow_lt_pow_iff_right (by decide : 1 < 2)]
+  have inj := (pow_right_strictMono₀ (by decide : (1 : ℕ) < 2)).injective
+  have h : (2:ℕ)^(k-q) = 2 ↔ k-q = 1 := by
+    simpa using (@Function.Injective.eq_iff _ _ _ inj (k-q) 1)
+  rw [h]
+  omega
+
+end LastPayment
+
+namespace Excursion
+
+def alternating : ℕ → List ℕ
+  | 0 => []
+  | m+1 => 1 :: 2 :: alternating m
+
+def paired : List ℕ → List ℕ
+  | [] => []
+  | x::xs => 0 :: x :: paired xs
+
+theorem alternating_counts (m : ℕ) :
+    (alternating m).length = 2*m ∧ (alternating m).count 0 = 0 ∧
+    (alternating m).count 1 = m ∧ (alternating m).count 2 = m ∧
+    (alternating m).IsChain (· ≠ ·) := by
+  induction m with
+  | zero => simp [alternating]
+  | succ m ih =>
+    have first : ∀ y ∈ (alternating m).head?, 2 ≠ y := by
+      cases m <;> simp [alternating]
+    have tail := ih.2.2.2.2.cons (x := 2) first
+    simp only [alternating, List.length_cons, List.count_cons, ih.1, ih.2.1, ih.2.2.1,
+      ih.2.2.2.1, List.isChain_cons_cons, tail]
+    simp_all; omega
+
+theorem paired_counts (b : List ℕ) :
+    (paired b).count 0 = b.length + b.count 0 ∧
+    (paired b).count 1 = b.count 1 ∧ (paired b).count 2 = b.count 2 := by
+  induction b with
+  | nil => simp [paired]
+  | cons x xs ih =>
+    simp [paired, List.count_cons, ih.1, ih.2.1, ih.2.2]
+    omega
+
+theorem paired_chain (b : List ℕ) (away : b.count 0 = 0) :
+    ((paired b) ++ [0]).IsChain (· ≠ ·) := by
+  induction b with
+  | nil => simp [paired]
+  | cons x xs ih =>
+    have nz : x ≠ 0 := by rintro rfl; simp at away
+    simp [nz] at away
+    apply List.IsChain.cons_cons nz.symm
+    apply (ih away).cons
+    cases xs <;> simp [paired, nz]
+
+/-- A cycle of labelled positions. The extra zero at the end of the chain
+    is the closing visit and is excluded from all state counts. -/
+theorem sharp_cycle (h m : ℕ) (home : 1 ≤ h) (room : h ≤ 2*m) :
+    ∃ a b : List ℕ, a.length = 2*m-h+1 ∧ a.head? = some 1 ∧ a.count 0 = 0 ∧
+      (paired b ++ [0]).head? = some 0 ∧
+      let w := 0 :: (a ++ paired b)
+      w.count 0 = h ∧ w.count 1 = m ∧ w.count 2 = m ∧
+      (w ++ [0]).IsChain (· ≠ ·) := by
+  let n := 2*m-h+1
+  let a := (alternating m).take n
+  let b := (alternating m).drop n
+  have ab : a ++ b = alternating m := List.take_append_drop _ _
+  obtain ⟨len, zero, one, two, chain⟩ := alternating_counts m
+  have size : a.length = n := by
+    unfold a; rw [List.length_take, len, min_eq_left (by unfold n; omega)]
+  have first : a.head? = some 1 := by
+    cases m with
+    | zero => omega
+    | succ m => simp [a, n, alternating]
+  have main := chain.take n
+  rw [← ab, List.length_append] at len
+  rw [← ab, List.count_append] at zero one two
+  have no : b.count 0 = 0 := by omega
+  have back : (paired b ++ [0]).head? = some 0 := by cases b <;> simp [paired]
+  obtain ⟨h0, h1, h2⟩ := paired_counts b
+  refine ⟨a,b,size,first,by omega,back,?_⟩
+  dsimp only
+  refine ⟨?_,?_,?_,?_⟩
+  · simp [h0]; unfold n at size; omega
+  · simp [h1, one]
+  · simp [h2, two]
+  rw [List.cons_append, List.append_assoc]
+  apply List.IsChain.cons
+  · apply List.IsChain.append main (paired_chain b no)
+    intro x hx y hy
+    simp [back] at hy
+    subst y
+    intro eq
+    subst x
+    change a.getLast? = some 0 at hx
+    obtain ⟨l,hl⟩ := List.getLast?_eq_some_iff.mp hx
+    rw [hl, List.count_append] at zero
+    simp at zero
+  · simp [List.head?_append, first]
+
+end Excursion
+
 end MastersTools
