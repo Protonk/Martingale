@@ -21,6 +21,11 @@
   },
   {
     "title": "How Far Must We Go to Report a Return?",
+    "file": "references/papers/report-a-return.pdf",
+    "sha256": "a9842286735f4ad4d9b4ebcebfcdb47c59fa5aec9c03c311605cb8f24efa2556"
+  },
+  {
+    "title": "How Far Must We Go to Report a Return? (Markdown source)",
     "file": "references/papers/report-a-return.md",
     "sha256": "3a2a2c43a256032abe7210919c6ceabeb55b4a56b2b340bef73ae45fd0721711"
   },
