@@ -3265,6 +3265,16 @@ Suppose an observer learns the time and address of the first sign probe. To make
 
 ## 32h. One fixed formula
 
+> *Correction*
+>
+> ~~ROMANES EUNT DOMUS~~\
+> ROMANI ITE DOMUM\
+> CENTURION: “Now write it out a hundred times.”\
+> *[At sunrise, the wall is covered in repetitions.]*\
+> CENTURION: “Right. Now don't do it again.”
+>
+> — Monty Python, *Life of Brian* (1979), the Roman graffiti scene.
+
 Alice runs a deterministic clocked searcher $w$. Bob may settle the input bits as she asks for them. He wins by giving a single formula and a satisfying assignment consistent with all the readings of a failed run. The length, including its effect on the clock, must agree. Induction on the steps gives the same run on the formula supplied. Conversely any witnessed miss can be played by answering from that formula throughout. Alice may begin by copying the input. After the copy Bob has no choice of a further bit.
 
 Write $PD$ for $D$ with one copy of the fixed clause $(z\lor\neg z)$ appended. Use a delimited clause list and a fixed label for $z$. Answers pass both ways by forgetting $z$ or supplying zero if necessary. We shall use two separate runs, on $D$ and $PD$.
@@ -3275,16 +3285,10 @@ $$
 $$
 Thus the monotonicity is obtained by a choice available to Alice.
 
-For example, let $w$ always time out, take $z=x_1$ and put
-$$
-                 D=\bigwedge_{i=1}^8(x_{2i-1}\lor x_{2i}) .
-$$
+For example, let $w$ always time out, take $z=x_1$ and put $D=\bigwedge_{i=1}^8(x_{2i-1}\lor x_{2i})$.
 Use six bits per literal and per clause terminator on these labels. The lengths of $P^6D$ and $P^7D$ are $252$ and $270$. Through the sixth copy at most fourteen variables are set by trial. The last disjunction of $D$ is untouched and supplies no unit. At the seventh copy all sixteen variables are tried. The assignment of sixteen ones verifies on both strings.
 
-For $m\ge1$ let $a_m(A)$ be one if $A$ misses a satisfiable string of length $m$, and zero otherwise, as in §30. Unroll the clocked computation of $A$ in a circuit testing two $m$-bit strings $x,y$ for
-$$
-           |x|=m,\qquad V(x,y)=1,\qquad v_A(x)=0 .
-$$
+For $m\ge1$ let $a_m(A)$ be one if $A$ misses a satisfiable string of length $m$, and zero otherwise, as in §30. Unroll the clocked computation of $A$ in a circuit testing two $m$-bit strings $x,y$ for $|x|=m$, $V(x,y)=1$, $v_A(x)=0$.
 Ignore surplus assignment bits and reject malformed $x$. Use AND, OR and NOT gates with their defining clauses and require output one. Put the input variables first, beginning with $z$, by listing a tautology on each. Call the formula $Q_m$. Its length is at least $m$ and polynomial in $m$ for fixed $A$. On fixing its inputs, unit propagation evaluates all the gates. This use of a formula for a solver's own errors occurs in [Bogdanov, Talwar and Wan, §3](https://www.cs.columbia.edu/~atw12/papers/quasicrypto-ics-submit.pdf#page=6).
 
 Run $A$ on $Q_m$. If the answer verifies, let $D_m$ be the literal string $x$ in that answer. Otherwise put $D_m=Q_m$. In either case
