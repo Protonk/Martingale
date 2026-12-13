@@ -1608,6 +1608,12 @@ Under consistency every standard input to $R$ takes the first exit. Uniform tota
 
 ## 22. A refutation and its first stage
 
+> *Searching*
+>
+> “For ye sprete searcheth all thinges ye the bottome of Goddes secretes.”
+>
+> — William Tyndale, *New Testament*, 1 Corinthians 2:10 (1526/1534).
+
 Fix a finite fragment $F$ of $T=\mathrm{ZFC}$ containing enough arithmetic to certify the finite traces of §7 and the two derivations $E_+\to\neg\theta$ and $E_-\to\theta$. Use the proof enumeration of §7, with its provable completeness. Write $\Box_F A$ for the assertion that $A$ has an $F$-proof. Reflection for this fixed list of axioms gives $T\vdash\operatorname{Con}(F)$. [Welch, §§2.5 and 3.1.1](https://people.maths.bris.ac.uk/~mapdw/AST/current-axiomatic-set-theory.pdf#page=50)
 
 In $T$ we have
