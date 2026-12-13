@@ -90,7 +90,7 @@ If distances may repeat, the same contact alphabet sizes occur at diameter 11. T
 
 ## 2. A circuit that writes its description
 
-Fix one of the two contacts $f=p,u$. The input is a finite simple graph $G$ on labelled vertices, given by its adjacency lists. A complete description specifies the contact, the lists in vertex order with neighbours sorted, and a setting $S_v$ realizing $D_0$ at each vertex $v$. The constructor wires one cell at each vertex. The cell compares its contact with those of its neighbours and writes six coordinates into a fresh output register. Its instruction is
+Fix one of the two contacts $f=p,u$. The input is a finite simple graph $G$ on labelled vertices, with one delimited adjacency list per vertex, even for isolated vertices. Write neighbour labels in binary. A complete description specifies the contact, the lists in vertex order with neighbours sorted, and a setting $S_v$ realizing $D_0$ at each vertex $v$. The constructor wires one cell at each vertex. The cell compares its contact with those of its neighbours and writes six coordinates into a fresh output register. Its instruction is
 $$
  S'_v =
  \begin{cases}
@@ -148,7 +148,7 @@ There is a different observation available on the original ruler. Apply the same
 $$
  2\bigl(T_c(y)-T_c(x)\bigr)=(y-x)(x+y-1)
 $$
-controls which integer inputs can merge. On each of $A$ and $B$ the gate merges just the first two marks. If the *sum of the distances* after the gate can also be read, all four settings are distinguished. For $S=(s_0,\ldots,s_5)$ in increasing order the sum is
+controls which integer inputs can merge. On each of $A$ and $B$ the gate merges just the first two marks. Count distances between all fifteen pairs, keeping both marks at the merged point. If the *sum of the distances* after the gate can also be read, all four settings are distinguished. For $S=(s_0,\ldots,s_5)$ in increasing order the sum is
 $$
  Q(S)=\sum_{j=0}^{5}(2j-5)\binom{s_j}{2}.
 $$
@@ -177,7 +177,7 @@ $$
 $$
 Uniqueness of base-18 digits gives $6^m$ marks. Projecting onto the $j$th digit recovers $S_j$, so the $4^m$ sets are distinct. For each $S_j$ the Laurent polynomial $P_{S_j}(z)P_{S_j}(z^{-1})$ has constant coefficient six and coefficient one at $\pm d$ for each $d\in D_0$. It is the same for all four choices. By (6) the product $P_X(z)P_X(z^{-1})$, and hence $\Delta(X)$, is common to all $4^m$ sets. Its explicit list has $\binom{6^m}{2}$ entries, each at most $18^m-1$, and uses $O(m36^m)$ bits.
 
-Let $s_m$ be the least number of distinct marks on an integer ruler whose list has at least $4^m$ normalized realizations. Equation (6) gives $s_m\le6^m$. The same digit construction applied to two such families gives $s_{m+n}\le s_ms_n$, using a radix larger than the first family's diameter. Thus $\lim_{m\to\infty}s_m^{1/m}=\inf_m s_m^{1/m}$. The polynomial bound in the number of marks puts this limit strictly above one. Its value measures how many marks are needed to retain independent choices of settings.
+Let $s_m$ be the least number of marks on an integer ruler without coincidences whose list has at least $4^m$ normalized realizations. Equation (6) gives $s_m\le6^m$. The same digit construction applied to two such families gives $s_{m+n}\le s_ms_n$, using a radix larger than the first family's diameter. Thus $\lim_{m\to\infty}s_m^{1/m}=\inf_m s_m^{1/m}$. The polynomial bound in the number of marks puts this limit strictly above one. Its value measures how many marks are needed to retain independent choices of settings.
 
 <!-- page break -->
 
@@ -261,7 +261,7 @@ Read the strokes from left to right. Both $LR$ and $RL$ give the complete displa
 
 The working pair retains the whole order. The larger entry was the last one changed. Subtract the smaller to undo that stroke. This recovers a unique history for every coprime positive pair, since subtraction preserves the greatest common divisor and stops at equality.
 
-With only the last sum $H$ disclosed there are therefore $\varphi(H)$ possible pairs, one for each $0<b<H$ coprime to $H$. The next $L$ distinguishes them all, since it displays $H+b$. With the whole sequence of readings disclosed after at least one stroke, exactly two histories remain. The last two readings $K,H$ give the unordered pair $\{K,H-K\}$. Interchanging left and right throughout preserves every reading. [Pairs through sum 128](../experiments/turnpike.py#L1941)
+With only the last sum $H$ disclosed there are therefore $\varphi(H)$ possible pairs, one for each $0<b<H$ coprime to $H$. The next $L$ distinguishes them all, since it displays $H+b$. With the whole sequence of readings disclosed after at least one stroke, exactly two histories remain. The last two readings $K,H$ give the unordered pair $\{K,H-K\}$. Interchanging left and right throughout preserves every reading. [All stroke histories](../formal/Communication.lean#L2467) · [Pairs through sum 128](../experiments/turnpike.py#L1941)
 
 For (8) start with the orders $LR$ and $RL$. Run one instruction of $C$ per round. Until a halt is detected, replace the smaller entry by the sum and report the new sum alone. The pairs remain mirror images. On detecting the halt replace the left entry in both. The sums differ at that round. No separate record of the order is needed.
 
@@ -275,7 +275,7 @@ Fix the graph encoding of §2, rejecting malformed strings. A program specifies 
 
 First construct a decidable graph language $H$ for which $T$ proves $H\notin\mathsf{NP}$. Encode a binary string $z$ of length $l$ by a labelled graph $G_z$ on $0,\ldots,2l+1$. Include the edge $\{0,1\}$ and, for $1\le i\le l$, include $\{2i,2i+1\}$ just when bit $i$ is one. The vertex count recovers $l$. Use the canonical adjacency lists. Code a clocked machine by its explicit transition table and a delimited binary exponent $k$. When $z$ codes a nondeterministic machine with a clock $(h+2)^k$ as in §5, put $G_z$ in $H$ just when that machine has no accepting branch on $G_z$ within its clock. Reject all other strings. The finite computation tree can be searched exhaustively. Every clocked candidate disagrees with $H$ on its own $G_z$. The compulsory edge also ensures that $H$ rejects every edgeless graph.
 
-Fix a program $e$ which checks proof codes in increasing order, emitting each valid $T$-proof when checked. Allow at most one emission per step. In particular $T$ proves both that every output is a proof and that every proof is eventually emitted. Begin with a fixed silence longer than the encodings of $I_1$ (one isolated vertex) and $K_4$.
+Fix a program $e$ which checks proof codes in increasing order, emitting each valid $T$-proof when checked. Count machine transitions. A final marker on a completed proof record counts as its emission. In particular $T$ proves both that every output is a proof and that every proof is eventually emitted. Begin with a fixed silence longer than the encodings of $I_1$ (one isolated vertex) and $K_4$.
 
 For a sentence code $s$ define a program $K_s$. On an input $x$ it runs the enumeration for $|x|$ steps, retaining the first proof of the sentence coded by $s$ or of its negation. In the absence of either proof it decides $L_p(x)$ by exhaustive search. A proof of the sentence selects $H(x)$, and a proof of its negation selects rejection. All three computations are provably total. By the diagonal lemma one can compute a sentence $\theta$ such that, on putting $K=K_{\ulcorner\theta\urcorner}$,
 $$
@@ -436,13 +436,13 @@ How can an instruction spoil the count? At instruction $i$ the construction brin
 
 Keep printing $d$ but add the list only on a signal from $K$ with $a>b$. Now normality says $\sigma\to\theta$, since failure requires unbounded $a$ and bounded $b$. Using only signals from $L_p$ with $b>a$ gives $\theta\to\sigma$. These are the two questions of (25). Running $K$ against permanent silence instead gives $\theta$ itself, independent of $T$ under consistency by §7.
 
-We enter their second reduction directly. In [Definition 4.1 of the first](https://arxiv.org/pdf/1311.0335#page=5), removing all factors of two from $n$ leaves only odd $y$, missing every hit of the predicate “$y$ is even”. Use $n=2^{x-1}(2y-1)$ for positive $x,y$ to visit every pair in increasing order along each coordinate.
+One detail in implementing [Definition 4.7](https://arxiv.org/pdf/1311.0335#page=7). Put $q=k_i\lceil\log_2(i+1)\rceil$. The partition of $L$ into pieces of relative length $2^{-q}$ needs $2^q$ pieces, as in Lemma 4.8. The definition prints $q$. At each subsequent base $b$ take the leftmost $b$-adic child of largest length at most half its parent's. This fixes the number of added digits in each base across the trials, as required in Lemma 2.7.
 
 <!-- page break -->
 
 ## 10. A first passage on a normal tape
 
-Where does a prescribed word occur in $C=C_2(2)$? Given a binary word $w$ of length $d$ and value $v$, the atom $4(2^d+v)+2$ has spelling $1w10$. Thus $w$ occurs starting at fractional digit $j_d+(d+3)v+1$, even when $w$ begins with zeros. A different inverse asks for the shortest program that makes a prescribed deviation appear late. [Atom addresses](../references/papers/the-watched-pot.pdf)
+Where does a prescribed word occur in $C=C_2(2)$? Given a binary word $w$ of length $d$ and value $v$, the atom $4(2^d+v)+2$ has spelling $1w10$. Thus $w$ occurs starting at fractional digit $j_d+(d+3)v+1$, even when $w$ begins with zeros. [Atom addresses](../references/papers/the-watched-pot.pdf)
 
 Let $n_d=j_d-1$ and let $u_d$ count the ones in those $n_d$ digits. The initial word $10$ has equal counts. In the $2^r$ words $1w10$ at depth $r$, the payloads have equal total counts and the fixed bits contribute one excess one per word. Consequently
 $$
@@ -452,22 +452,24 @@ $$
 $$
 For $n_d<N\le n_{d+1}$ the first bit of the next atom supplies at least $u_d+1$ ones. Hence every nonempty prefix of $C$ has more than one-quarter ones, including its initial two digits. [Prefix counts](../experiments/turnpike.py)
 
-In $C_E$ the first $0^d$, for $d\ge2$, starts at $n_d+2+(d+3)\mathbf1_{\{d\in D_E\}}$. Each payload lies between ones, and the final zero of an atom is followed by a one. The first possible run is thus the all-zero payload at depth $d$, in the first or second atom. At depth two the positions are 15 and 20. The boundaries $n_d$ are A005183 at index $d+1$, also the indices of record gaps between ones in the ordinary binary Champernowne word. [A005183](https://oeis.org/A005183) · [A030303](https://oeis.org/A030303)
+In $C_E$ the first $0^d$, for $d\ge2$, starts at $n_d+2+(d+3)\mathbf1_{\{d\in D_E\}}$. Each payload lies between ones, and the final zero of an atom is followed by a one. The first possible run is thus the all-zero payload at depth $d$, in the first or second atom.
 
 The digit at $j_d+d$ already gives the swap indicator for every $d\ge1$. It is the last payload bit of the first atom there. Exchanging the siblings changes two digits, affecting at most $O(m\log(j+1))$ occurrences of length-$m$ words through place $j$. The binary normality of $C$ therefore gives that of $C_E$.
 
-For Levin's fixed search for SAT assignments, test the clocks $(|\varphi|+2)^k$ in order from $k=0$. A satisfying assignment and a timeout witness a miss. Signal once and advance on each first miss. Since the clocks are nested, clock $k$ suffices exactly when (12) has at most $k$ blocks of ones. [Levin search, Trevisan, Theorem 1](https://eccc.weizmann.ac.il/report/2010/034/download/#page=3)
+Use explicit CNF lists and one answer bit per occurring variable in increasing label order. Fix one implementation of Levin's SAT search throughout. At round $s=1,2,\ldots$ run explicit tables numbered through $s$ in order for $s$ steps each, halting on the first verified assignment. Count transitions including verification. Through round $s$ this costs at most $(n+s+2)^a$ for a fixed $a$ on length $n$. For table $j$ running in $(n+2)^k$ steps put $s=\max(j,(n+2)^k)$. Then $a(j+k+2)$ suffices as exponent, uniformly in $T$.
 
-Fix an ordinary program $e$ on blank input. If it first halts at step $d\ge1$, exchange the first atom of depth $d$ with the first atom of depth $D=4(n_d+1)$. Otherwise keep $C$. Write $Y_e$ for the result. In either case the tape eventually agrees with $C$, so $T$ proves every $Y_e$ binary-normal. In fact $Y_e-C$ is dyadic, and Wall's rational-translation theorem gives exactly the same bases of normality for both reals. The imported word is a one, $D$ zeros, and $10$. From its first bit through prefix length $4(u_d+1)$ the count stays at $u_d+1$. The first prefix with at most one-quarter ones has length
+Test the clocks $(|\varphi|+2)^k$ in order from $k=0$. A satisfying assignment and a timeout witness a miss. Signal once and advance on each first miss. Since the clocks are nested, clock $k$ suffices exactly when (12) has at most $k$ blocks of ones. [Levin search, Trevisan, Theorem 1](https://eccc.weizmann.ac.il/report/2010/034/download/#page=3)
+
+Fix an ordinary program $e$ on blank input. If it first halts at step $d\ge1$, exchange the first atom of depth $d$ with the first atom of depth $D=4(n_d+1)$. Otherwise keep $C$. Write $Y_e$ for the result. In $T$ the change is finite, so $Y_e-C$ is dyadic and both reals are normal in exactly the same bases by Wall's theorem. The imported word is a one, $D$ zeros, and $10$. From its first bit through prefix length $4(u_d+1)$ the count stays at $u_d+1$. The first prefix with at most one-quarter ones has length
 $$
                   h(d)=4(u_d+1)=(d+2)2^{d+1}+4 .
 \tag{15}
 $$
 If $e$ never halts there is no such prefix. At $d=1$ the preceding five digits are $10110$, and the first passage is at digit 16. [Wall's theorem](https://arxiv.org/pdf/1504.05121#page=1)
 
-A digit at address $j$ uses at most $\lfloor\log_2 j\rfloor$ simulated instructions. When a swap has begun, the two widths give the offset of the intervening words. If $D>\log_2 j$, the old position of the remote word exceeds $j$. Otherwise $j_D$ can be computed with $O(\log(j+1))$ bits. Thus digit access takes polynomial time in the bit length of $j$ for each fixed $e$.
+A digit at address $j$ uses at most $\lfloor\log_2 j\rfloor$ simulated instructions. The two widths give the offset after a swap. If $D>\log_2 j$, the old position of the remote word exceeds $j$. Otherwise $j_D$ can be computed with $O(\log(j+1))$ bits. Thus digit access takes polynomial time in the bit length of $j$ for each fixed $e$.
 
-Fix a binary machine coding, and let $B(s)$ be the greatest halting time among programs of at most $s$ bits, with value zero if none halts. Put $h(0)=0$. Among the tapes $Y_e$ with $|e|\le s$, the greatest finite first-passage length is exactly $h(B(s))$, with the same empty-set convention. For $d\ge1$ the least $|e|$ giving a finite passage at or beyond $h(d)$ is therefore $\min\{s:B(s)\ge d\}$. A computable upper bound on the passage lengths in terms of $s$ would decide halting. Here $B$ is the running-time version of Radó's busy-beaver function for the chosen coding. [Radó](https://doi.org/10.1002/j.1538-7305.1962.tb00480.x)
+Let $B(s)$ be the longest halting time among programs of at most $s$ bits. The greatest finite passage length for $|e|\le s$ is $h(B(s))$, taking both empty maxima and $h(0)$ to be zero. For $d\ge1$ the shortest program reaching $h(d)$ or later has length $\min\{s:B(s)\ge d\}$. A computable bound on finite passages in terms of $s$ would decide halting. [Radó](https://doi.org/10.1002/j.1538-7305.1962.tb00480.x)
 
 <!-- page break -->
 
@@ -558,9 +560,9 @@ $$
  \Delta_\varnothing=\Delta_{\{0\}}=\Delta_{\{4\}}=0,
  \qquad \Delta_{\{0,4\}}=-s^2t(s+2t).
 $$
-After the two deletions only the counts for three arcs differ. For $p=1,2,3$ they are $(20,38,9)$ on $U$ and $(21,36,10)$ on $V$. In particular $[s^3t]$ reads 24 and 25. Either first deletion gives the same polynomial on both graphs. The second distinguishes them in either order.
+After the two deletions only the counts for three arcs differ. For $p=0,1,2,3$ they are $(1,20,38,9)$ on $U$ and $(1,21,36,10)$ on $V$. The single three-cycle on each side contributes $\binom43=4$ to $[s^3t]$, giving $4+20=24$ and $4+21=25$. Either first deletion gives the same polynomial on both graphs. The second distinguishes them in either order.
 
-Through order twelve, $R_A$ and the multiset of single-vertex deletion polynomials determine Hamiltonicity in this class. The first opposite pair has order thirteen (§12i). Among 5,712,809 digraphs at twelve, 289 polynomial classes give both answers. In 211 an opposite pair also shares a deletion polynomial. Forbidding directed $2$-cycles leaves four mixed classes, the first in that subclass. In one pair both bipartite graphs consist of four $6$-cycles. All sixteen covers on one side have two cycles. On the other, eleven are Hamiltonian and five have three cycles. [Fable's search](../references/calculations/twelve/Fable-answer.md) · [Exact census](../experiments/cover_census.cpp) · [OEIS A307155](https://oeis.org/A307155)
+Through order twelve, $R_A$ and the multiset of single-vertex deletion polynomials determine Hamiltonicity among connected simple loopless digraphs with two arcs in and two out at each vertex. The first opposite pair has order thirteen (§12i). Among 5,712,809 digraphs at twelve, 289 polynomial classes give both answers. In 211 an opposite pair also shares a deletion polynomial. Forbidding directed $2$-cycles leaves four mixed classes, the first in that subclass. In one pair both bipartite graphs consist of four $6$-cycles. All sixteen covers on one side have two cycles. On the other, eleven are Hamiltonian and five have three cycles. [Fable's search](../references/calculations/twelve/Fable-answer.md) · [Exact census](../experiments/cover_census.cpp) · [OEIS A307155](https://oeis.org/A307155)
 
 In $\operatorname{per}(A+\operatorname{diag}(s_v))$, the coefficient of $\prod_{v\notin S}s_v$ gives $m(S)=\operatorname{per}(A[S])$ for every labelled subset. Let $h(S)$ count spanning directed cycles. Group the covers by the vertex set $B$ of the cycle through a fixed $v\in S$. Then
 $$
@@ -572,7 +574,7 @@ The term $B=S$ determines $h(S)$ by induction.
 
 ## 12b. The weight of a return
 
-On the twelve-mark torus of *Back Where?*, fix the Rim rule and a starting vertex. Allow two walks, twelve steps right and twelve steps up. Both return. Give a walk the product of its edge signs, with a minus sign for each crossing of the rim seam. The first walk crosses once and the second never crosses. A listener told only that the walk returned in twelve steps receives the same report on both. Its count is two and its signed weight is zero. Sheet 9 also shows the final coin. Heads and tails then distinguish the two returns. [*Back Where?*, sheet 9](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf) · [A coin on the torus](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/notes/closed-diagrams.md#a-coin-on-the-torus)
+On the twelve-mark torus of *Back Where?*, fix the Rim rule and a starting vertex. Allow just two walks. One takes twelve steps right, the other twelve steps up. Both return. Give a walk the product of its edge signs, with a minus sign for each crossing of the rim seam. The first walk crosses once and the second never crosses. A listener told only that the walk returned in twelve steps receives the same report on both. Its count is two and its signed weight is zero. Sheet 9 also shows the final coin. Heads and tails then distinguish the two returns. [*Back Where?*, sheet 9](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf) · [A coin on the torus](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/notes/closed-diagrams.md#a-coin-on-the-torus)
 
 For a finite set of histories, let $n_+(r),n_-(r)$ count the two signs at report $r$. With $C(r)=n_+(r)+n_-(r)$ and $Z(r)=n_+(r)-n_-(r)$,
 $$
@@ -588,7 +590,7 @@ Now retain the number of cycles in the report. On the first graph the one-cycle 
 
 A common mark can also be retained across two independent choices. For either graph $D$ in the eight-vertex pair of §12a put $X_v=R_{D-v}(1,0)$, the number of cycle packings after deleting $v$, including the empty packing. Choosing a deletion and a packing twice gives $118^2$ ordered pairs on either graph. Requiring the deletions to agree gives $\sum_v X_v^2$, which is 1746 on $G$ and 1754 on $H$. Equivalently, for independent fair vertex signs $\epsilon_v$, this count is $\mathbb E[(\sum_v\epsilon_v X_v)^2]$. Terms with different vertices have mean zero. [Summing over the joined labels](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/notes/closed-diagrams.md#summing-over-the-joined-labels)
 
-Suppose a proper vertex set has one arc entering and one leaving. Reverse its internal arcs and interchange the two inside endpoints of the boundary arcs. A directed cycle meeting both sides uses each boundary arc once. Reverse its segment inside, or the whole cycle if it lies inside. This bijection preserves each cycle's vertex set and its weight when signs travel with the arcs. It preserves disjointness, hence every $m(S)$ and $h(S)$ of §12a. Through order eleven, Fable found that graphs sharing $R_A$ and the deletion multiset are related by isomorphism, global reversal and such partial reversals. After identifying global reversals, one joint value is shared by distinct classes at order ten and five such values at order eleven. [Fable's calculation](../references/calculations/twelve/Fable-answer.md)
+Suppose a proper vertex set has one arc entering and one leaving. Reverse its internal arcs and interchange the two inside endpoints of the boundary arcs. A directed cycle meeting both sides uses each boundary arc once. Reverse its segment inside, or the whole cycle if it lies inside. This bijection preserves each cycle's vertex set and its weight when signs travel with the arcs. It preserves disjointness, hence every $m(S)$ and $h(S)$ of §12a. Through order eleven, Fable found that in the census class of §12a graphs sharing $R_A$ and the deletion multiset are related by isomorphism, global reversal and such partial reversals. After identifying global reversals, one joint value is shared by distinct classes at order ten and five such values at order eleven. [Fable's calculation](../references/calculations/twelve/Fable-answer.md)
 
 <!-- page break -->
 
@@ -604,7 +606,7 @@ Fix a public receipt $r$ in a finite system. For a history $h$ giving $r$, form 
 
 In *What a Return Remembers* a continued-fraction head $h=(a_1,\ldots,a_m)$ of public digit sum $S$ is erased before the listener asks for a bit. Put $H_a(t)=(2-t)/2^a$ and $H_h=H_{a_1}\circ\cdots\circ H_{a_m}$. Stopping gives the integer $K_0=2^{S+1}H_h(0)$. Appending the digit 2 gives $K_1=2^{S+1}H_h(1/2)$. Among the first $S-1$ binary places of $H_h(1/2)$ any $t$ distinct positions realize all $2^t$ answer rows. Given the position before erasure, Alice sends one bit. Given only the menu, she needs $t$ bits. Since $H_h$ has slope $(-1)^m2^{-S}$, we have $K_1-K_0=(-1)^m$. With $K_0$ on the receipt one further bit suffices. At $S=2$ the heads $(2)$ and $(1,1)$ both give $K_0=4$, and the appended integers are 3 and 5. [*What a Return Remembers*, §§2–3](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md#3-stop-before-hearing-the-question)
 
-In the same paper G and H record one and two multiplications by $3/2$ respectively before a halving. Dido compares the errors $\log_2 x-(x-1)$ at the opening and third closing of GHH. Either mark can have the larger error. The seven tags GHHGHHH force the opening to win. A receiver following the specified bisection schedule still returns undecided on that record. [*What a Return Remembers*, §6](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md#6-two-earlier-marks-and-the-next-report)
+Here is how to write any prescribed prefix of length $S-1$. For all zeros take the single digit $S$. If the first one is in place $a$, begin with $a$. Since $H_a(t)=2^{-a}(1+(1-t))$, prescribe the complement of the remaining prefix at sum $S-a$ and repeat. There is no ambiguity at the cut. The value at sum $S$ has odd numerator over $2^{S+1}$.
 
 Let a partial cover consist of $m\ge2$ disjoint paths from $m$ labelled entrances to $m$ labelled exits. The receipt gives the boundary labels. The paths realize a permutation $\pi$. After erasure, specify a closing matching $\tau$ from exits to entrances and ask whether the cover is one cycle. Allow every matching on either side. The cycles are those of $\tau\pi$. All $m!$ rows are distinct. Given $\pi'\ne\pi$, choose $i$ with $j=\pi^{-1}\pi'(i)\ne i$. Choose an $m$-cycle $c$ sending $j$ to $i$ and put $\tau=c\pi^{-1}$. Then $\tau\pi=c$, while $\tau\pi'$ fixes $i$. Sending $\pi$ attains the bound. With $\tau$ announced first, the answer costs one bit. If asked how many closing matchings work, every $\pi$ gives $(m-1)!$.
 
@@ -908,7 +910,7 @@ $$
 $$
 Reversing each component that uses $X$ and no $B$ cancels the placements without a mixed component. At size $d+3$, a mixed component uses consecutive single edges of different kinds in its sequence of single edges, with a bidirected joining path between them. A path of length $d+1$ exhausts the placement together with its two end arcs and gives the displayed summand by §12i.3.
 
-For a shortest path fix its end edges. The resulting path has ends $v\in\{b,z\}$ and $w\in\{p,q\}$ and passes through $i\in\{a,c\}$ and $t_i$. Its sign in the difference between the graphs is $X_{vi}B_{t_iw}$. One arc remains. It must meet $r$ or $s$ to contribute. Neither was on the path, and neither is adjacent to $p$ or $q$. A second change of kind would require another joining path. The one spare arc could supply it only for $d=1$, when it would be another shortest contact, meeting neither $r$ nor $s$ and giving weight zero. Before excluding row and column conflicts, the difference between the numbers of arcs incident with $r$ and with $s$ is zero, by equality of degrees.
+For a shortest path fix its end edges. The resulting path has ends $v\in\{b,z\}$ and $w\in\{p,q\}$ and passes through $i\in\{a,c\}$ and $t_i$. Its sign in the difference between the graphs is $X_{vi}B_{t_iw}$. One arc remains. It must meet exactly one of $r,s$ to contribute. Neither was on the path. Neither can reach the far end. The single edges at $p,q$ fill their slots and $t_i$ has used its only bidirected neighbour. Thus no contributing placement contains a second joining path. Before excluding row and column conflicts, the difference between the numbers of arcs incident with $r$ and with $s$ is zero, by equality of degrees.
 
 For $v=b$ the only possible contact of those arcs with the path is a bidirected edge at $b$. Exactly one of its directions conflicts, whichever shortest path was chosen. The two choices $i=a,c$ have opposite signs and cancel for each $w$.
 
@@ -1029,7 +1031,7 @@ Reverse the square. Exchanging the two $a$'s or the two $c$'s gives this reversa
 
 ## 12i.14. Gaps on the incidence cycles
 
-There is an exact test for agreement at every degree on a given card. In the row-column incidence graph of §12b, mark both occurrences of every name in $S$. On each cycle with a mark, take the cyclic gaps $g$ between consecutive marks, measured in edges. A single mark has one gap, the length of its cycle. Keep also the lengths $h$ of the unmarked cycles. Write $P_S(y)=W_{D-S}(0,y)$. Then
+There is an exact test for agreement of the arc-placement counts at every degree on a given card. In the row-column incidence graph of §12b, mark both occurrences of every name in $S$. On each cycle with a mark, take the cyclic gaps $g$ between consecutive marks, measured in edges. A single mark has one gap, the length of its cycle. Keep also the lengths $h$ of the unmarked cycles. Write $P_S(y)=W_{D-S}(0,y)$. Then
 $$
  (1-z)^{2|S|}(1+z)^{2(n-|S|)}
  P_S\left(\frac{-z}{(1+z)^2}\right)
@@ -1182,7 +1184,7 @@ $$
 $$
 On either side choose a complete placement uniformly from the $2^{m-1}$ possibilities. The first $m-1$ moments of its remaining cycle count agree, since the difference is $(1-z)^m$. The count is even on one side and odd on the other. A trial that records only whether the path spans succeeds with probability $2^{1-m}$ on the first side and zero on the second. Recording the parity of the same trial distinguishes the two sides with certainty under this promise.
 
-The whole port tables agree at every depth. Once the arcs into $a$ have been removed, the added graph meets the original seven vertices only at column $a$ and rows $b,c$. For each choice of linking arcs the original placement count is $B(S)$ or $B(S)+xE(S)$. Reflect every added layer by exchanging its two outer vertices and fixing its middle vertex. This exchanges the two final cuts and interchanges the rows $b,c$ at the original boundary, where both counts are symmetric. The same reflection pairs the deletion cards for each of the $3k$ added vertices. All edges between levels join consecutive levels. For $k\ge1$ the neighbourhoods of radius $k-1$ about the marked ports are isomorphic, with orientations and port roles preserved. [Placement and cycle counts](../experiments/undisturbed.py)
+Cut just one of the two indicated arcs in each copy, a different one in each. The whole port tables agree at every depth. Once the arcs into $a$ have been removed, the added graph meets the original seven vertices only at column $a$ and rows $b,c$. For each choice of linking arcs the original placement count is $B(S)$ or $B(S)+xE(S)$. Reflect every added layer by exchanging its two outer vertices and fixing its middle vertex. This exchanges the two final cuts and interchanges the rows $b,c$ at the original boundary, where both counts are symmetric. The same reflection pairs the deletion cards for each of the $3k$ added vertices. All edges between levels join consecutive levels. For $k\ge1$ the neighbourhoods of radius $k-1$ about the marked ports are isomorphic, with orientations and port roles preserved. [Placement and cycle counts](../experiments/undisturbed.py)
 
 <!-- page break -->
 
@@ -1273,7 +1275,7 @@ Induction gives acceptance of every $I_n$. Either sign would make $K$ reject eve
 
 ## 16. The order of the two proofs
 
-Fix a provably total decider $A$. For each polynomially clocked candidate $M_i$, search successive inputs for an error against $A$. At tick $n\ge1$ write $+n$ if the first $n$ steps of the search have found no error, and $-n$ otherwise. Every tape leaves $[-r,r]$ at tick $r+1$ for integer $r\ge0$. Its signed end is positive exactly when $M_i$ decides $L(A)$. This is the program-number construction of *Which Way Is Out?* [Landfall, pp. 85–86](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf#page=85)
+Fix a provably total decider $A$. Run through all polynomially clocked machines on strings. For each candidate $M_i$, search successive inputs for an error against $A$. At tick $n\ge1$ write $+n$ if the first $n$ steps of the search have found no error, and $-n$ otherwise. Every tape leaves $[-r,r]$ at tick $r+1$ for integer $r\ge0$. Its signed end is positive exactly when $M_i$ decides $L(A)$. This is the program-number construction of *Which Way Is Out?* [Landfall, pp. 85–86](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf#page=85)
 
 Let $D(A)$ assert that a total computable function of $i$ names its signed end. Then
 $$
@@ -1292,7 +1294,7 @@ T+\neg\sigma &\ \vdash\ \forall t\,[P_-(t)\ \longrightarrow\ \exists u<t\;P_+(u)
 $$
 The first line excludes a first positive proof under $\sigma$ and gives $T\vdash\sigma\to\theta$. By §7 it would rule out a $T$-proof of equality. The second gives $T\vdash\neg\sigma\to\neg\theta$ and would rule out a $T$-proof of separation.
 
-The enumerator checks complete proofs. Its receiver waits for the first sign and retains it in one of two absorbing states. For a provably total strictly increasing $h$, emitting at $h(t)$ and leaving the other ticks silent preserves (25), since $u<t$ exactly when $h(u)<h(t)$. The test words $(+,-)$ and $(-,+)$ give opposite answers. Equivalently run two machines, each halting exactly when its own sign comes first. Equation (25) asks for nonhalting of the positive machine in $T+\sigma$ and of the negative machine in $T+\neg\sigma$. Reordering independent lines can preserve a derivation's conclusion while changing its code. The stage at which the fixed enumerator emits the proof enters (25).
+The enumerator checks complete proofs. Its receiver waits for the first sign and retains it in one of two absorbing states. If $T$ proves $h$ total and strictly increasing, relabelling stage $t$ as $h(t)$ preserves (25), since $u<t$ exactly when $h(u)<h(t)$. This changes the labels. It need not be possible to make the enumerator emit at those machine steps. Equivalently run two machines, each halting exactly when its own sign comes first. Equation (25) asks for nonhalting of the positive machine in $T+\sigma$ and of the negative machine in $T+\neg\sigma$. Reordering independent lines can preserve a derivation's conclusion while changing its code. The stage at which the fixed enumerator emits the proof enters (25).
 
 Given a positive proof at stage $t$, replay the trace through $t$. If a negative proof occurred earlier, take it. Otherwise the trace certifies $E_+$. Append the derivation of $E_+\to\neg\theta$ from §7 to obtain a negative proof. Interchanging the signs gives the other construction. In each case an opposite proof can be produced. Equation (25) requires its occurrence before $t$ in the fixed enumeration.
 
@@ -1518,11 +1520,13 @@ Fix $k$. Start at $M_0$, retain a perfect matching after each move, and change a
 
 Start at $K_4$, with its three perfect matchings as edge colours. In the current base choose a spanning tree. Orient the edges outside the tree and give them distinct coordinate vectors in $\mathbb F_3^r$, one for each of the $r$ edges. A reverse traversal subtracts its vector and a tree edge adds zero. Lift a vertex $v$ to $(v,z)$ for each vector $z$. Lift an edge by adding its vector to $z$. The result is a finite simple cubic cover. Tree paths leave $z$ fixed, and a circuit using one edge outside the tree changes just its coordinate. Hence the cover is connected. Pull the three edge colours back along the projection.
 
-Choose a nontree edge of a simple base cycle. Its coordinate in the sum around the cycle is $1$ or $-1$, so the sum has order three. The lift closes after three laps and is a simple cycle of triple the length. In particular an odd cycle survives at each step. If the old girth is $g$, a cycle of length at most $g$ in the cover would project to a closed walk without backtracking. Such a walk contains a simple cycle, and at length at most $g$ it must itself be a simple $g$-cycle. Its nonzero vector prevents it from closing after one lap. The girth therefore strictly increases. The first cover of $K_4$ has 108 vertices and girth nine. Iteration gives a base with $2g>k$. Equation (27) precludes a first change from $M_0$, while the lifted edge colouring gives the required colouring of $Y(B)$.
+Choose a nontree edge of a simple base cycle. Its coordinate in the sum around the cycle is $1$ or $-1$, so the sum has order three. The lift closes after three laps and is a simple cycle of triple the length. In particular an odd cycle survives at each step. If the old girth is $g$, a cycle of length at most $g$ in the cover would project to a closed walk without backtracking. Such a walk contains a simple cycle, and at length at most $g$ it must itself be a simple $g$-cycle. Its nonzero vector prevents it from closing after one lap. The girth therefore strictly increases. Iteration gives a base with $2g>k$. Equation (27) precludes a first change from $M_0$, while the lifted edge colouring gives the required colouring of $Y(B)$.
+
+The first cover of $K_4$ has $4\cdot3^3=108$ vertices and girth nine. A triangle lifts to length nine. In a shorter cycle's projection each chord has net traversal divisible by three, hence so does every tree edge by conservation across its cut. A nonzero flow contains a directed cycle and costs at least nine steps. Zero flow uses at most four edges. The support has minimum degree two, so it is a simple cycle. Without backtracking the two directions cannot balance.
 
 The least order of a cubic graph of girth nine is 58, the $g=9$ term in the sequence of cubic cage orders. By (27), the term at $g$ is the least number of vertices in a cubic base whose smallest nonzero move from $M_0$ changes $2g$ edges. [OEIS A000066](https://oeis.org/A000066)
 
-All eighteen graphs attaining the minimum at girth nine have a Hamilton cycle. Alternating two colours on that cycle and using the third on its complement gives a three-edge-colouring, and (27) gives a least first change of eighteen edges. Every seven-edge path in each base extends to a Hamilton cycle. For eight-edge paths this holds for precisely $G_3$ and $G_{14}$ in the catalogue. [Brinkmann, McKay and Saager, appendix](https://users.cecs.anu.edu.au/~bdm/papers/ninecage.pdf#page=8)
+All eighteen graphs attaining the minimum at girth nine have a Hamilton cycle. Alternating two colours on that cycle and using the third on its complement gives a three-edge-colouring, and (27) gives a least first change of eighteen edges. [Brinkmann, McKay and Saager, appendix](https://users.cecs.anu.edu.au/~bdm/papers/ninecage.pdf#page=8)
 
 The first change does have a logarithmic upper bound. Put $m=|V(B)|$ and $r=\lfloor(g-1)/2\rfloor$. The paths of length at most $r$ from one vertex without backtracking reach $1+3(2^r-1)$ distinct vertices, since a collision would give a cycle of length at most $2r$. Hence $2g\le4\log_2((m+2)/3)+4$. Breadth-first searches find a shortest cycle $C$ in polynomial time. Passing to $M_C$ reduces $o(M)$ by at least $g-1$.
 
@@ -1590,7 +1594,7 @@ Indeed, a first-positive trace through stage $t$ supplies an $F$-proof of $E_+$.
 
 Conversely, given a refutation $\pi$ of $F+\theta$, discharge $\theta$ to get an $F$-proof of $\neg\theta$. Regard it as a $T$-proof and run the enumeration up to its emission, stopping at the first sign. A negative first sign would give an $F$-proof of $\theta$ as well, contrary to $\operatorname{Con}(F)$. The first sign is therefore positive and occurs strictly before this particular negative proof. Interchanging signs gives the second line of (30), using classical double negation.
 
-Thus $\pi$ can be replaced by $\pi_t$. Both give the same first-positive stage, and replay through $t$ recovers the positive proof emitted there. Any procedure required to work for every refutation must work for $\pi_t$. Conversely a procedure on these particular refutations suffices, since the passage from $\pi$ to $\pi_t$ is provably terminating in $T$ on the stated inputs.
+Thus $\pi$ can be replaced by $\pi_t$. Both give the same first-positive stage, and replay through $t$ recovers the positive proof emitted there. Any procedure required to work for every refutation must work for $\pi_t$. Conversely, when the answer depends only on $w$, a procedure on these particular refutations suffices, since the passage from $\pi$ to $\pi_t$ is provably terminating in $T$ on the stated inputs.
 
 Let $w$ range over the polynomially clocked search programs for SAT. Put $V(\varphi,a)=1$ when $a$ satisfies the CNF formula $\varphi$, and $v_w(\varphi)=V(\varphi,w(\varphi))$, with zero for a timeout or malformed answer. SAT self-reduction gives $\neg\sigma$ precisely when every $w$ misses some satisfiable $\varphi$. By (30) the first obligation of (25) asks for a proof in $T$ that from $\pi$ and $w$ one can find $\varphi,a$ with
 $$
@@ -1602,7 +1606,7 @@ Exhaustive search already gives one procedure. Its termination on every such pai
 
 ## 22a. Two proofs of the same sentence
 
-Put $R=F+\theta$. Read an invalid program code as an immediate failure. For a clocked searcher $w$ let $M(w,l)$ say that $w$ misses some satisfiable formula of bit length at most $l$. Put $M(w)=\exists l\,M(w,l)$. For $J=F,R$ write $P_J(w,l)$ for the existence of a $J$-proof of $A_w$ of bit length at most $l$. Both bounded tests are finite. Use ordinary explicit proofs, with the same rules in the two theories. Their lengths have no part in the order fixed in §7.
+Put $R=F+\theta$. Read an invalid program code as an immediate failure. For a clocked searcher $w$ let $M(w,l)$ say that $w$ misses some satisfiable formula of bit length at most $l$. Put $M(w)=\exists l\,M(w,l)$. For $J=F,R$ write $P_J(w,l)$ for the existence of a $J$-proof of $A_w$ of bit length at most $l$. Use explicit proofs with the same rules. Take $F$ strong enough to prove monotonicity of $M(w,l)$ in $l$. In $T$ we can uniformly produce the $F$-proofs certifying either outcome of each bounded test on numerals.
 
 By the diagonal lemma with a parameter choose $A_w$ so that $F$ proves
 $$
@@ -1630,7 +1634,7 @@ $$
  \tag{30a}
 $$
 
-The set of indices $w$ for which $F$ proves $A_w$ is all of $\mathbb N$ under separation. Under $\sigma$ it is creative. Indeed fix a correct solver $u$. Given an index for any computably enumerable subset of the complement, construct by §8a a solver which watches that enumeration for its own code for $|\varphi|$ steps. It runs $u$ on $\varphi$ unless it sees its code, when it gives no answer. Appearance would make it miss all sufficiently long satisfiable formulas, contrary to the choice of the subset. Thus it is correct and absent from the list. This gives the required productive function.
+The set of indices $w$ for which $F$ proves $A_w$ is all of $\mathbb N$ under separation. Under $\sigma$ it is creative. Indeed fix a correct solver $u$. Given an index for any computably enumerable subset of the complement, construct by §8a a solver which watches that enumeration for its own clocked code for $|\varphi|$ steps. Specialize the same template inside and out, computing the exponent from the parameter length and the clock of $u$ to cover setup even on short inputs. It runs $u$ on $\varphi$ unless it sees its code, when it gives no answer. Appearance would make it miss all sufficiently long satisfiable formulas, contrary to the choice of the subset. Thus it is correct and absent from the list. This gives the required productive function.
 
 <!-- page break -->
 
@@ -1847,7 +1851,7 @@ $$
 $$
 Both minima range over contradiction proofs. The condition $i<q$ has a certificate. It is a contradiction proof $p$ with $m(p)<m(u)$ for every contradiction proof $u\le i$. When $i<q$ take $p=q$. When $i\ge q$ take $u=q$ to exclude every certificate.
 
-Change $K$ only on a negative first sign at step $t$. For each $i<q$ take the least certificate $p$ and on one graph $G_{i,p,t}$ return the complement of $P_i$ on that graph. Use the encoding of §7 with a uniquely decodable triple and unary padding to length at least $t$. On a given input the program checks the triple, the first sign and minimality of the certificate by bounded searches. Elsewhere it agrees with $K$. Under $E_-$ there are at most $q$ changes and $k_{K'}\ge q$. Thus $T\vdash D_{K'}\leftrightarrow\theta$. For $K$ itself, from any contradiction proof obtain the first sign and tabulate the answers below its stage, rejecting thereafter. The index of this decider gives $b_0$ on that proof. Return zero on invalid proofs.
+Change $K$ only on a negative first sign at step $t$. For each $i<q$ take the least certificate $p$ and on one graph $G_{i,p,t}$ return the complement of $P_i$ on that graph. Use the encoding of §7 with a uniquely decodable triple and unary padding to length at least $t$. On a given input the program checks the triple, the first sign and minimality of the certificate by bounded searches. Elsewhere it agrees with $K$. Under $E_-$ there are at most $q$ changes and $k_{K'}\ge q$. Thus $T\vdash D_{K'}\leftrightarrow\theta$. For $K$ itself, from any contradiction proof obtain the first sign and tabulate the answers below its stage, rejecting thereafter. This decides $L(K)$ under $E_-$. Its index gives $b_0$ on that proof. Return zero on invalid proofs.
 
 Take a countable $M\models S+E_-$ by (11b). Its $j$ exceeds every standard index by reflection for fixed fragments. In $M$ the fragment $U$ of indices below $j$ is finite and consistent. It contains a fixed arithmetic base sufficient for Gödel's second theorem. Apply this theorem and completeness inside $M$ to obtain a model of $U+\neg\operatorname{Con}(U)$, using the numeral for $j$ in the proof predicate. Viewed externally this model $N$ satisfies every standard axiom of $T$. The numeral map embeds the integers of $M$ as an initial segment of those of $N$, since in $M$ the predecessors of each numeral are precisely the earlier numerals.
 
@@ -1966,7 +1970,7 @@ Indeed any such enumeration must choose a first sign in $S$. The two possible ch
 
 Conversely copy the list of §7. At the first proof of either sign hold the emissions through the first opposite proof. Wait also for a contradiction proof in $T$ and a decision by $T_i$. By (11a) and (30k) all three waits end. Put the negative proof first if $T_i$ proves $\sigma$, the positive first otherwise. Interchange just the two end proofs if necessary, release the block and resume copying. Reflection gives the required choice. Under $C$ the receiver uses $L_p$ throughout.
 
-Now let the receiver read the sentence $\theta_f$ of its own enumeration $f$ as in §16a. We first require a proof in $T$ that $f$ eventually emits each $T$-proof. The additional necessary and sufficient condition is
+Now let the receiver read the sentence $\theta_f$ of its own enumeration $f$ as in §16a. Require first that $T$ prove $f$ emits only checked $T$-proofs and eventually emits each of them. The additional necessary and sufficient condition is
 $$
                    T\vdash\quad(\Box\sigma\lor\Box\neg\sigma)\to\neg C .
 \tag{30l}
@@ -2269,7 +2273,7 @@ For ordinary SAT we do not know whether (30s) implies (30u). The proof $\pi$ may
 
 ## 22s. How many candidates survive?
 
-Jeong Dongwoo (personal communication) suggested leaving the proof enumeration fixed and shifting the SAT search horizon instead. Enumerate polynomially clocked SAT deciders by code as in §5, with invalid codes rejecting. Let $C(b,n)$ count the indices $i<b$ correct on every string through bit length $n$. Test in the order of §22l, using exhaustive search for the correct answers. Zero is permanent. A positive count can stay unchanged for a long time and then fall.
+Jeong Dongwoo (personal communication) suggested leaving the proof enumeration fixed and shifting the SAT search horizon instead. Enumerate polynomially clocked SAT deciders with the clocks of §5, testing SAT syntax in place of graph syntax. Invalid codes reject. Let $C(b,n)$ count the indices $i<b$ correct on every string through bit length $n$. Test in the order of §22l, using exhaustive search for the correct answers. Zero is permanent. A positive count can stay unchanged for a long time and then fall.
 
 In $T$ we have
 $$
@@ -2463,7 +2467,7 @@ Let $u_j$ wait until all members of some realized record of rank at least $j$ ha
 
 Now let a machine with parameter $a$ search $S$-proofs in code order for the first equivalence of this form with sentence code $a$ on the left. Run the indicated $u_j$ in order, advancing and signalling once at each halt. By the diagonal lemma take $D$ saying that the machine at its code issues an **even** number of signals. A standard first proof would let $S$ verify that choice of list. It would then prove both $D\leftrightarrow O$ and $D\leftrightarrow\neg O$. Thus there is no such proof.
 
-Consequently the alternating chain exists. Arrange the arithmetic initial segments by §22e. Old signals persist, and each change in parity requires a new signal. With at most $m$ signals for $m$ changes there is exactly one at each step. Its time exceeds every integer of the preceding model, since every earlier simulation was already complete there.
+Consequently the alternating chain exists. Arrange the arithmetic initial segments by §22e. Old signals persist, and each change in parity requires a new signal. With at most $m$ signals for $m$ changes there is exactly one at each step. Its time exceeds every integer of the preceding model, since the bounded simulation through each old time is absolute between the two arithmetics.
 
 <!-- page break -->
 
@@ -2526,7 +2530,7 @@ $$
 $$
 proved in $T$. Every legal reply is at least this first missed length. When $a(z)$ works, $r(a(z))$ is undefined and there is no demand on $b$.
 
-Fable gives a test for two steps in a single countable $N\models B_G$. With $k_0$ its least working exponent, require
+Fable gives an existence test. A two-step chain exists exactly when some countable $N\models B_G$ with least working exponent $k_0$ satisfies
 $$
         f(z_*)<k_0,\qquad h\bigl(z_*,r(f(z_*))\bigr)<k_0
 $$
@@ -2608,7 +2612,7 @@ One can also test the longer computation. Choose a tableau encoding with a recov
 
 For each CNF formula $\varphi$ write a machine $N_\varphi$ that ignores its input, writes the literal string $\varphi$, guesses an assignment and accepts if the assignment satisfies it. Use a fixed template for the transition table, with a designated block for the literal and a final block of $j$ unreachable states. From the labelled matching for this code one can recover $\varphi,j$ and check the template by re-encoding them. The code has length at least $|\varphi|$. A single exponent $e_0$ covers every branch for every $\varphi,j$. Denote the resulting matching by $X(\varphi,j)$ and the polynomial-time recognizable set of these matchings by $S$.
 
-Every member of $S$ is three-colourable. Once a positive sign has been seen, $K(X(\varphi,j))=1$ exactly when $\varphi$ is unsatisfiable. Construct two clocked programs $D_w^0,D_w^1$. Outside $S$ they return their respective superscripts. On $X(\varphi,j)$ both run the bounded scan. They return one before either sign, zero after a negative sign, and $1-v_w(\varphi)$ after a positive sign. In particular $w$ receives the original formula on every choice of padding.
+Every member of $S$ is three-colourable. Once a positive sign has been seen, $K(X(\varphi,j))=1$ exactly when $\varphi$ is unsatisfiable. Construct two clocked programs $D_w^0,D_w^1$. Both reject malformed strings. On valid graphs outside $S$ they return their respective superscripts. On $X(\varphi,j)$ both run the bounded scan. They return one before either sign, zero after a negative sign, and $1-v_w(\varphi)$ after a positive sign. In particular $w$ receives the original formula on every choice of padding.
 
 Write $\operatorname{Err}(D,x)$ for $D(x)\ne K(x)$. In $T$, for each $w$,
 $$
@@ -2642,7 +2646,7 @@ $$
 \tag{32a}
 $$
 
-Start a machine on blank input at clock $k=0$. Try formulas in the order of §22l. For each $\varphi$ run the clock, check the answer and mark one instruction with the current $(k,\varphi,v_k(\varphi))$, where $v_k$ is the verified bit. **Only then** try all assignments. On a miss advance to $k+1$ and restart the list. Otherwise continue at $k$. Count every instruction from one.
+Start a machine on blank input at clock $k=0$. Try formulas in the order of §22l. For each $\varphi$ run the clock, check the answer and enter a marked control state for one instruction with the current $(k,\varphi,v_k(\varphi))$, where $v_k$ is the verified bit. **Only then** try all assignments. On a miss advance to $k+1$ and restart the list. Otherwise continue at $k$. Count every instruction from one.
 
 On $X(\varphi,j)$ run the proof scan of §7. If the first sign is positive at $t<j$, replay $j-t$ instructions of the blank-input machine. If the last instruction is marked with this very $\varphi$, both programs return $1-v_k(\varphi)$ from the mark. On every other valid graph they return opposite bits. Both reject malformed strings. The explicit table has $j$ unreachable states, so replay costs polynomial time in the graph length.
 
@@ -2662,13 +2666,13 @@ Thus infinitude of common errors can express any $\Pi^0_2$ sentence on this one 
 
 There is a sufficient condition on the use of a candidate program in a refutation. Fix $\pi,w$ as in §22. On $S$ use the common rule of §24. Outside $S$ start with zero and permit any finite table of changes. Each resulting program is polynomial-time, with its own clock. Suppose a deterministic procedure $Q$ consults such a program only by giving it a graph and receiving one bit. Suppose $T$ proves that $Q$ returns a genuine $K$-error for every such finite table.
 
-**Proposition.** If a number $q=q(\pi,w)$ bounds the number of *distinct* graphs outside $S$ queried on every such run, one can obtain a satisfiable formula missed by $w$. Queries on $S$, repeated queries, graph lengths and elapsed time require no bounds.
+**Proposition (in $T$).** If a number $q=q(\pi,w)$ bounds the number of *distinct* graphs outside $S$ queried on every such run, one can obtain a satisfiable formula missed by $w$. Queries on $S$, repeated queries, graph lengths and elapsed time require no bounds.
 
 **Proof.** Run $Q$ with the following computable reply function $O$. On $S$ give the common answer. Outside $S$ compute $K$ itself. If this run asks for $q+1$ distinct graphs outside $S$, keep their $K$-bits in a finite table. With this table $Q$ follows the same steps through the last of those queries, contrary to the bound. Thus the whole run visits at most $q$ graphs outside $S$.
 
-Keep the answers at those graphs in a table. On every query the resulting polynomial-time program agrees with $O$. Determinism gives the same run, which therefore halts. Let $x$ be its reported error. If $x$ is outside $S$, also give the table the value $K(x)$, whether or not $Q$ asked for it. This preserves every reply and makes the reported answer correct at $x$, contrary to the guarantee on $Q$. Hence $x$ lies in $S$. Decode its literal formula and search for a satisfying assignment as in (32).
+Take a prefix attaining the largest distinct count, even if the run is infinite. Keep its answers outside $S$ in a table. On every query the resulting polynomial-time program agrees with $O$. Determinism gives the same run, which therefore halts. Let $x$ be its reported error. If $x$ is outside $S$, also give the table the value $K(x)$, whether or not $Q$ asked for it. This preserves every reply and makes the reported answer correct at $x$, contrary to the guarantee on $Q$. Hence $x$ lies in $S$. Decode its literal formula and search for a satisfying assignment as in (32).
 
-The proof gives an extraction algorithm. Run $Q$ against $O$ and decode its answer. The finite tables establish termination and correctness in $T$. The algorithm need not know $q$. For the same reason it suffices to prove that this run cannot visit infinitely many distinct graphs outside $S$.
+The proof gives an extraction algorithm. Run $Q$ against $O$ and decode its answer. For a uniform conclusion $T$ must prove the existence of such a bound for every valid $(\pi,w)$. The algorithm need not know $q$. For the same reason it suffices to prove that this run cannot visit infinitely many distinct graphs outside $S$.
 
 The distinction from a finite derivation is explicit. Given the *code* of a candidate one can manufacture its own matching, with an exponent different from $e_0$, and return it without asking for a single bit. Two programs giving the same replies can have different codes and hence receive different matchings. For an example using bits alone, enumerate the graphs outside $S$, consulting the candidate until it disagrees with $K$. By §24 this terminates for every finite table. Any proposed finite prefix of the search can be answered correctly by a table, and the run with $O$ continues indefinitely. Thus termination on each finite table gives no uniform bound on these queries.
 
@@ -2728,7 +2732,7 @@ Conversely suppose $g$ is a total computable upper bound. Fix an arbitrary searc
 
 Write a program $p$ which on input $u$ computes $g(|d(w,u)|)$, then waits more than that many steps and halts. Put $d=d(w,p)$ and $b=g(|d|)$. The run $p(p)$ halts strictly after step $b$. Hence $d$ and $w$ give the same answer on every formula of length at most $b$. On all sufficiently long formulas $d$ gives no assignment, and satisfiable formulas have unbounded length. Thus $b(d)<\infty$. The upper bound gives $b(d)\le b$. Searching the formulas through length $b$ and checking assignments now produces a satisfiable formula that $w$ misses. This works for every $w$, proving separation. Under equality, take $w$ to be a correct solver in the same compiler. Then $b(d(w,u))$ is finite exactly when $u(u)$ halts, and is at least the halting time in that case.
 
-From a refutation $\pi$ one already gets a short $K$-error. For a clocked candidate of code length $m$, pad its table with $t$ unreachable states, retaining its clock. Its own matching then has length at least $t$ and at most a fixed polynomial in $m+t$. By (30) its answer there is wrong. On the SAT side take a fixed program that on inputs of length $h$ waits $2^h$ steps and then searches all assignments. A binary clock exponent $C2^k$ with $C$ fixed sufficiently large lets it finish on all inputs of length at most $2^k$. On sufficiently long inputs it times out during the wait. This gives codes of length $O(k)$ with finite first misses longer than $2^k$. Thus polynomial rescaling of the diagonal length bound is insufficient even for fixed $t$.
+From a refutation $\pi$ recover the first positive stage $t$ by §22. This gives a short $K$-error. For a clocked candidate of code length $m$, pad its table with $t$ unreachable states, retaining its clock. Its own matching then has length at least $t$ and at most a fixed polynomial in $m+t$. By (30) its answer there is wrong. On the SAT side take a fixed program that on inputs of length $h$ waits $2^h$ steps and then searches all assignments. A binary clock exponent $C2^k$ with $C$ fixed sufficiently large lets it finish on all inputs of length at most $2^k$. On sufficiently long inputs it times out during the wait. This gives codes of length $O(k)$ with finite first misses longer than $2^k$. Thus polynomial rescaling of the diagonal length bound is insufficient even for fixed $t$.
 
 A computable upper bound certified by $\pi$ for the *finite first SAT misses* would suffice for the first line of (25). For a given $w$ the extraction uses its value at the single length $|d(w,p)|$. Obtaining that bound from $\pi$ is open.
 
@@ -2745,7 +2749,7 @@ $$
 $$
 At a simple finite root $t$ take $s=P'(t)$, where $P(T)$ is the left side at $U=1$. Then $x=1/s$, $y=t-s$, and $q$ determines $z$. A multiple finite root has no such preimage. The root $[1:0]$ occurs exactly when $q=0$ and is then simple. Its preimage is $(0,p,r-4p^2)$. Thus over reports with three distinct projective roots there are exactly three local inverses.
 
-At $p=q=0$ the two finite roots give $(-1/(2t),3t,26t^2)$ above $r=-t^2$. The third point is $(0,0,r)$. At $r=-1$ the same report velocity $(1,0,0)$ gives the three source velocities $(-1/4,-3/2,-26)$, $(1/4,3/2,-26)$ and $(0,0,1)$. The initial sheet matters even to the velocity.
+At $p=q=0$ and $t\ne0$ the two finite roots give $(-1/(2t),3t,26t^2)$ above $r=-t^2$. The third point is $(0,0,r)$. At $r=-1$ the same report velocity $(1,0,0)$ gives the three source velocities $(-1/4,-3/2,-26)$, $(1/4,3/2,-26)$ and $(0,0,1)$. The initial sheet matters even to the velocity.
 
 At $(r,p,q)=(-1,0,0)$ put the jack of spades at $-1$, the jack of clubs at $1$ and the queen at infinity. For the penny loop keep $p=q=0$ and take $r=-e^{2\pi i v}$, $0\le v\le1$. The roots $\pm e^{\pi i v}$ exchange places while infinity stays fixed.
 
@@ -2994,7 +2998,7 @@ There is one peculiarity about this universe. The gambler can compute what the s
 
 *The universe is a nonstandard model of ZFC. The programs have standard codes. The readings are computable from $t$ and the tick number. Times, computations, coin tosses and probabilities are reckoned inside the model.*
 
-The gambler produces a fair coin.
+The gambler produces a fair coin. He may take as many tosses as he likes, finitely many, before the proprietor starts the clock.
 
 “I should like to be here for the last payment,” he says, “and then get up.”
 
@@ -3053,7 +3057,7 @@ Allow the two inputs independent relative errors of magnitude at most $\eta$. Wi
 $$
                    \eta\,\frac{S+Q}{S-Q}=\eta\,[2(t-m)+1].
 $$
-The factor exceeds every standard integer. Otherwise we could put $t-m$ in the program and subtract it from $t$. Yet the proprietor's two errors cancel exactly. No rounding has occurred. [Ticket counts](../experiments/turnpike.py#L2059)
+The factor exceeds every standard integer. Otherwise we could put $t-m$ in the program and subtract it from $t$. Yet the proprietor's two errors cancel exactly. No rounding has occurred. [Ticket counts](../experiments/turnpike.py#L2059) · [All sizes](../formal/Communication.lean#L2262)
 
 Could he do better? For **any** standard rule, let $Q$ be his risk and $p>0$ a rational lower bound on his chance of winning computable from $t$. Then $Q>np$ for every positive standard integer $n$. Otherwise some standard $i\le n+1$ has $(i-1)p\le Q<ip$. Simulate all strings of $s$ tosses for $s$ steps, at most one toss per step. Increase $s$ until the fraction of departures seen exceeds $1-ip$. It will, since $1-Q>1-ip$. Early departures account for at most $1-Q-p\le1-ip$. Print the latest departure tick seen. It can't be early.
 
@@ -3091,9 +3095,9 @@ On input $(t,j)$ check the trace, returning zero if invalid. Otherwise wait for 
 
 Conversely, given the deadlines $b(t,j)$, run the count until $s\ge b(t,q(s))$. The current clock must work, since otherwise it would already have paid. Toss $q(s)$ times and halt just on all tails. If every clock fails the tosses never start. This gives $a=Q$.
 
-Each factor of two counts one clock. Replace $Q/2$ by $2^{-r-1}Q$ for fixed standard $r\ge0$. The same test with $a_s>2^{-q(s)-r-1}$ now gives $q(s)\le k_0\le q(s)+r$. This is [equivalent to losing at most $r$ old working clocks in any one arithmetic end-extension](../notes/half-the-risk.md#how-many-clocks-can-an-extension-lose).
+[Each factor of two](../formal/Communication.lean#L2290) counts one clock. Replace $Q/2$ by $2^{-r-1}Q$ for fixed standard $r\ge0$. The same test with $a_s>2^{-q(s)-r-1}$ now gives $q(s)\le k_0\le q(s)+r$. This is [equivalent to losing at most $r$ old working clocks in any one arithmetic end-extension](../notes/half-the-risk.md#how-many-clocks-can-an-extension-lose).
 
-Why strictly more than half? In an [artificial nested test](../notes/half-the-risk.md#why-strictly-more-than-half) the house pays one dollar for certain and a second only on finding a proof that can come later than every $T$-provably total bound on $t$. There is no deadline for the second dollar. Yet $Q$ is either $1/2$ or $1/4$. Halting on two tails gives $Q/2\le a\le Q$ in both cases.
+Why strictly more than half? Assume $T$ consistent. In an [artificial nested test](../notes/half-the-risk.md#why-strictly-more-than-half) the house pays one dollar for certain and a second only on finding a proof that can come later than every $T$-provably total bound on $t$. There is no deadline for the second dollar. Yet $Q$ is either $1/2$ or $1/4$. Halting on two tails gives $Q/2\le a\le Q$ in both cases.
 
 Buy the proprietor a hundred copies of the first table. Each gives him $2^{-q(s)}\downarrow Q$. He needs one that counts from below. Whether he can have it for the fixed SAT search remains open.
 
@@ -3224,7 +3228,7 @@ Without the obligation to give a receipt whenever one exists we could reproduce 
 
 Return to the finite exhibition. We can put a price on handing over the picture. Count **bits**, with the same coding and rules in $F$ and $G=F+\theta$. This leaves the order of emission in §7 alone. Write $P_U(k,L)$ for a $U$-proof through length $L$ of the specified $k$th sentence $Z_k$.
 
-**Proposition (Fable).** Take any family for which $T$ verifies the construction of the instances and the recovery of their indices from the conclusions, with
+**Proposition (Fable).** Take any family for which $T$ verifies construction of instances and a total parser returning the index or “none” on every conclusion, with
 $$
  T\vdash\quad \Box_F Z_{\dot k}\leftrightarrow\neg W(k),\qquad
            \Box_G Z_{\dot k}\leftrightarrow\neg W(k)\lor E_+ .
@@ -3244,7 +3248,7 @@ $$
 $$
 Given (39d.3), take
 $$
-              S(k)=\exists L\,[P_G(k,L)\land\neg P_F(k,H(L))].
+              S(k)=\exists L,y\,[P_G(k,L)\land H(L)\downarrow=y\land\neg P_F(k,y)].
 $$
 Conversely list the $k$ with $P_G(k,L)$. For each, race an $F$-proof against a witness for $S(k)$. Exactly one comes. Return the greatest proof length found or zero. The displayed implications and the two index sets prove termination and correctness in $T$.
 
@@ -3281,7 +3285,7 @@ $$
  \end{aligned}
  \tag{39d.4}
 $$
-Keep the binary numeral for $n$ visible. Work in $T$. As in §22a, $P(l)$ gives $M(k,l)$, and $Q(l)$ gives $M(k,l)$ or a refutation of $G_s$. If $P(l)$ holds and $D(l)$ fails, $F$ can certify both facts. With its proof of $Y^s_{k,n}$ it proves $\alpha_s$. Thus $E_s$ holds and $\alpha_s$ is true. This proves both requirements in $T$, using (30) and §7 also for the refutation case.
+Write the final line in full, using a numeral formed by doubling and adding each successive bit of $n$. Thus $F$ proves the proof length at least the bit count. Work in $T$. As in §22a, $P(l)$ gives $M(k,l)$, and $Q(l)$ gives $M(k,l)$ or a refutation of $G_s$. If $P(l)$ holds and $D(l)$ fails, $F$ can certify both facts. With its proof of $Y^s_{k,n}$ it proves $\alpha_s$. Thus $E_s$ holds and $\alpha_s$ is true. This proves both requirements in $T$, using (30) and §7 also for the refutation case.
 
 Suppose there is a miss through $b$. We have a $G_s$-proof. Either one occurs below $b$, or $G_s$ certifies the absence of both sorts of proof below $b$ and uses the miss thereafter. Its axiom discharges the second requirement.
 
@@ -3320,7 +3324,11 @@ There remain finitely many instances. Section 31d.8 gives an $F$-proof of each. 
 
 Specializing that one proof costs at most a polynomial in its length and $\log_2(n+2)$ with the explicit coding of §22b. Eventually the resulting length is at most $n$. [Proof comparisons given the certification and coding rules](../formal/Communication.lean#L1251)
 
-Take clock zero. One step will not write an arbitrarily long assignment. Every instance in **both** columns has an $F$-proof. Now read the same $F$-proofs again, admitting an instance only if the proof fits its own allowance. The first admission tells us which sign came first in §7. At most one column can ever answer. Under consistency the unrestricted reader gets every answer and the other goes on looking forever.
+Take clock zero. One step cannot write an arbitrarily long assignment. Thus $T$ proves every instance in both columns has an $F$-proof. [What does the reader actually see?](../formal/Communication.lean#L2399)
+
+Assume $T$ consistent. For standard $n$, take the shortest $G_s$-proof, of length $a$, supplied by the miss. An $F$-proof exists [exactly when](../formal/Communication.lean#L2421) the estimate finishes on every input through $n+a$. Then §31d.8 constructs one. Otherwise $D(c)$ fails at every length $c$. An actual proof of length $c$ would let $F$ certify $P(c)$ and $\neg D(c)$, hence prove $\alpha_s$, contrary to §7. One hung calculation costs both columns their entire tails.
+
+Now test both columns at $n=0,1,\ldots$ in turn. Admit only proofs fitting their own allowances. The same argument excludes every standard admission, since $D(n)$ always fails. In $T$ a first admission would tell us which sign came first.
 
 Can somebody tell the second reader when to go home? Suppose $T$ proves that after a certain machine signals, no further admission will occur. Assume $T$ consistent. If the signal ever came, $T$ could certify that finite run. By the last line of (39d.5) either sign would give arbitrarily late admissions. Hence $T$ would prove that neither sign comes, contradicting (11a) and the second incompleteness theorem. No such machine actually signals.
 
@@ -3341,7 +3349,7 @@ $$
                 \neg E_-\quad\Longrightarrow\quad
                 c_n>h_V(n+a_n)\ge g(a_n).
 $$
-Assume $T$ consistent. For each estimate whose totality $V$ proves, this one family beats it from some point on. Yet $T$ proves a bound for this family. On input $L$ list the conclusions of the indicated form proved in $G_s$ through $L$ bits. Find one $F$-proof apiece and return the greatest length found or zero. The one miss guarantees termination. We have spent all this effort without asking the SAT search to make a second mistake.
+In $T$, under consistency, this one family eventually beats every estimate whose totality $V$ proves, each from its own threshold. Yet $T$ proves a bound for the family unconditionally. On input $L$ list the conclusions of the indicated form proved in $G_s$ through $L$ bits. Find one $F$-proof apiece and return the greatest length found or zero. The one miss suffices in $T$. For the unrestricted reader on standard inputs §31d.9 gives the exact price. Under consistency he finds a proof for every $n$ if and only if every program certified by $V$ really is total.
 
 Now let the clock vary. At $(k,n)$ read just the two bits $U_+(k,n),U_-(k,n)$ of §31d.9. The proof order of §7 is unchanged. We have identified its first sign and made no claim to have read it sooner. Put $B_s(k)=\exists n\,U_s(k,n)$. By (39d.5) the two obligations of (25) become, respectively,
 $$
@@ -3398,7 +3406,7 @@ Insist that the complete machine be autonomous and reversible. Suppose there are
 
 Every home state needs a different successor away from home. Only the first visit of this excursion can be such a successor. Every later visit has an immediate predecessor away from home and cannot have a second predecessor. No state on the excursion repeats, since reversing to the departure would give an earlier return. Reserve the other $h-1$ successors and we have at most $2m-(h-1)$ visits.
 
-For equality write a single cycle. After the first home state alternate $1,2$ for $2m-h+1$ places, starting with $1$. There are enough states of each kind. Follow each of the other $h-1$ home states by one of the unused away states. Close the cycle. [Upper bound](../formal/Communication.lean#L1191) · [All permutations through nine states](../experiments/turnpike.py#L2097)
+For equality write a single cycle. After the first home state alternate $1,2$ for $2m-h+1$ places, starting with $1$. There are enough states of each kind. Follow each of the other $h-1$ home states by one of the unused away states. Close the cycle. [Upper bound](../formal/Communication.lean#L1191) · [Attaining it](../formal/Communication.lean#L2349) · [All permutations through nine states](../experiments/turnpike.py#L2097)
 
 With two states at each mark the visible cycle can be
 $$
@@ -3408,7 +3416,7 @@ With just one home state and the same four away states we can have $0,1,2,1,2$ b
 
 Give the machine a register ranging over all the integers. At $(x,j)$ add one to $j$ and move clockwise if the old $j$ was zero or odd, anticlockwise otherwise. Subtraction of one recovers the instruction as well as the old register. From $(0,0)$ the marks are $0,1,2,1,2,\ldots$. Whenever it is away we could substitute the other direction on the next step and bring it home. Left to itself it never returns.
 
-There is a cost to imposing reversibility on §31d.11. After a single strict correction no complete handover can recur. Reversing a recurrence would restore the opening formula after it had been beaten. Clearing the work tapes was a privilege.
+There is a cost to imposing reversibility on §31d.11. After a single strict correction [no complete handover can recur](../formal/Communication.lean#L2445). Reversing a recurrence would restore the opening formula after it had been beaten. Clearing the work tapes was a privilege.
 
 <!-- page break -->
 
@@ -3418,7 +3426,7 @@ Give each of two programs exactly one error on each pair of graphs $(1,2),(3,4),
 
 Use the graphs $X((u),j)$ in order of padding $j=1,2,\ldots$. On these graphs both programs can compute $K$ by the prescribed scan. The unit clause is satisfiable and the matching is three-colourable, so $K$ gives one before either sign and zero thereafter. To err at a chosen position give the opposite bit. Elsewhere in this list give the correct bit. Off the list the programs disagree on valid graphs and reject malformed strings.
 
-Group the paddings $4n-3,\ldots,4n$ and number their positions from one. The first program uses just the following bit to choose its two errors. Enumerate ordinary machines $U_i$ effectively with $U_0$ looping forever. Put $i=\nu_4(n)$ and let $x_n$ say that $U_i(i)$ halts within $\lfloor\log_2 n\rfloor$ steps of a fixed universal simulation.
+Group the paddings $4n-3,\ldots,4n$ and number their positions from one. The first program uses just the following bit to choose its two errors. Let $U_0$ loop and $U_1$ halt. Then list every binary machine description in length-lexicographic order, looping on invalid codes. This decoding and coverage are provable in $T$. Put $i=\nu_4(n)$ and let $x_n$ say that $U_i(i)$ halts within $\lfloor\log_2 n\rfloor$ steps of a fixed universal simulation.
 
 The second program scans $n$ steps for a positive first sign at $t$. If found, put $y_n=[q(n)>t]$ as in §31d. Otherwise put $y_n=0$. All four graphs have room for this replay. Both programs run in polynomial time. Here are their error positions and the sizes of the intersections.
 $$
@@ -3602,7 +3610,7 @@ There is an ordinary satisfiable CNF for each trial. Pin $a_i=u_i$, $b_i=v_i$ by
 $$
        c_i=a_i\land b_i,\qquad z_i=z_{i-1}\mathbin{\oplus}c_i .
 $$
-In the binary encoding of §35 only the sign bits of the input units vary. Each trial has exactly one assignment, obtained by the displayed recurrence, and $z_n$ is the Hamiltonicity bit of §12d. Read this bit from the solver's proposed assignment, assigning zero to a missing bit. Count probes to the two sets of sign fields in its actual run, including any access to them while producing the answer. Where $g>R/2^n$, §32a gives a positive fraction of wrong bits on these same runs. Enumerating the pairs recovers a formula missed by this solver together with its satisfying assignment, as required in (32). A solver that reads the pairs successively obtains the whole assignment in polynomial time. A refutation as in §22 would still have to yield a missed input for that solver as well.
+In the binary encoding of §35 only the sign bits of the input units vary. Each trial has exactly one assignment, obtained by the displayed recurrence, and $z_n$ is the Hamiltonicity bit of §12d. Read this bit from the solver's proposed assignment, assigning zero to a missing bit. Count probes to the two sets of sign fields in its actual run, including any access to them while producing the answer. Fix the cut, $M$ states and budgets $p,r$ before the trial. Let $g$ count the fraction meeting these restrictions. Where $g>R/2^n$, §32a gives a positive fraction of wrong bits on these same runs. Enumerating the pairs recovers a formula missed by this solver together with its satisfying assignment, as required in (32). A solver that reads the pairs successively obtains the whole assignment in polynomial time. A refutation as in §22 would still have to yield a missed input for that solver as well.
 
 Giving the tables by circuits changes the last construction. For circuits $A,B$ on $k$ input bits, their truth-table inner product over $\mathbb F_2$ is the parity of the number of satisfying assignments of $A\land B$. Taking $B=1$ gives the converse reduction. In general a language $L$ has a polynomial-time translation to an always satisfiable CNF whose designated bit is forced to $[x\in L]$ exactly when $L\in\mathsf{NP}\cap\mathsf{coNP}$. A model with $z=1$ certifies membership and a model with $z=0$ certifies nonmembership. Conversely, guard the witness clauses for $L$ by $\neg z$ and those for its complement by $z$. Exactly one value of $z$ permits a model. Thus such a translation for the circuit tables requires this membership for parity satisfiability. Reading a circuit description also gives access to gates shared by many table entries.
 
@@ -3626,7 +3634,7 @@ Let $\widehat w$ copy the input to a reserved tape, simulate $w$ with its origin
 
 For example, let $w$ write a fixed string immediately. Cut each run just before its first output symbol. At that cut $w$ has read no fields of $v$ and $\widehat w$ has read all $n$. For $n>0$ the early-read condition with $p=0$ holds on every trial for $w$ and on none for $\widehat w$. Different inputs remain distinguishable on the reserved tape. A copy of a bit can be made and undone by the same operation $(x,y)\mapsto(x,y\mathbin{\oplus}x)$ on a work bit initially zero. An external step counter still charges the read. A symbol already delivered stays on the receiver's tape. [Bennett, *Logical Reversibility of Computation*](https://www.cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
 
-Suppose delivery of the parity also resets the inputs and all work cells. For one pair, three initial states give the same zero output. For $n\ge1$ pairs, this fibre has $(4^n+2^n)/2$ members. All $2^n$ masks work for $u=0$ and half work for each other $u$. Reversibility then requires at least this many distinguishable values of a further record on the zero branch. The index within the fibre suffices. A retained input already supplies the distinction.
+Suppose delivery of the parity also resets the inputs and all work cells. For one pair, three initial states give the same zero output. For $n\ge1$ pairs, this fibre has $(4^n+2^n)/2$ members. All $2^n$ masks work for $u=0$ and half work for each other $u$. To invert the completed delivery we need that many distinct records on the zero branch. The index within the fibre suffices. Count elapsed time if the receiver gets it. Reversible steps alone allow three starts on a single cycle to reach the same clean output after three, two and one steps respectively.
 
 <!-- page break -->
 
@@ -3779,9 +3787,9 @@ Suppose an observer learns the time and address of the first sign probe. To make
 
 Alice runs a deterministic clocked searcher $w$. Bob may settle the input bits as she asks for them. He wins by giving a single formula and a satisfying assignment consistent with all the readings of a failed run. The length, including its effect on the clock, must agree. Induction on the steps gives the same run on the formula supplied. Conversely any witnessed miss can be played by answering from that formula throughout. Alice may begin by copying the input. After the copy Bob has no choice of a further bit.
 
-Write $PD$ for $D$ with one copy of the fixed clause $(z\lor\neg z)$ appended. Use a delimited clause list and a fixed label for $z$. Answers pass both ways by forgetting $z$ or supplying zero if necessary. We shall use two separate runs, on $D$ and $PD$.
+Write $PD$ for $D$ with one copy of the fixed clause $(z\lor\neg z)$ appended. Use a delimited clause list and a fixed label for $z$. Keep $z$ if present in $D$. Otherwise drop its bit on restriction and append zero on extension. We shall use two separate runs, on $D$ and $PD$.
 
-First enlarge Alice's program. On a string of length $N$ try $w$ with its own clock. Also try all settings of the first $2\lfloor\log_2(N+2)\rfloor$ variables in order of occurrence, or of all the variables if fewer. Propagate units after each setting and check each completed assignment. There are at most $(N+2)^2$ settings. Call this searcher $u$. Let $A$ try $u$ on the input and on each prefix obtained by successively removing final copies of the fixed clause. Lift and check the answers. One polynomial clock suffices, and
+First enlarge Alice's program. On a string of length $N$ try $w$ with its own clock. Also try all settings of the first $2\lfloor\log_2(N+2)\rfloor$ variables in order of occurrence, or of all the variables if fewer. Propagate units after each setting. Check only total assignments, leaving any remaining variables unset. There are at most $(N+2)^2$ settings. Call this searcher $u$. Let $A$ try $u$ on the input and on each prefix obtained by successively removing final copies of the fixed clause. Lift and check the answers. One polynomial clock suffices, and
 $$
         v_w(D)\le v_A(D),\qquad v_A(PD)=v_A(D)\lor v_u(PD).
 $$
@@ -3830,9 +3838,9 @@ The degree of Bob's time bound depends on Alice. Fix a program $R$, a string $\p
 $$
                   2^{|s|}t>(2+|\pi|+|d|+|D|)^k=M .
 $$
-Indeed $d$ tries $w$ first. On failure it computes its code by §8a and runs $R$ for $\lfloor M/2^j\rfloor$ steps on each $s$ of length $j\le\lfloor\log_2 M\rfloor$, returning any verified answer. Each length costs at most $M$ simulated steps. With the binary clock exponent $e$ included in the specialization, the entire computation costs at most a fixed polynomial in $|D|+2$ and the bit length of $e$. Thus $(|D|+2)^e$ suffices for all $D$ once $e$ is large enough. [Koucký, p. 6](https://iuuk.mff.cuni.cz/~koucky/papers/kolmcomp.pdf#page=6)
+Indeed $d$ tries $w$ first. On failure it computes its code by §8a and runs $R$ for $\lfloor M/2^j\rfloor$ steps on each $s$ of length $j\le\lfloor\log_2 M\rfloor$, returning any verified answer. Each length costs at most $M$ simulated steps. Specialize by writing the literal bits of the exponent $e$ into a fixed template, at polynomial cost in their number. Thus the entire computation costs at most a fixed polynomial in $|D|+2$ and the bit length of $e$. Thus $(|D|+2)^e$ suffices for all $D$ once $e$ is large enough. [Koucký, p. 6](https://iuuk.mff.cuni.cz/~koucky/papers/kolmcomp.pdf#page=6)
 
-With $s$ empty, $R$ can obtain the pair from a proposed algorithm on $\pi,d$ and take its assignment. No one deterministic algorithm can succeed against all solvers within a single polynomial in the combined lengths.
+With $s$ empty, $R$ can obtain the pair from a proposed algorithm on $\pi,d$ and take its assignment. For each fixed $\pi$, no deterministic algorithm can succeed against all solvers within a single polynomial in the combined lengths.
 
 By §22 the first obligation of (25) is equivalent to proving in $T$ that for every verified $\pi$ and every $w$ some row has a change. Indeed separation gives a miss of $A$, and a change gives a miss of $w$. An all-zero row is precisely a length at which $A$ misses nothing.
 
@@ -3840,7 +3848,7 @@ By §22 the first obligation of (25) is equivalent to proving in $T$ that for ev
 
 ## 32j. The weight of an unfinished word
 
-Write $\chi_x(v)=(-1)^{x\cdot v}$ and $\widehat F(x)=\mathbb E_v\chi_x(v)F(v)$ on the binary $n$-cube, with uniform measure. Let $\omega$ index functions $|F_\omega|\le1$ with any fixed distribution, independent of the mask. Give $x$ weight $\mu(x)=\mathbb E_\omega\widehat F_\omega(x)^2$. For a block $J$ of positions write $v=(a,b)$, with $a$ on $J$. Then
+Write $\chi_x(v)=(-1)^{x\cdot v}$ and $\widehat F(x)=\mathbb E_v\chi_x(v)F(v)$ on the binary $n$-cube, with uniform measure. Sample $\omega$ independently of the mask from a fixed distribution. Assume access to the real functions $|F_\omega|\le1$. Give $x$ weight $\mu(x)=\mathbb E_\omega\widehat F_\omega(x)^2$. For a block $J$ of positions write $v=(a,b)$, with $a$ on $J$. Then
 $$
  \mu_J(z)=\sum_{x:x_J=z}\mu(x)
     =\mathbb E_{\omega,b}\big(\mathbb E_a\chi_z(a)F_\omega(a,b)\big)^2 .
@@ -3871,7 +3879,7 @@ Take $R=M V_p V_r$ and $0<\epsilon\le1$. From the continuations alone one obtain
 
 ## 32k. A list from the continuation
 
-For the exact question there is a deterministic construction. Given the $M$ named states and their clocked continuations, one can list at most $R=M V_p V_r$ words $u$ including every $u$ on which all masks are answered correctly within the restrictions of §32a. The number of calls and the additional work are polynomial in $n,R$. Neither the actual $u$ nor the procedure for reaching the states is required.
+For the exact question there is a deterministic construction. Given oracle access to $B_s(t,v)$ by state index, with read and time limits enforced even on unreachable inputs, one can list at most $R=M V_p V_r$ words $u$ including every $u$ on which all masks are answered correctly within the restrictions of §32a. The number of calls and the additional work are polynomial in $n,R$. Neither the actual $u$ nor the procedure for reaching the states is required.
 
 For each fixed $v$, the values of $B_s(t,v)$ on $|t|\le r$ determine its multilinear polynomial in $t$. Indeed successive differences at zero give the coefficient of each monomial from the values on subsets of its support. Thus every row $Y(u,\cdot)$ belongs to the span of the $R$ functions
 $$
@@ -3889,7 +3897,7 @@ This is the [powering construction of Alon, Goldreich, Håstad and Peralta, §5]
 
 Use these masks on every block of §32j. Keep a block word if its character belongs to the restricted span on these masks. At most $R$ survive each test, and a join presents at most $R^2$ candidates. There are at most $Q^2$ masks per block. The matrices have entries $0,\pm1$ and rational elimination suffices. All calls are fixed in advance. If a given $u$ is omitted, some tested mask on its actual run gives a wrong answer, exceeds a read allowance or reaches an unnamed state.
 
-If the mark precedes the mask and one further read is allowed, the least number of marks is $2^{n-k}$, $k=\lfloor\log_2(n+1)\rfloor$. Indeed for each mask the answer from a fixed mark, completed arbitrarily on unused branches, is constant or a coordinate or its complement. Thus the histories answered correctly on every mask from that mark form an affine set or the empty set. Their number is at most $n+1$ by the span bound, hence at most $2^k$. Conversely let $G$ have $n$ rows including every nonzero $k$-bit row. Mark $u$ by its coset modulo the image of $G$. Writing $u=c+Gb$ with a fixed representative $c$, take a row $i$ equal to $v^{\mathsf T}G$ if this is nonzero. The answer is $v\cdot c\oplus u_i\oplus c_i$. For the zero row use $v\cdot c$.
+If the mark precedes the mask and one further read is allowed, the least number of marks is $2^{n-k}$, $k=\lfloor\log_2(n+1)\rfloor$. Indeed for each mask the answer from a fixed mark, completed arbitrarily on unused branches, is constant or a coordinate or its complement. Over all hypothetical histories, those answered correctly on every mask therefore form an affine set or the empty set. They include all histories actually given this mark. Their number is at most $n+1$ by the span bound, hence at most $2^k$. Conversely let $G$ have $n$ rows including every nonzero $k$-bit row. Mark $u$ by its coset modulo the image of $G$. Writing $u=c+Gb$ with a fixed representative $c$, take a row $i$ equal to $v^{\mathsf T}G$ if this is nonzero. The answer is $v\cdot c\oplus u_i\oplus c_i$. For the zero row use $v\cdot c$.
 
 At $n=6$ the rank bound alone gives at least $\lceil64/7\rceil=10$ marks. The minimum is $16$. At $n=7$ the same sixteen marks still suffice, since the seven rows can now supply all nonzero questions on three bits.
 
@@ -4048,7 +4056,7 @@ with $i$ written in $h$ bits. Put the distinguished word at $0^{3h-1}1$. Return 
 
 Requiring the same answer on each individual coin string changes the first row of §32n. For instance, take $m=2h$, $h\ge1$, and let $C$ test equality of the two halves. For each $h$-bit $x$ the prefix $1x$ admits both a word and a blank. In the given order at least $2^h$ strings remain unfinished at depth $h+1$. For the law alone $K=2^{h+1}+1$ and the minimum there is two.
 
-The addresses of §32o give another form of the question about the law. Alice gives three polynomially clocked programs, fixed before Bob chooses $C$. They compute $L$, an encoder $f$ and a decoder $g$. Bob may name a word or an address after $L$ is given. Require $1\le L\le 2^n$ and
+The addresses of §32o give another form of the question about the law. Alice gives three polynomially clocked programs, fixed before Bob chooses $C$. All three receive $C$. Write $L,f,g$ for $L_C$, the encoder $f_C$ and the decoder $g_C$. Bob may name a word or an address after $L$ is given. Require $1\le L\le 2^n$ and
 $$
  \begin{aligned}
  x\in W_C&\ \Longrightarrow\ 0\le f(x)<L,\quad g(f(x))=x,\\
@@ -4160,7 +4168,7 @@ Thus $U_d-U_d^*\ge p+2$. Use $H(U_d-p-2)$ in place of $H(U_d-3)$. The same inequ
 
 For $\varepsilon=n^{-c}$ with $c$ a positive integer the condition is equivalent to $\mathsf P=\mathsf{NP}$ by [Stockmeyer's approximate counting theorem](https://doi.org/10.1137/0214060). Under equality the polynomial hierarchy collapses to $\mathsf P$. A two-sided factor $1+\varepsilon/3$ suffices on multiplying the answer by this factor and rounding down. For $\varepsilon=2^{-\lceil\sqrt n\rceil}$ polynomial padding gives exact counts, by making $\varepsilon\,2^m<1$.
 
-Take instead $\varepsilon=2^{-\lceil\log_2 n\rceil^2}$. For each fixed $k$ this gives exact counts on circuits of description length $s$ with at most $2^{k(\log_2 s)^2}$ accepting inputs. Pad with inputs fixed to zero until $n\ge s^a$ with $a^2>k$. Again the interval has length less than one. The number of input gates need not be small.
+For $\varepsilon=2^{-\lceil\log_2 n\rceil^2}$ the same padding to $n\ge s^a$, $a^2>k$, gives exact counts through $2^{k(\log_2 s)^2}$ on circuits of description length $s$. What happens above that cutoff?
 
 <!-- page break -->
 
@@ -4200,7 +4208,7 @@ Fix a refutation $\pi$ as in §22. Suppose a computation proposes a positive int
 
 Use the compiler $d(w,u)$ of §27, which runs $u(u)$ for the input length in steps and returns no assignment if it sees a halt. Otherwise it runs $w$. On input $u$ let $p$ compute $s_\pi(d(w,u))$, then wait more than that many steps and halt. Set $d=d(w,p)$ and $s=s_\pi(d)$. The computation $p(p)$ halts at a step $h>s$, so $d$ agrees with $w$ on every formula of length less than $s$. The satisfiable formula $\psi_h$ of §31 has bit length at least $h$, and $d$ returns no assignment on it. Search through $|\psi_h|$ to find the first miss $b$ of $d$.
 
-If $b<s$, the witness found at $b$ is also missed by $w$. If $b\ge s$, give the $s+1$ prefixes $1\,0^i$, $0\le i\le s$. For each $i<j\le s$ give the continuation $0^{b-j}$. The two resulting length tests have values zero at $i+b-j$ and one at $b$. To check the one, verify the assignment and rerun $d$ on the missed formula. To check the zero, enumerate the formulas and assignments at the indicated length and test $d$ on each satisfiable formula. Every entry concerns a length at most $b$. The table disproves the proposed count even if the machine is free to give any answers after its first mark.
+If $b<s$, the witness found at $b$ is also missed by $w$. If $b\ge s$, give the $s+1$ prefixes $1\,0^i$, $0\le i\le s$. For each $i<j\le s$ give the continuation $0^{b-j}$. The two resulting length tests have values zero at $i+b-j$ and one at $b$. To check the one, verify the assignment and rerun $d$ on the missed formula. To check all the zeros, enumerate formulas and assignments at **every** length below $b$ and run $d$ on each satisfiable formula. This verifies that $b$ is the first mark, so agreement is required through $b$. The table disproves the proposed count even if the machine is free to give any answers after its first mark.
 
 For example, assign one state per proof stage through $t$, including stage zero. This proposes $s=t+1$. Take the solver of §27 with $k=\lceil\log_2(t+1)\rceil$. It succeeds on every satisfiable formula through length $2^k\ge s$. Hence $d$ succeeds below $s$, and the procedure returns the distinguishing prefixes. The original solver has description length $O(1+\log(t+1))$.
 
@@ -4228,7 +4236,7 @@ Thus every witnessed miss on a changed string gives a strictly shorter witnessed
 
 More precisely let $b_C(w)$ be the first length of a satisfiable core missed by $w$, with value $\infty$ if there is none. Let $a_C(h)$ be the first length at least $h$ of any satisfiable core. On cores the gate in (41) gives $b(d)=\min\{b_C(w),a_C(h)\}$. Thus $b(d)<s_\pi(d)$ holds exactly when $b_C(w)<s_\pi(d)$.
 
-For a concrete $C$, take a CNF using variables $1,\ldots,n$ and append the path of §35 on consecutive variables starting at $n+1$, with both ends fixed to zero. Use a fixed clause order with a negative unit at each end of the block and two binary clauses per edge. Erase terminal blocks satisfying these conditions and having even sign sum, stopping at the first unmatched remainder. Each erasure shortens the string. Restricting a witness forgets the private variables. Prefix sums of the erased signs restore them. The resulting operation is idempotent, and strings consisting only of positive units give arbitrarily long satisfiable cores.
+For a concrete $C$, take a CNF using variables $1,\ldots,n$ and append the path of §35 on consecutive variables starting at $n+1$, with both ends fixed to zero. Use a fixed clause order with a negative unit at each end of the block and two binary clauses per edge. Erase terminal blocks satisfying these conditions, using no variable of the retained prefix and having even sign sum, stopping at the first unmatched remainder. Each erasure shortens the string. Restricting a witness forgets the private variables. Prefix sums of the erased signs restore them. The resulting operation is idempotent, and strings consisting only of positive units give arbitrarily long satisfiable cores. Use this particular erasure in the cover argument below. Its projection and lifting rules are provable in $T$.
 
 <!-- page break -->
 
@@ -4236,7 +4244,7 @@ For a concrete $C$, take a CNF using variables $1,\ldots,n$ and append the path 
 
 In *There and Back Again* a payment short by $\delta$ followed by one long by $\delta$ gives the exact return. In *What a Return Remembers* the stopped value acquires one of two continuations according to a saved parity. For a binary path, fix $k\ge2$ and put $x_0=x_k=0$. Its $i$th edge requires $x_{i-1}\oplus x_i=e_i$. Use $(\neg x_{i-1}\lor x_i),(x_{i-1}\lor\neg x_i)$ for sign zero, and $(x_{i-1}\lor x_i),(\neg x_{i-1}\lor\neg x_i)$ for sign one. Use one sign bit per literal, so all choices have the same encoded length. [There and Back Again, §10](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md) · [What a Return Remembers, §§2–3](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md)
 
-Append this path to a fixed formula $B$ with a known satisfying assignment. The legal sign words form the space $H=\{e\in\mathbb F_2^k:\sum e_i=0\}$. Draw the first $k-1$ bits fairly and set the last to close the path. Every draw is satisfiable. Its internal values are $x_j=e_1\oplus\cdots\oplus e_j$. Conversely a printed path assignment determines every sign by its consecutive differences.
+Using fresh path variables, append this path to a fixed formula $B$ with a known satisfying assignment. The legal sign words form the space $H=\{e\in\mathbb F_2^k:\sum e_i=0\}$. Draw the first $k-1$ bits fairly and set the last to close the path. Every draw is satisfiable. Its internal values are $x_j=e_1\oplus\cdots\oplus e_j$. Conversely a printed path assignment determines every sign by its consecutive differences.
 
 Read $x_1,\ldots,x_k$ as the bits of $m$, most significant first. Since $x_k=0$, the legal sign words in this order are $G(2j)$ for $0\le j<2^{k-1}$, where $G(m)=m\oplus\lfloor m/2\rfloor$. At each step $j\ge1$ in this range, $G(2j)\oplus G(2j-2)=1+2^{1+\nu_2(j)}$. Thus two signs change, the last and the one indexed $1+\nu_2(j)$ from the right, starting at zero. The return to the initial word changes bits $0$ and $k-1$. Two is the least distance between distinct even words. [Reflected Gray code, A003188](https://oeis.org/A003188) · [The clock of §30, A007814](https://oeis.org/A007814)
 
@@ -4271,8 +4279,6 @@ On every matching $X(B\land\mathrm{path}_e,j)$ padded past the first positive st
 
 Even among cores, copies alone impose little on SAT. Take any nonempty 3-CNF $B$ with three literals per clause and at least one variable. Make two disjoint copies and introduce $z_0,z_1$. For every copied variable $x$ append $(x\lor z_0\lor z_1)$. The incidence graph is connected. Interchanging the two copies and the two new variables moves every variable and clause, preserving signed incidence. All clauses have width three, so the erasure of §34 fixes the string. Every witness of $B$ extends by copying it and setting the new variables to one, and any solution restricts to a witness of $B$. The two-copy problem therefore still includes ordinary 3-SAT.
 
-In the random models of Gurevich and Shelah each allowed pair table has a computable positive chance to extend to a witness on one suitable trial. Disjoint candidate tuples give independent trials for a fixed pair, and a union bound handles the different pairs. In (42) the conditional count depends on which signs the program observed. [Gurevich and Shelah, §2](https://shelah.logic.at/files/95519/178.pdf#page=4)
-
 <!-- page break -->
 
 ## 36a. One more
@@ -4303,7 +4309,7 @@ $$
 $$
 Give the player the first-positive stage $t$. At each successive length $x=0,1,\ldots$ show him $\varepsilon(x)$ and pay one unit for a strict increase. He may stop after any reading or continue forever. The search goes on without him.
 
-Suppose a countable $P\models T+E_+$ has $W(t)$ and an initial self-embedding $j$ of its arithmetic fixing $t$ with $j(k_0)<k_0$. Whether [such a model](../notes/one-reading.md#can-the-same-record-be-beaten-again) exists for this search is open. In $P$ the record rises to the least working clock $k_0\le t$, so there are at most $t$ payments. The last comes at $u=r(k_0-1)$. Every length fixed by $j$ is less than $u$. Otherwise the finite test at that length would give $k_0$ and fix it too.
+Suppose a countable $P\models T+E_+$ has $W(t)$ and an initial self-embedding $j$ of its arithmetic fixing $t$ with $j(k_0)<k_0$. Whether [such a model](../notes/one-reading.md#can-the-same-record-be-beaten-again) exists for this search is open. In $P$ the record rises to the least working clock $k_0\le t$, so there are at most $t$ payments. The last comes at $u=r(k_0-1)$. Every length fixed by $j$ is less than $u$. Otherwise the finite test at that length would give $k_0$ and fix it too. A bounded check of a coded computation is absolute in the initial image. Determinism thus fixes the output of every completed computation on fixed inputs.
 
 If a standard deterministic program stops him at $\tau$, replay from $t$ gives $j(\tau)=\tau$. The tests at $u-1,u$ give a rise at $j(u)$ to $j(k_0)<k_0$, hence $j(u)<u$. Iterating gives, for every positive standard $m$,
 $$
@@ -4345,11 +4351,11 @@ $$
 $$
 Here $|W_m|<2^{m+1}$, $R/8\ge m+1$, and $8\cdot3^8<4^8$. Each choice can be made by finite search with integer weights after clearing denominators. A uniform slot takes $3+\lceil\log_2(m+1)\rceil$ fair bits. For a fixed solver, independent slots give a checked miss in fewer than four calls on average. Preparing the list can require exhaustive search. [The multiplicative weights method](https://theoryofcomputing.org/articles/v008a006/)
 
-For a finite example take the eight four-edge returns and eight programs, each printing one fixed path assignment. Four programs cover at most four words. Each word has just one successful program, so the rule selects a program of least weight. Relative to all the others its weight doubles. Starting with equal weights, each is selected once in eight trials, whereupon the weights are again equal. Each program fails seven times per block. Merely defeating more than half the weight would permit two words to alternate indefinitely.
+To see the weighting rule on its own, take the eight four-edge returns and eight programs, each printing one fixed path assignment. These paths are erased in §34. Here we use only their table of successes. Each word has just one successful program, so the rule selects a program of least weight. Relative to all the others its weight doubles. Each program wins once and loses seven times before equality of weights returns. Merely defeating more than half the weight would permit two words to alternate indefinitely.
 
 By (30), $T$ proves that $E_+\to\neg\sigma$ is equivalent to the following assertion. For every verified refutation $\pi$ of $F+\theta$ and every $m$ with $W_m\ne\varnothing$, there exists an $L\ge1$ for which no such cover exists. Indeed, take $L$ copies of any one solver to obtain its miss. Conversely, under separation, the single program trying every member of $W_m$ must miss a satisfiable core. Otherwise running the list on $C\varphi$ and lifting a verified answer solves SAT in polynomial time for that fixed $m$. Take $L$ larger than the length of the common miss. The finite cover test would then find an $L$ by search.
 
-For a proposed $L$ the calculation can return a covering list or construct the distribution in (43). If a list covers $X_L$, its combined program makes both graph programs of §24 correct on every padded $X(c,j)$ for $c\in X_L$. Each still errs with probability one half on a fair choice between the two matchings off $S$ in §29. To discharge the first line of (25), it remains to use $\pi$ to exclude the covering list at some $L$ for each $m$.
+A cover makes both programs of §24 correct on every $X(c,j)$ with $c\in X_L$. The first line of (25) still requires using $\pi$ to exclude a cover at some $L$ for each $m$.
 
 <!-- page break -->
 
@@ -4448,7 +4454,7 @@ Take $N\ge2$. Each square root at most doubles the degree of the field obtained 
 
 For $R_n$ the first root is $\sqrt{n+1}$. If $n+1=a^2$ it is free and the next radicand is $(a-1)(a^2+a-1)$. The factors are coprime and the second lies strictly between consecutive squares. Once a root $x$ doubles the degree, changing its sign fixes the preceding field and makes the next radicand $1+jx$ negative. Thus this radicand cannot be a square in the current real field. Each subsequent root doubles the degree. The output recovers every inner value by $x_{j+1,n}=(x_{j,n}^2-1)/j$. Section 38c counts the roots for all rows together.
 
-Already $R_4$ and $R_5$ together cost seven roots. Write $T_j(X)=(X^2-1)/j$ and $P_n(X)=(T_n\circ\cdots\circ T_2)(X)-1$. Then $P_n(R_n)=0$. For the sum $Z=R_4+R_5$ the resultant of $P_4(Y)$ and $P_5(Z-Y)$ in $Y$ is [irreducible of degree 128](../experiments/turnpike.py#L1540). The pair $C_4,C_5$ costs four.
+Together $R_4,R_5$ cost seven roots. Over $\mathbb Q(\sqrt5,\sqrt6)$ any nonempty product of $1+3\sqrt5,1+4\sqrt6$ has a negative conjugate. By §38c the successive layers give degree $4\cdot4\cdot4\cdot2=128$ over $\mathbb Q$. Even [their sum](../experiments/turnpike.py#L1540) has this degree. Under any embedding the triangle inequality bounds the modulus of each radical by its original value, working from inside out. Fixing the sum forces both real parts maximal, fixing both rows. The pair $C_4,C_5$ costs four.
 
 For a receiver rounding to quarters as in §49, the answer is 3 from $R_7$ on. Indeed $u_j=x_{j,n}/(j+1)$ satisfies
 $$
@@ -4562,7 +4568,7 @@ An oracle used to find a proof code can be discarded once the ordinary $T$-check
 
 Put $Q=\mathrm{TQBF}$, the true quantified Boolean formulas, and $A_R=Q\oplus R$, with tags distinguishing the two query sets. For every $R$, ordinary SAT has a polynomial-time searcher with oracle $A_R$. Existentially close each restriction and ask $Q$. When $R=\varnothing$, $\mathsf P^{A_R}=\mathsf{NP}^{A_R}=\mathsf{PSPACE}$ by completeness of $Q$ and polynomial-space simulation of the oracle computations. [Baker, Gill and Solovay, Theorem 2](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=4) · [Completeness of TQBF](https://cs.cornell.edu/courses/cs6810/2023fa/lec9.pdf#page=1)
 
-Now choose each bit of $R$ independently and fairly. At length $n\ge1$ give each of $M=2^n$ words $z$ a row of $n$ independent bits $R(\langle n,z,j\rangle)$, $1\le j\le n$. Use distinct addresses containing the whole word. A row is marked when all its bits are zero. The question whether a specified prefix extends to a marked word belongs to $\mathsf{NP}^{A_R}$, with $n$ in unary. Under $\sigma(A_R)$ successive prefix choices would find a mark whenever one exists.
+Now choose each bit of $R$ independently and fairly. At length $n\ge1$ give each of $M=2^n$ words $z$ a row of $n$ independent bits $R(\langle n,z,j\rangle)$, $1\le j\le n$. Use the addresses $1^n0z1^j0$. A row is marked when all its bits are zero. The question whether a specified prefix extends to a marked word belongs to $\mathsf{NP}^{A_R}$, with $n$ in unary. Under $\sigma(A_R)$ successive prefix choices would find a mark whenever one exists.
 
 A finder on $1^n$ making at most $q$ queries can inspect at most $q$ rows. Even granting it the entire row at first inspection and one further row for its printed guess, each fresh row is marked with probability $1/M$. The other oracle bits and the fixed $Q$ determine no bit of a fresh row. For $q+1\le M$ this gives
 $$
@@ -4584,7 +4590,7 @@ If a fixed language $J$ lies outside $\mathsf{EXP}$, then $\Pr_R[J\in\mathsf P^{
 
 Hardwire this fixing. On any input, toss a fair coin at the first query to each remaining $R$-address and retain its answer for repetitions. Use the ordinary exponential-time decision procedure for $Q$. The majority of random tapes gives the bit of $J$ on that input. Enumerating the tapes of polynomial length and simulating all their queries takes deterministic exponential time. This contradicts the choice of $J$. Taking the countable union over machines proves the assertion. [Random-oracle characterization of BPP](https://doi.org/10.1137/0222065)
 
-The entries in the last column give the condition for membership. In $T$,
+In $T$ the null assertion for each machine can be stated using only finite tests. For each positive rational $\varepsilon$ some $G_k$ has measure below $\varepsilon$. With the analogous test for finders in §40, the last column gives the condition for membership in $T$.
 $$
 \begin{array}{c|c|c|c}
  A & \mathsf P^A=\mathsf{NP}^A & \mathrm{SAT}\in\mathsf P^A &
@@ -4596,7 +4602,7 @@ $$
 $$
 With no first positive proof, run the ordinary bounded scan and use $Q$ for the default language $L_p$, rejecting after a negative sign. With a first positive proof, $K$ agrees with $H$ beyond its stage. Finite changes preserve membership in each $\mathsf P^A$. For $A_\varnothing$ use $\mathsf{PSPACE}\subseteq\mathsf{EXP}$, and for random $R$ apply the preceding argument to $H$.
 
-Thus on the positive branch, in both rows, each graph program of §24 has errors and the oracle SAT searcher succeeds on every pair (45). To obtain $E_+\to\neg\sigma(\varnothing)$ we still have to prove in $T$ that, given a first-positive trace, every ordinary polynomially clocked SAT searcher misses some satisfiable formula.
+Thus on the positive branch, in both rows, each graph program of §24 has errors and the oracle SAT searcher succeeds on every satisfiable pair (45). To obtain $E_+\to\neg\sigma(\varnothing)$ we still have to prove in $T$ that, given a first-positive trace, every ordinary polynomially clocked SAT searcher misses some satisfiable formula.
 
 <!-- page break -->
 
@@ -4751,7 +4757,7 @@ The local question left by (52) already occurs on adjoining one vertex $x$ to a 
 
 On four labels $t,x,y,z$ put the edges $tx,ty,tz$. Add $xy$ in $G_y$ and $xz$ in $G_z$. Give both graphs the same disjoint pentagon $P$. Their unique triangles are $txy$ and $txz$. Every single deletion retains either the triangle or the pentagon, so all nine trial deletions give $b_3=1$ in both graphs.
 
-Fix $p\in P$. Consider the searcher that first discards $y$ and then tests deletion of $p$. In $G_y$ the two deletions leave a bipartite graph. In $G_z$ they retain $txz$. On a positive second test the searcher returns $txz$, and on a negative test it runs forever. Interchanging $y,z$ gives a second searcher. Exactly one returns on each graph. A clock may replace the infinite run by a timeout.
+Give the searchers their role labels, withholding their instantiated programs from the examiner until after the first discard. Fix $p\in P$. Consider the searcher that first discards $y$ and then tests deletion of $p$. In $G_y$ the two deletions leave a bipartite graph. In $G_z$ they retain $txz$. On a positive second test the searcher returns $txz$, and on a negative test it runs forever. Interchanging $y,z$ gives a second searcher. Exactly one returns on each graph. A clock may replace the infinite run by a timeout.
 
 Suppose an examiner discards $x$ first. Then $G_y-x=G_z-x$ as labelled graphs. Neither contains a triangle. Every later question about the surviving graph has the same answer, even if the examiner now receives its edge list. The two original graphs differ in the least possible number of edge positions for this exchange. Survival of a triangle after a specified deletion is increasing in the edge set. To interchange the two survivals the original edge sets must be incomparable.
 
@@ -4795,7 +4801,7 @@ The same upper bound holds on averaging over the tape. For $t$ procedures chosen
 
 Take $k=42h$ and $n=k^2$. Join a $(k-2)$-clique $C$ to three vertices $x,y,z$. Of the three edges among them put in just $xy$ in $G_y$, just $xz$ in $G_z$. In a separate component put the join of all $20h$ pentagons with their $14h$ copies per vertex as in §48. Pad with isolates to $n$. The pentagon component has clique number $40h$. Thus the unique $k$-cliques in the two graphs are $C\cup\{x,y\}$ and $C\cup\{x,z\}$.
 
-Give the examiner the family on an unknown labelling. Its only access before the first discard is by trial deletions of at most $n/126$ vertices apiece, each from the original graph. Every answer is one, however many trials are made. As in (54), at least $19h$ whole pentagons retain representatives, giving $\lambda\ge19h\sqrt5>k$. For any deterministic examiner required to discard a vertex, its first label on this record is fixed. Assign $x$ to that label in both graphs. All future tests on the surviving vertices then concern the very same labelled graph.
+Give the examiner the family on an unknown labelling. Only the searchers know their role labels at first. Its only access before the first discard is by trial deletions of at most $n/126$ vertices apiece, each from the original graph. Every answer is one, however many trials are made. As in (54), at least $19h$ whole pentagons retain representatives, giving $\lambda\ge19h\sqrt5>k$. For any deterministic examiner required to discard a vertex, its first label on this record is fixed. Assign $x$ to that label in both graphs. All future tests on the surviving vertices then concern the very same labelled graph.
 
 The searcher starting with $y$ tries to discard all vertices outside $C\cup\{x,z\}$, one at a time in a fixed order with $y$ first. It returns these $k$ labels if every deletion passes and runs forever at the first refusal. On $G_z$ its clique certifies every step. On $G_y$ the intended final set induces a $K_k$ missing one edge and has a $(k-1)$-colouring, so some deletion is refused. Starting with $z$ interchanges the outcomes.
 
@@ -4906,7 +4912,11 @@ Run $\lceil32\log(3n)\rceil$ independent trials, with natural logarithm. Discard
 
 An arbitrary increasing test with a unique positive $k$-set can require exhaustive search. For $[\,|A|>k\ \lor\ A=U\,]$, only queries of size $k$ reveal anything about $U$, and a negative answer excludes just the queried set.
 
-For sufficiently large $h$, a schedule of $O(n\log n)$ trials can be fixed separately for each $n$ to work for all labellings. The error bound for $L$ trials is $n\exp(-L/32)$ on one labelling, and there are at most $n!$ labellings. The schedule specifies the sampled sets and the priority orders. The subsequent exchange queries depend on the answers. Can such a schedule be constructed deterministically in time polynomial in $n$ for this family?
+Can we print the trials before hearing a single answer? The union bound over $n!$ labellings gives existence for $L$ trials once $n!\,n\exp(-L/32)<1$.
+
+**We can print them in polynomial time.** For $h\ge10^6$ the [fixed orders construction](../references/calculations/theta/fixed-order-schedule.md) gives $O(n)$ trials, with a very large constant. Take $R$ to be **all** the labels every time. Only the order changes. Fable's three groups let us delete the clique in most parts while their pentagons are still full. By the last group, in enough trials, the excess above the cutoff is at most $\sqrt5-2$. Losing one type of a full pentagon would cost exactly that much. The exchange test now marks every copy of each protected type.
+
+On every labelling each pentagon vertex is marked in more than $35\%$ of the trials and each clique vertex in fewer than $1.2\%$. The same quarter rule works. We fixed every order in advance. Which exchanges we try still depends on the answers.
 
 <!-- page break -->
 

@@ -183,7 +183,7 @@ The next test for the **fixed SAT search** is whether (30z) implies (30u). Can t
 ## Two places to check a proposed shortcut
 
 * In [§44](paper/the-masters-tools.md#44-which-absent-edges-enter-a-clique-test) every accepting trace on a certain clique can be destroyed by one insertion. Every one-edge enlargement is accepted. Identify which **answer** is lost and which alternatives remain available.
-* [§50](paper/the-masters-tools.md#50-recovering-the-clique-from-the-exchanges) ends with a deterministic scheduling question. The [working construction](references/calculations/theta/fixed-order-schedule.md) proposes $O(n)$ orders. Check its worst-case estimates against the [counterexamples](references/calculations/theta/distinguishing-continuations.md) before incorporating it. Sampling rarely exposed the loss of several classes in the same pentagon.
+* The [revised construction](references/calculations/theta/fixed-order-schedule.md) answers the question at the end of [§50](paper/the-masters-tools.md#50-recovering-the-clique-from-the-exchanges). For $h\ge10^6$ a deterministic polynomial-time algorithm prints $O(n)$ priority orders working on all labellings. Each trial starts with all labels. The terminal sets and exchange queries still depend on the answers. The [audit](editorial/proof-review.md) explains the role of damaged parts and the size of the constant.
 
 ## Adam’s note for the next agent
 
