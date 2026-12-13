@@ -664,6 +664,26 @@ theorem agreement_first (w x : F) (cert : w ≤ box w) (proof : w ≤ box x)
       (le_of_eq (by simp : (box ⊥)ᶜ ⊓ box ⊥ = ⊥)))
   exact self.trans (formalized_lob box lift mp iterate diagonal ⊥)
 
+include lift mp iterate diagonal in
+/-- In the fragment's Lindenbaum algebra, proving the reverse order is
+    equivalent to identifying the forward order with consistency. A violation
+    of the reverse order is a finite trace and certifies itself. -/
+theorem price_of_agreement (a b : F)
+    (safe : (box ⊥)ᶜ ≤ a) (silent : a ⊓ b ≤ (box ⊥)ᶜ)
+    (order : bᶜ ≤ a) (cert : bᶜ ≤ box bᶜ) :
+    b = ⊤ ↔ a = (box ⊥)ᶜ := by
+  constructor
+  · intro proved
+    rw [proved, inf_top_eq] at silent
+    exact le_antisymm silent safe
+  · intro price
+    have bad : bᶜ ≤ box ⊥ :=
+      agreement_first box lift mp iterate diagonal bᶜ a cert
+        (cert.trans (lift order)) (inf_le_right.trans price.le)
+    have none : bᶜ ≤ ⊥ :=
+      (le_inf bad (order.trans price.le)).trans (by simp)
+    simpa using (bot_unique none : bᶜ = ⊥)
+
 /-- The two agreement questions in §16d share a row by (25c). -/
 inductive Reading
   | transfer (order : Bool)
@@ -1035,6 +1055,140 @@ theorem Race.signed_records (r : Race) (D bad fp fn rp rn : Prop) (x y : ℕ →
   · simpa only [neg, false_or] using extendNeg
 
 end ProofComparison
+
+namespace PaymentObserver
+
+/-- For one proposed clock, a denial concerns the output of the observer
+    and a veto concerns the eventual display. Both are read from one scan. -/
+structure Record where
+  count : ℕ → ℕ
+  deny : ℕ → ℕ → Prop
+  veto : ℕ → ℕ → Prop
+  separate : ∀ i s, deny i s → ¬ veto i s
+
+variable (r : Record)
+
+def ready (s : ℕ) : Prop :=
+  (∃ u ≤ s, r.deny (r.count s) u) ∧ ¬ ∃ u ≤ s, r.veto (r.count s) u
+
+def prints (i : ℕ) : Prop :=
+  ∃ s, r.count s = i ∧ ready r s ∧ ∀ t < s, ¬ ready r t
+
+theorem has_output : (∃ i, prints r i) ↔ ∃ s, ready r s := by
+  classical
+  constructor
+  · rintro ⟨_, s, _, hs, _⟩
+    exact ⟨s, hs⟩
+  · intro h
+    exact ⟨_, Nat.find h, rfl, Nat.find_spec h, fun _ lt => Nat.find_min h lt⟩
+
+/-- A finite display stabilizes even if the search goes on paying. -/
+theorem settles (q : ℕ → ℕ) (mono : Monotone q) (j : ℕ) :
+    ∃ i ≤ j+1, ∃ n, ∀ s ≥ n, min (q s) (j+1) = i := by
+  classical
+  let c (s : ℕ) := min (q s) (j+1)
+  have existsGap : ∃ d : ℕ, ∃ s, c s + d = j+1 := by
+    have le : c 0 ≤ j+1 := min_le_right _ _
+    exact ⟨j+1-c 0, 0, by omega⟩
+  obtain ⟨n, hn⟩ := Nat.find_spec existsGap
+  refine ⟨c n, min_le_right _ _, n, fun s hs => ?_⟩
+  have le : c n ≤ c s := min_le_min (mono hs) le_rfl
+  have cap : c s ≤ j+1 := min_le_right _ _
+  have least : Nat.find existsGap ≤ j+1-c s := Nat.find_min' existsGap ⟨s, by omega⟩
+  change c s = c n
+  omega
+
+/-- A veto in the finite record and silence so far suffice for an exclusion. -/
+theorem veto_excludes (i s : ℕ) (hit : r.veto i s)
+    (quiet : ∀ u < s, ¬ ready r u) : ¬ prints r i := by
+  rintro ⟨t, eq, fire, _⟩
+  rcases lt_or_ge t s with early | late
+  · exact quiet t early fire
+  · exact fire.2 ⟨s, late, eq.symm ▸ hit⟩
+
+/-- If a denial arrives while its amount is on display, silence requires
+    a strictly earlier veto. A stored denial only needs a veto by this tick. -/
+theorem live_denial (quiet : ¬ ∃ i, prints r i) (s : ℕ)
+    (hit : r.deny (r.count s) s) : ∃ t < s, r.veto (r.count s) t := by
+  have v : ∃ t ≤ s, r.veto (r.count s) t := by
+    by_contra no
+    exact quiet ((has_output r).mpr ⟨s, ⟨s, le_rfl, hit⟩, no⟩)
+  obtain ⟨t, ht, hv⟩ := v
+  exact ⟨t, lt_of_le_of_ne ht (by rintro rfl; exact r.separate _ _ hit hv), hv⟩
+
+/-- An earlier denial is still available upon reaching the final display.
+    Thus a denial of that value forces some output, possibly at an earlier tick. -/
+theorem final_denial (i n : ℕ) (last : ∀ s ≥ n, r.count s = i)
+    (sound : ∀ s, ¬ r.veto i s) (u : ℕ) (denied : r.deny i u) :
+    ∃ k, prints r k := by
+  apply (has_output r).mpr
+  refine ⟨max n u, ?_⟩
+  unfold ready
+  rw [last _ (le_max_left n u)]
+  exact ⟨⟨u, le_max_right n u, denied⟩, fun ⟨s, _, v⟩ => sound s v⟩
+
+/-- Cap at the smaller run's final count plus one. Any loss at that clock
+    gives adjacent final displays, however many further clocks fail. -/
+theorem adjacent (q q' : ℕ → ℕ) (mono : Monotone q') (j n : ℕ)
+    (last : ∀ s ≥ n, q s = j) (lost : ∃ s, j < q' s) :
+    ∃ m, ∀ s ≥ m, min (q s) (j+1) = j ∧ min (q' s) (j+1) = j+1 := by
+  obtain ⟨t, ht⟩ := lost
+  refine ⟨max n t, fun s hs => ?_⟩
+  obtain ⟨hn, hts⟩ := max_le_iff.mp hs
+  rw [last s hn]
+  exact ⟨min_eq_left (Nat.le_succ _), min_eq_right (ht.trans_le (mono hts))⟩
+
+end PaymentObserver
+
+namespace Envelope
+
+/-- The first gambler stands on delivery. When the second can read the
+    forecast he stands if paid earlier or if it predicts disagreement. -/
+def accurate (paid a b : Bool) : Prop :=
+  a = true ∧ b = (paid || !b)
+
+theorem correct_pair (paid a b : Bool) :
+    accurate paid a b ↔ paid = true ∧ a = true ∧ b = true := by
+  unfold accurate
+  cases paid <;> cases a <;> cases b <;> decide +kernel
+
+/-- The first delivery, if any, and the proof rules used in the note.
+    A wrong delivery refutes the fragment. A payment with a quiet prefix
+    gives a proof of the joint forecast. -/
+structure Scan where
+  first : ℕ → Bool → Bool → Prop
+  pay : ℕ → Prop
+  consistent : Prop
+  refute : ∀ s a b p, first s a b → (p = true ↔ ∃ u < s, pay u) →
+    ¬ accurate p a b → ¬ consistent
+  finish : ∀ u, pay u → (∀ s ≤ u, ∀ a b, ¬ first s a b) →
+    ∃ s a b, first s a b
+  explode : ¬ consistent → ∃ s a b, first s a b
+
+variable (r : Scan)
+
+theorem delivery (ok : r.consistent) (s : ℕ) (a b : Bool) (h : r.first s a b) :
+    (∃ u < s, r.pay u) ∧ a = true ∧ b = true := by
+  classical
+  let p := decide (∃ u < s, r.pay u)
+  have hp : p = true ↔ ∃ u < s, r.pay u := decide_eq_true_iff
+  have good : accurate p a b := by
+    by_contra bad
+    exact r.refute s a b p h hp bad ok
+  exact ((correct_pair p a b).mp good).imp_left hp.mp
+
+theorem silence :
+    (¬ ∃ s a b, r.first s a b) ↔ r.consistent ∧ ¬ ∃ u, r.pay u := by
+  constructor
+  · intro quiet
+    refine ⟨Classical.byContradiction (fun bad => quiet (r.explode bad)), ?_⟩
+    rintro ⟨u, h⟩
+    exact quiet (r.finish u h (fun s _ a b hs => quiet ⟨s, a, b, hs⟩))
+  · rintro ⟨ok, none⟩ ⟨s, a, b, h⟩
+    obtain ⟨u, _, paid⟩ := (delivery r ok s a b h).1
+    exact none ⟨u, paid⟩
+
+end Envelope
 
 namespace Halting
 
