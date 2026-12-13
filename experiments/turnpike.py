@@ -2128,6 +2128,31 @@ def check_three_mark_returns():
           "and extremal cycles through 64 states at each away mark")
 
 
+def check_fixed_order_estimates():
+    """Bounds in the three-bucket proof for §50, with outward rounding."""
+    from sage.all import RealIntervalField
+
+    real = RealIntervalField(168)
+    eps = real(10) ** -8
+    K, h = 10**12, real(10)**6
+    delta = real(5).sqrt() - 2
+    assert 40 + 8 * delta + real(1)/20 < 42 - real(7)/(8 * 15)
+    rho = (1 + 5 * real(2).sqrt()/8)/2
+    assert rho**1024 < eps/(64*K)
+    assert real(810)/K < eps/2
+
+    # All bounds are worst at the smallest allowed h.
+    p = (1 - (-real(17)/10).exp())**5
+    gap = 8 - 20 * (p + 31*eps)
+    assert gap > 0
+    f = (5/h + 400 * (1023 + 62) * eps) / gap**2
+    g = 48/h + 100 * ((-real(16)).exp() + eps)
+    assert f < real(873)/10**5 and g < real(61)/10**6
+    assert p - 31*eps - 41*g - f > real(35)/100
+    assert 41*g + f + 2*((-real(17)/2).exp() + eps) < real(12)/1000
+    print("Fixed orders: interval bounds separate 0.35 and 0.012 at h >= 10^6")
+
+
 if __name__ == "__main__":
     from exceptional_vertices import check_family_examples, check_four_cards
     from port_tables import check_port_tables
@@ -2198,3 +2223,4 @@ if __name__ == "__main__":
     check_terminal_exchanges()
     check_pell_deletions()
     check_pell_records()
+    check_fixed_order_estimates()

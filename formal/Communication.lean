@@ -2415,4 +2415,168 @@ theorem unrestricted (r : Tests) (quiet : ¬r.sign) (miss : r.miss)
 
 end DelayedProof
 
+namespace DelayedProof
+
+/-- The shortest extension proof fixes the last computation required. -/
+theorem at_index (r : Tests) (quiet : ¬r.sign) (miss : r.miss)
+    (halts : ℕ → Prop) (n a : ℕ)
+    (proof : r.large n a) (least : ∀ b, r.large n b → a ≤ b)
+    (needs : ∀ b l, r.ready n b l → ∀ i ≤ n+b, halts i)
+    (runs : (∀ i ≤ n+a, halts i) → ∃ d, ∀ l ≥ d, r.ready n a l) :
+    (∃ l, r.small n l) ↔ ∀ i ≤ n+a, halts i := by
+  constructor
+  · rintro ⟨l, p⟩ i hi
+    obtain ⟨b, _, h, ready⟩ := (r.discharge n l p).resolve_left quiet
+    exact needs b l ready i (hi.trans (Nat.add_le_add_left (least b h) n))
+  · intro ok
+    obtain ⟨b, hb⟩ := miss
+    obtain ⟨t, late⟩ := runs ok
+    let d := b + a + t + 1
+    by_cases early : ∃ l < d, r.small n l
+    · obtain ⟨l, _, p⟩ := early
+      exact ⟨l, p⟩
+    exact r.finish n a b d hb proof (by omega)
+      (fun l _ => ⟨by omega, late l (by omega)⟩) (fun l lt p => early ⟨l, lt, p⟩)
+end DelayedProof
+
+namespace Excursion
+
+/-- A reversible process with a strictly rising reading cannot recur. -/
+theorem no_repeat_after_rise {β : Type} (step : β → β)
+    (inj : Function.Injective step) (state : ℕ → β)
+    (next : ∀ i, state (i+1) = step (state i))
+    (readout : β → ℕ) (mono : Monotone (fun i => readout (state i)))
+    (rise : ∃ i, readout (state i) < readout (state (i+1))) :
+    Function.Injective state := by
+  have closed : ∀ i j, state i = state j → state (i+1) = state (j+1) := by
+    intro i j eq
+    rw [next, next, eq]
+  have different (i j : ℕ) (lt : i < j) (eq : state i = state j) : False := by
+    have back := rewind step inj state next i (j-i) (by rwa [Nat.add_sub_of_le lt.le])
+    have frozen := Receipt.cycle state readout closed mono (by omega : 0 < j-i) back
+    obtain ⟨k, hk⟩ := rise
+    rw [frozen k (Nat.zero_le k), frozen (k+1) (Nat.zero_le _)] at hk
+    exact lt_irrefl _ hk
+  intro i j eq
+  rcases lt_trichotomy i j with lt | same | gt
+  · exact (different i j lt eq).elim
+  · exact same
+  · exact (different j i gt eq.symm).elim
+end Excursion
+
+namespace Brocot
+
+/-- Lists have the latest stroke at the head. False replaces the left entry. -/
+def pair : List Bool → ℕ × ℕ
+  | [] => (1, 1)
+  | false::w => ((pair w).1 + (pair w).2, (pair w).2)
+  | true::w => ((pair w).1, (pair w).1 + (pair w).2)
+
+def hand (w : List Bool) := (pair w).1 + (pair w).2
+
+theorem valid (w : List Bool) :
+    0 < (pair w).1 ∧ 0 < (pair w).2 ∧ Nat.Coprime (pair w).1 (pair w).2 := by
+  induction w with
+  | nil => decide
+  | cons x w ih =>
+    cases x
+    · simp only [pair, Nat.coprime_add_self_left]
+      exact ⟨by omega, ih.2⟩
+    · refine ⟨ih.1, ?_, ?_⟩
+      · simp only [pair]; omega
+      · simp only [pair, Nat.add_comm (pair w).1, Nat.coprime_add_self_right]; exact ih.2.2
+
+theorem recover : Function.Injective pair := by
+  intro u v
+  induction u generalizing v with
+  | nil =>
+    cases v with
+    | nil => exact fun _ => rfl
+    | cons b v =>
+      have hv := valid v
+      cases b <;> simp only [pair, Prod.mk.injEq] <;> omega
+  | cons a u ih =>
+    have hu := valid u
+    cases v with
+    | nil => cases a <;> simp only [pair, Prod.mk.injEq] <;> omega
+    | cons b v =>
+      have hv := valid v
+      cases a <;> cases b <;> simp only [pair, Prod.mk.injEq, List.cons.injEq]
+      all_goals first | omega | (intro h; exact ⟨trivial, ih (Prod.ext (by omega) (by omega))⟩)
+
+theorem reach (a b : ℕ) (ha : 0 < a) (hb : 0 < b) (cop : Nat.Coprime a b) :
+    ∃ w, pair w = (a,b) := by
+  rcases lt_trichotomy a b with h | rfl | h
+  · have c : Nat.Coprime a (b-a) := by
+      rw [← Nat.coprime_add_self_right, Nat.sub_add_cancel h.le]
+      exact cop
+    obtain ⟨w, hw⟩ := reach a (b-a) ha (by omega) c
+    exact ⟨true::w, by simp [pair, hw]; omega⟩
+  · rw [Nat.coprime_self] at cop
+    exact ⟨[], by simp [pair, cop]⟩
+  · have c : Nat.Coprime (a-b) b := by
+      rw [← Nat.coprime_add_self_left, Nat.sub_add_cancel h.le]
+      exact cop
+    obtain ⟨w, hw⟩ := reach (a-b) b (by omega) hb c
+    exact ⟨false::w, by simp [pair, hw]; omega⟩
+termination_by a + b
+
+theorem distinguish {u v : List Bool} (same : hand u = hand v)
+    (next : hand (false::u) = hand (false::v)) : u = v := by
+  simp only [hand, pair] at same next
+  exact recover (Prod.ext (by omega) (by omega))
+
+theorem mirror (w : List Bool) : pair (w.map (!·)) = (pair w).swap := by
+  induction w with
+  | nil => rfl
+  | cons x w ih => cases x <;> simp [pair, ih, Nat.add_comm]
+
+def readings : List Bool → List ℕ
+  | [] => [2]
+  | x :: w => hand (x::w) :: readings w
+
+theorem same_readings (w : List Bool) : readings (w.map (!·)) = readings w := by
+  induction w with
+  | nil => rfl
+  | cons x w ih =>
+    have m := mirror (x::w)
+    rw [List.map_cons] at m
+    simp only [List.map_cons, readings, hand, ih, m, Prod.fst_swap, Prod.snd_swap, Nat.add_comm]
+
+theorem visible {u v : List Bool} (same : readings u = readings v) : hand u = hand v := by
+  have h (w : List Bool) : (readings w).head? = some (hand w) := by cases w <;> rfl
+  exact Option.some.inj ((h u).symm.trans (same ▸ h v))
+
+theorem nonempty (w : List Bool) : readings w ≠ [] := by cases w <;> simp [readings]
+
+theorem histories (u v : List Bool) :
+    readings u = readings v ↔ u = v ∨ u = v.map (!·) := by
+  constructor
+  · intro same
+    have now := visible same
+    cases u with
+    | nil => cases v <;> simp_all [readings, nonempty]
+    | cons x u =>
+      cases v with
+      | nil => simp [readings, nonempty] at same
+      | cons y v =>
+        have prev := visible (List.cons.inj same).2
+        by_cases eq : x = y
+        · left
+          apply recover
+          subst y
+          cases x <;> simp only [hand, pair] at now prev ⊢ <;>
+            exact Prod.ext (by omega) (by omega)
+        · right
+          apply recover
+          rw [mirror]
+          cases x <;> cases y <;> first | contradiction |
+            (simp only [hand, pair, Prod.swap] at now prev ⊢
+             exact Prod.ext (by omega) (by omega))
+  · rintro (rfl | rfl)
+    · rfl
+    · exact same_readings _
+
+end Brocot
+
 end MastersTools
