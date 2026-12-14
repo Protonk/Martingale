@@ -5,7 +5,10 @@ from functools import cache
 from itertools import combinations
 from math import comb, factorial
 
-from port_tables import Piece, placements
+if __package__:
+    from .port_tables import Piece, placements
+else:
+    from port_tables import Piece, placements
 
 
 CORE = ((1, 2), (2, 3), (3, 6), (1, 4), (0,), (4, 6), (0,))
@@ -200,6 +203,8 @@ def check_cycle_reversals():
                 assert difference[u, 3 + w] == expected
         assert any(difference.values())
 
+
+def check_square_reversal():
     # The two opposite square vertices exchange their bidirected paths as well.
     out = ((1, 4), (2, 6), (3, 7), (4, 2), (5, 0),
            (6, 8), (7, 5), (0, 9), (9, 3), (8, 1))
@@ -278,11 +283,18 @@ def check_four_orientations():
     assert len(reports) == 8
 
 
+CHECKS = (
+    ("12h 12i", check_mirrored_graphs),
+    ("12i.1 12i.3", check_cycle_reversals),
+    ("12i.4", check_square_reversal),
+    ("12i.4", check_four_orientations),
+    ("12j", check_cycle_counts),
+)
+
+
 def check_undisturbed():
-    check_mirrored_graphs()
-    check_cycle_reversals()
-    check_four_orientations()
-    check_cycle_counts()
+    for _, check in CHECKS:
+        check()
     print("Mirrored graphs, cycle reversals, shortest joining paths and cycle moments checked")
 
 

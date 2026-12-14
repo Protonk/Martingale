@@ -1,4 +1,4 @@
-"""Direct row placements for the two-port graphs in §§12e–12f."""
+"""Direct row placements for the two-port graphs in §§12e–12g."""
 
 from functools import cache
 from typing import NamedTuple
@@ -61,7 +61,11 @@ def close(left, right):
     return tuple(out)
 
 
-def check_single_host(triangle, square):
+TRIANGLE = Piece(((2,), (0, 2), (0, 1)), 1, 0)
+SQUARE = Piece(((3,), (0, 2), (1, 3), (0, 2)), 1, 0)
+
+
+def check_single_host(triangle=TRIANGLE, square=SQUARE):
     from sage.all import QQ, diagonal_matrix, matrix
 
     basis = matrix([[4, -2], [1, 1]])
@@ -87,18 +91,16 @@ def check_single_host(triangle, square):
                     assert actual == (QQ(128)/18) * 352**(3*m) * p
 
 
-def check_port_tables():
+def check_pieces():
     from sage.all import diagonal_matrix, matrix
 
-    triangle = Piece(((2,), (0, 2), (0, 1)), 1, 0)
-    square = Piece(((3,), (0, 2), (1, 3), (0, 2)), 1, 0)
+    triangle, square = TRIANGLE, SQUARE
     forward, backward = series(triangle, square), series(square, triangle)
     a, b = table(triangle, 1, 1), table(square, 1, 1)
     assert a == matrix([[27, 13], [13, 7]])
     assert b == matrix([[86, 42], [42, 22]])
     assert (a*b - b*a).list() == [0, 8, -8, 0]
     assert matrix([(a**m * b * a**(2*m)).list() for m in range(4)]).rank() == 4
-    check_single_host(triangle, square)
 
     # The first piece retains its return arc. The second has coincident ports.
     with_return = Piece(((2, 3), (0,), (1, 3), (1, 2)), 0, 1)
@@ -146,6 +148,17 @@ def check_port_tables():
         out = close(piece, forward)
         decks.append([placements(out, 1, 1, v) for v in range(len(out))])
     assert decks[0].count(248812) == 1 and 248812 not in decks[1]
+
+
+CHECKS = (
+    ("12e 12f", check_pieces),
+    ("12g", check_single_host),
+)
+
+
+def check_port_tables():
+    for _, check in CHECKS:
+        check()
     print("Reversed pieces, triangle cards, the square difference and the single-host calculation checked")
 
 

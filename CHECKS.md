@@ -18,7 +18,7 @@ For §§12e–12g the [port calculation](experiments/port_tables.py) counts plac
 
 For §§12h–12j the [mirrored-graph calculation](experiments/undisturbed.py) verifies that the fourteen-vertex pieces have opposite spanning-path answers and identical port tables after each named deletion. For the thirteen-vertex closed pair it computes the raw permanents by a subset recurrence over permutations, at integer weights large enough to recover every coefficient. It compares all corresponding single-vertex deletions, the polynomial difference after the two mirror deletions, and the intersection of the two complete double-deletion decks. It enumerates the cycle covers through six successive three-vertex extensions.
 
-For §§12i.1–12i.4 the same calculation joins corresponding vertices of two directed triangles by bidirected paths of lengths $(1,1,1)$, $(1,2,3)$, $(2,2,2)$, $(2,3,3)$ and $(3,3,3)$. It compares the coefficients after every named deletion of at most two vertices, through the first degree $d+2$ at which the two orientations can differ. At that degree it checks each entry of $XPB$ across the two triangles. On the ten-vertex square it checks all 56 full polynomials, the explicit isomorphism, the two vertices with four single edges and both Hamilton cycle counts. On four directed triangles with one common vertex between the first two, the counts through degree three on the named double deletions separate all eight orientation classes up to global reversal.
+For §§12i.1, 12i.3 and 12i.4 the same calculation joins corresponding vertices of two directed triangles by bidirected paths of lengths $(1,1,1)$, $(1,2,3)$, $(2,2,2)$, $(2,3,3)$ and $(3,3,3)$. It compares the coefficients after every named deletion of at most two vertices, through the first degree $d+2$ at which the two orientations can differ. At that degree it checks each entry of $XPB$ across the two triangles. The chord argument in §12i.2 is on paper. On the ten-vertex square it checks all 56 full polynomials, the explicit isomorphism, the two vertices with four single edges and both Hamilton cycle counts. On four directed triangles with one common vertex between the first two, the counts through degree three on the named double deletions separate all eight orientation classes up to global reversal.
 
 Rerunning [Fable's single-cycle search](references/calculations/twelve/degree-two/cyc.c) on the class files gave 25, 53, 169, 475 and 1,676 reversals preserving all the named polynomials through two deletions at orders eight through twelve. With the preliminary test disabled, four reversals at order nine preserved the whole polynomial and changed Hamiltonicity. For the weaker hypothesis of §12i.1, compare only the coefficient vectors returned by the function *rook* on the named pairs of deleted vertices. The respective counts are 25, 54, 179, 577 and 2,618. In every case the result is isomorphic to the original digraph or to its converse. [Fable's report](references/calculations/twelve/degree-two/fable-degree-two.md) · [Direct permutation check](references/calculations/twelve/degree-two/check_cycle.py)
 
@@ -26,7 +26,7 @@ For §§12i.5–12i.6 we reproduced all ten of [Fable's search logs](references/
 
 The [independent calculation](experiments/exceptional_vertices.py) places arcs row by row on all seven published pairs nearest to agreement and counts their Hamilton cycles. Given the generator's `PRINT=1` records, it also enumerates every cycle cover on both sides of every full match. At orders 14–16 there were 1,472 matching constructions and 17,152 covers counted with multiplicity. Every cover contained a directed two-cycle. For §§12i.7–12i.9 it checks all named double deletions on five pairs with three exceptional vertices. The shorter path lengths are 1, 2 and 3. The four-card sum is 4 when the other paths are two edges longer and 6 in the two trials where they are one edge longer.
 
-For §§12i.10–12i.14 the [calculation on incidence cycles](experiments/square_twins.py) compares the first unequal gap multiplicity with direct row placements on all 211 cards of the twenty-vertex pair with at most two deletions. It checks opposite Hamiltonicity and the first unequal degree at five shortest distances and six equal long-path lengths, through length twelve. At lengths three, four and five a separate row count checks every diagonal coefficient at the first unequal arc degree on the cards $\{2,10\}$ and $\{0,2,4\}$. At a shared vertex it tries all $6^4$ assignments to the four possible edges between neighbours of different kinds, including absence and both directions. On the six-vertex square it compares the full polynomials on all 22 named sets of size at most two and the two-arc counts on the three-vertex deletion.
+For §§12i.10–12i.14 the [calculation on incidence cycles](experiments/square_twins.py) compares the first unequal gap multiplicity with direct row placements on all 211 cards of the twenty-vertex pair with at most two deletions. For the undeleted pair it checks that the first unequal degree is eight and the difference there is $-1$. It checks opposite Hamiltonicity and the first unequal degree at five shortest distances and six equal long-path lengths, through length twelve. At lengths three, four and five a separate row count checks every diagonal coefficient at the first unequal arc degree on the cards $\{2,10\}$ and $\{0,2,4\}$. At a shared vertex it tries all $6^4$ assignments to the four possible edges between neighbours of different kinds, including absence and both directions. On the six-vertex square it compares the full polynomials on all 22 named sets of size at most two and the two-arc counts on the three-vertex deletion.
 
 At shortest distance one, rerunning [Fable's family generator](references/calculations/twelve/the-pair/square_twin_search.py) with the cyclic-gap comparison reproduced the counts through order twenty. Of 751,641 constructions at order twenty, 5,556 had opposite Hamiltonicity and 16 agreed through degree four on every named pair. Canonical labelling with reversed, retained and bidirected arcs distinguished by colour gave a single unordered pair. The minimum within this family uses Fable's generation of the candidates. The [standalone verifier](references/calculations/twelve/the-pair/verify_square_twin_pair.py) also accepts `--literal` to enumerate the small placements of the twenty-vertex example directly.
 
@@ -86,13 +86,33 @@ For §§45–47 it checks all 32,768 two-colour pair tables on six optional edge
 
 For §47a it compares all 512 deletion sets on the nine-vertex pair and all 16,384 on the pair with two pentagons. It checks which first deletions conceal the winning searcher from every later test, which leave identical labelled graphs, and which clause disappears from each nine-vertex clique formula in §48a.
 
-For §46 it checks the two allowed perturbations on the 67-vertex set and the deletion of a twin. For (56) it checks every deletion and replacement type at an 80-vertex terminal set in the graph of §48 with one part. The exchanges mark 95 of the 100 pentagon types and leave all 42 clique vertices unmarked. For the first fifteen Pell sizes it checks the norm equation, terminal score and both single-vertex deletion costs in §49. The probability and query bounds for arbitrary size are proved in §§48–50.
+For §46 it checks the two allowed perturbations on the 67-vertex set and the deletion of a twin. For §48 the numerical check is $19\sqrt5>42$. The same routine tests (56) of §49a on the one-part example of §50, checking every deletion and replacement type at its 80-vertex terminal set. The exchanges mark 95 of the 100 pentagon types and leave all 42 clique vertices unmarked. For the first fifteen Pell sizes it checks the norm equation, terminal score and both single-vertex deletion costs in §49. The probability and query bounds for arbitrary size are proved in §§48–50.
 
 For §49a the calculation compares the least odd numerator above each of the first million positive multiples of $8\sqrt5$ by squaring integers. The only improvements over the initial gap of one occur at 9, 2,898 and 933,147. It checks the first fifteen sizes for the construction, its capacity, the cutoff comparisons and the Chebyshev recurrence. The proof that no smaller size attains each new record is in the manuscript.
 
 ## Reproducing the calculations
 
-Run `make check` in this directory with SageMath on the path. This runs the finite checks above, including the independent checks on the reported graph pairs. The full censuses below are separate computations.
+Run `make check` from the repository root for the finite checks above. The Makefile finds SageMath on the path or in its macOS application. Run `make calculations` for the exact section numbers, source lines and function names. A row with several numbers runs once in the full suite. Any one of those numbers selects it. A section with no entry gives an error.
+
+### Changing one path length
+
+Run `make check SECTION=12i.15` to check all 105 pairings. To try one of them, use the [same function](experiments/square_twins.py#L227) from the repository root with Sage on the path.
+
+~~~sh
+sage -python - <<'PYTHON'
+from experiments.square_twins import odd_sum_difference
+
+pairs = ((8, 10), (9, 13), (11, 14), (12, 15))
+for last in (3, 5, 2):
+    print(last, odd_sum_difference(pairs, (2, 1, 2, last)))
+PYTHON
+~~~
+
+The entries are the four coordinates of $O(D)-O(E)$ in printed order. Changing the last length from three to five leaves $(0,0,2,0)$ unchanged. Changing it to two gives $(0,0,2,2)$. The proof in §12i.15 explains why, **with the parities fixed**, a base value and four increments suffice for every length.
+
+### Separate graph censuses
+
+The full censuses below are separate computations.
 
 The [independent census for §12a](experiments/cover_census.cpp) takes connected undirected supports from nauty's `geng`. It assigns arcs on each edge subject to the two degree constraints and identifies isomorphic orientations with nauty. Every connected balanced digraph is strongly connected. For each resulting graph it records the arc and open-path counts of §12a and tests for a Hamilton cycle from vertex zero. Within each polynomial class containing both answers it compares the sorted lists of full single-vertex deletion polynomials.
 
@@ -162,7 +182,7 @@ For §§23–25, Lean checks the two kinds of computation error, the common-erro
 
 For §§29–30, Lean checks the finite-class extension of the table argument, the parity and integer counts in (36), and the first paying round for any least missed length. Section 30 gives the convergence proof for the ratio in (38).
 
-For (39) Lean checks that the states up to the first mark are distinct and that the capped counter attains this length. For §§32–33 it checks the wrong bit from a collision, the two possible returns when testing a proposed state count on a delayed solver, and descent for the same solver. Section 33 constructs the delayed solver from the proposed count.
+For (39) Lean checks that the states up to the first mark are distinct and that the capped counter attains this length. For §§32–33 it checks the wrong bit from a collision and the two possible returns when testing a proposed state count on a delayed solver. Given descent, it derives the strict bound on the first miss. Section 33 constructs the delayed solver from the proposed count.
 
 For §§31d.1–31d.2 the LastPayment namespace counts surviving tickets for every finite cap, payment and pool size satisfying the stated inequalities. It proves the common error, the single winner and the sum of the two final counts. Splitting a toss string after the observed payments gives a bijection from the survivors to arbitrary remaining suffixes. Counting these proves the strict threshold for every finite allowance and the equality case at one remaining payment. The program and model arguments remain on paper.
 
@@ -180,13 +200,35 @@ For §§32r–32t Lean checks the leaf identity on finite binary trees, its boun
 
 For (41) Lean derives descent to the core and transfer of a miss to the raw solver while the gate is open. It also checks that edge signs and path values determine one another, and the cumulative integer weight bound used in (43). The random sampling and finite cover arguments are given in the manuscript.
 
-For §§38–39 Lean checks existence of a lost step, viability of the opposite bit, failure of both calls at a lost step, and the error under either sign. The oracle comparison (47) is proved in the manuscript.
+For §§38–39 Lean checks existence of a lost step, viability of the opposite bit, and the error under either sign. Given one optional verified bit per side, it proves both are absent at a lost step. The manuscript explains how to obtain those bits from the listed solvers. The oracle comparison (47) is proved in the manuscript.
 
 For §42 Lean checks the upward-closure identity for a sound test accepting every bare witness and locates a single added edge when acceptance is lost. The CLIQUE reduction and the random restriction bound are proved in the manuscript.
 
 For §46 Lean checks that a terminal vertex set containing a witness equals that witness when the test accepts every induced subgraph retaining it.
 
 Run `make lean` from the repository root. The first run downloads the locked packages and the required portion of the Mathlib cache. The script builds with warnings treated as errors and replays the declarations of [Communication](formal/Communication.lean) with Lean’s kernel. The [fourteen dial modules](formal/Widdershins) are included at the revisions recorded in the [manifest](references/manifest.json).
+
+### Using a Lean theorem
+
+`make proofs` uses Python 3 to list the public theorems of [Communication](formal/Communication.lean) by section, with their current source lines. The last two groups belong to separate notes. The [declarations grouped by section](formal/Statements.lean) can also be opened directly in Lean.
+
+After `make lean`, run `make proofs SECTION=32s` to see the types and axiom dependencies. Read the hypotheses in the types. For example, in §16 the three branch properties are arguments to `proof_order_transfer`. The axiom list alone won't tell you that. For a hypothesis given by a structure, use `#print` on its name to see its fields.
+
+In §32s let $u,v$ be the actual and minimum numbers of unfinished strings at depth $d$. At depth $d+1$ use `next` and `ideal` for the corresponding counts, taking both equal to $K$ at the last level. Six blank leaves force at least three excess strings at depth $d$. Here is that step as a use of [the general inequality](formal/Communication.lean#L2043).
+
+~~~sh
+(cd formal && lake env lean --stdin <<'LEAN'
+import Communication
+open MastersTools.Sampling
+
+example {u v next ideal : ℕ} (digits : 2 * v ≤ ideal + 1)
+    (survive : ideal ≤ next) (listed : next + 6 ≤ 2 * u) : v + 3 ≤ u := by
+  exact many_leaves (p := 1) (b := 0) digits survive listed
+LEAN
+)
+~~~
+
+To see where the six enters, replace it by five. Take $v=2$, $u=4$ and `ideal = next = 3`. Now $3+5=2u$, yet $v+3>u$. The inference fails even if we add the width bound at $\varepsilon=1/2$.
 
 ## Earlier searches
 

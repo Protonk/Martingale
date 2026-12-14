@@ -16,7 +16,18 @@ The [page readings](editorial/page-readings.md) record where readers got stuck a
 
 ## Reproduction
 
-Reading requires only the PDF. Run these commands from the repository root for the parts you want to check.
+Reading requires only the PDF. To check a calculation as you come to it, use the printed section number from the repository root.
+
+| Task | Command |
+|---|---|
+| Locate the finite checks and their source lines | `make calculations` |
+| Run just the pairing calculation in §12i.15 | `make check SECTION=12i.15` |
+| Locate the Lean declarations and their source lines | `make proofs` |
+| Ask Lean for the types, hypotheses and axiom dependencies in §32s | `make proofs SECTION=32s` after `make lean` |
+
+The lists cover different parts of the argument. [Change one path length](CHECKS.md#changing-one-path-length) or [use a theorem in a new proof](CHECKS.md#using-a-lean-theorem) without editing the original.
+
+For the whole edition, use the following commands.
 
 | Command | Result | Requirements |
 |---|---|---|

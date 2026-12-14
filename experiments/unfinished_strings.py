@@ -284,15 +284,21 @@ def check_fixed_strings():
     print("Fixed coin strings compared with the law on equality through sixteen inputs")
 
 
+CHECKS = (
+    ("32n 32r 32s", check_placements),
+    ("32o", check_buckets),
+    ("32p", check_thresholds),
+    ("32p 32r", check_mean),
+    ("32q", check_fixed_strings),
+    ("32s 32t", check_intervals),
+    ("32t", check_perturbations),
+    ("32u", check_images),
+)
+
+
 def check_unfinished_strings():
-    check_placements()
-    check_perturbations()
-    check_intervals()
-    check_images()
-    check_buckets()
-    check_thresholds()
-    check_mean()
-    check_fixed_strings()
+    for _, check in CHECKS:
+        check()
 
 
 if __name__ == "__main__":

@@ -5,7 +5,6 @@ from functools import cache
 from itertools import combinations, count, islice, permutations, product
 from math import comb, factorial, gcd, isqrt, prod
 
-
 A = (0, 1, 4, 10, 12, 17)
 B = (0, 1, 8, 11, 13, 17)
 D0 = Counter((*range(1, 14), 16, 17))
@@ -19,6 +18,8 @@ def reflect(ruler):
     return tuple(ruler[-1] - x for x in reversed(ruler))
 
 
+RULERS = (A, B, reflect(A), reflect(B))
+
 def census():
     candidates = list(combinations(range(1, 17), 4))
     assert len(candidates) == 1820
@@ -27,10 +28,9 @@ def census():
         ruler = (0, *marks, 17)
         if distances(ruler) == D0:
             rulers.add(ruler)
-    expected = (A, B, reflect(A), reflect(B))
-    assert rulers == set(expected)
+    assert rulers == set(RULERS)
     print(f"{len(candidates)} candidates, {len(rulers)} normalized realizations")
-    return expected
+    return RULERS
 
 
 def atom_values(n, size):
@@ -38,7 +38,7 @@ def atom_values(n, size):
     return list(islice((n * j for j in count(1) if j % n), size))
 
 
-def arithmetic(rulers):
+def arithmetic(rulers=RULERS):
     moment_differences = []
     for n in range(2, 24):
         atoms = atom_values(n, 18)
@@ -125,7 +125,7 @@ def check_reachability(contact, successors, fixed):
             current = successors[current]
 
 
-def check_graphs(rulers):
+def check_graphs(rulers=RULERS):
     edges = list(combinations(range(4), 2))
     contacts = (("larger", 2), ("left", 3))
     assignments = tuple(product(rulers, repeat=4))
@@ -161,7 +161,7 @@ def check_graphs(rulers):
     print("Reproducing descriptions on the triangle with the left contact:", fixed)
 
 
-def check_products(rulers):
+def check_products(rulers=RULERS):
     for m in range(1, 4):
         supports = set()
         common = None
@@ -545,7 +545,7 @@ def check_switch_reads():
     print("All 4096 switch settings and every flip of a Hamiltonian cover checked; parity blocks through five pairs")
 
 
-def check_correlation_gadget(rulers):
+def check_correlation_gadget(rulers=RULERS):
     """Enumerate the actual fixed descriptions of J_2 in (20)."""
     # Anchor 0,1,2 = F,T,B. Vertices 3,4,5 = x_1,x_2,w_12.
     edges = [*combinations(range(3), 2), (2, 3), (2, 4), (2, 5)]
@@ -2153,74 +2153,110 @@ def check_fixed_order_estimates():
     print("Fixed orders: interval bounds separate 0.35 and 0.012 at h >= 10^6")
 
 
-if __name__ == "__main__":
-    from exceptional_vertices import check_family_examples, check_four_cards
-    from port_tables import check_port_tables
-    from signal_game import check_signal_game
-    from square_twins import check_square_twins
-    from undisturbed import check_undisturbed
-    from walsh_questions import check_walsh_questions
-    from unfinished_strings import check_unfinished_strings
+def suite():
+    """Each row runs once, even when several sections share its calculation."""
+    if __package__:
+        from .exceptional_vertices import check_family_examples, check_four_cards
+        from . import port_tables, signal_game, square_twins, undisturbed, unfinished_strings, walsh_questions
+    else:
+        from exceptional_vertices import check_family_examples, check_four_cards
+        import port_tables, signal_game, square_twins, undisturbed, unfinished_strings, walsh_questions
 
-    realizations = census()
-    check_small_diameters()
-    arithmetic(realizations)
-    check_brocot_clock()
-    check_graphs(realizations)
-    check_products(realizations)
-    check_sibling_swaps()
-    check_first_passages()
-    check_cycle_covers()
-    check_shifted_covers()
-    check_oriented_covers()
-    check_closing_matchings()
-    check_switch_reads()
-    check_port_tables()
-    check_undisturbed()
-    check_family_examples()
-    check_four_cards()
-    check_square_twins()
-    check_correlation_gadget(realizations)
-    check_partial_pins()
-    check_rook_coefficients()
-    check_fisher_matchings()
-    check_first_cubic_cover()
-    check_alternating_records()
-    check_missing_unit_vectors()
-    check_computation_windows()
-    check_last_query()
-    check_lady_branches()
-    check_three_witnesses()
-    check_harmonic_payments()
-    check_first_mark()
-    check_last_payment()
-    check_three_mark_returns()
-    check_clause_boundary()
-    check_parity_clauses()
-    check_one_bit_marks()
-    check_mixed_cut()
-    check_parity_publication()
-    check_signal_game()
-    check_first_copy()
-    check_walsh_questions()
-    check_unfinished_strings()
-    check_signed_returns()
-    check_labouchere()
-    check_remaining_capital()
-    check_symmetric_cores()
-    check_trial_lists()
-    check_forced_choices()
-    check_newton_returns()
-    check_radical_lists()
-    check_marked_rows()
-    check_count_polynomials()
-    check_graph_choice_strings()
-    check_clique_choices()
-    check_clique_edge_budget()
-    check_ramsey_deletions()
-    check_theta_orders()
-    check_first_discard()
-    check_terminal_exchanges()
-    check_pell_deletions()
-    check_pell_records()
-    check_fixed_order_estimates()
+    return (
+        ("1", census),
+        ("1", check_small_diameters),
+        ("2", check_graphs),
+        ("3", arithmetic),
+        ("4", check_products),
+        ("6a", check_brocot_clock),
+        ("9 10", check_sibling_swaps),
+        ("10", check_first_passages),
+        ("12", check_cycle_covers),
+        ("12a 12b", check_shifted_covers),
+        ("12a 12b", check_oriented_covers),
+        ("12c", check_closing_matchings),
+        ("12d", check_switch_reads),
+        *port_tables.CHECKS,
+        *undisturbed.CHECKS,
+        ("12i.5 12i.6", check_family_examples),
+        ("12i.7 12i.8 12i.9", check_four_cards),
+        *square_twins.CHECKS,
+        ("13", check_correlation_gadget),
+        ("13", check_partial_pins),
+        ("14", check_rook_coefficients),
+        ("17 18", check_fisher_matchings),
+        ("19", check_first_cubic_cover),
+        ("22w", check_alternating_records),
+        ("22x", check_missing_unit_vectors),
+        ("23", check_computation_windows),
+        ("26", check_last_query),
+        ("28", check_lady_branches),
+        ("29", check_three_witnesses),
+        ("30", check_harmonic_payments),
+        ("31", check_first_mark),
+        ("31d.1 31d.2", check_last_payment),
+        ("31d.12", check_three_mark_returns),
+        ("32", check_clause_boundary),
+        ("32a", check_mixed_cut),
+        ("32b", check_parity_clauses),
+        ("32b", check_one_bit_marks),
+        ("32c", check_parity_publication),
+        *signal_game.CHECKS,
+        ("32h 32i", check_first_copy),
+        *walsh_questions.CHECKS,
+        *unfinished_strings.CHECKS,
+        ("34 35 36", check_signed_returns),
+        ("36", check_labouchere),
+        ("36", check_symmetric_cores),
+        ("36a", check_remaining_capital),
+        ("37", check_trial_lists),
+        ("38 39", check_forced_choices),
+        ("38a", check_newton_returns),
+        ("38b 38c", check_radical_lists),
+        ("38d", check_count_polynomials),
+        ("40", check_marked_rows),
+        ("42", check_graph_choice_strings),
+        ("42 44", check_clique_choices),
+        ("43", check_clique_edge_budget),
+        ("45", check_ramsey_deletions),
+        ("46 49", check_pell_deletions),
+        ("47", check_theta_orders),
+        ("47a 48a", check_first_discard),
+        ("48 49a 50", check_terminal_exchanges),
+        ("49 49a", check_pell_records),
+        ("50", check_fixed_order_estimates),
+    )
+
+
+def main():
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="list sections, sources and calls without running")
+    mode.add_argument("--section", help="run checks for one section, e.g. 12i.15 or §12i.15")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("checks require assertions. Remove -O and unset PYTHONOPTIMIZE")
+
+    checks = suite()
+    if args.section is not None:
+        section = args.section.removeprefix("§")
+        checks = [(ids, check) for ids, check in checks if section in ids.split()]
+        if not checks:
+            parser.error(f"no finite check for section {args.section!r}. See --list")
+
+    for ids, check in checks:
+        labels = " ".join("§" + s for s in ids.split())
+        code = check.__code__
+        source = f"experiments/{Path(code.co_filename).name}:{code.co_firstlineno}"
+        print(f"{labels:<23} {source:<40} {check.__name__}()", flush=not args.list)
+        if not args.list:
+            check()
+    if not args.list:
+        print(f"Passed {len(checks)} check{'s' if len(checks) != 1 else ''}")
+
+
+if __name__ == "__main__":
+    main()

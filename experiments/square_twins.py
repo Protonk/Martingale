@@ -3,8 +3,12 @@
 from collections import Counter
 from itertools import combinations, permutations, product
 
-from exceptional_vertices import rook_value
-from undisturbed import complete_covers, cycle_count, spanning_count
+if __package__:
+    from .exceptional_vertices import rook_value
+    from .undisturbed import complete_covers, cycle_count, spanning_count
+else:
+    from exceptional_vertices import rook_value
+    from undisturbed import complete_covers, cycle_count, spanning_count
 
 
 def square_twin_graph(short, inner, outer, reverse):
@@ -95,6 +99,8 @@ def check_twenty():
     for size in range(3):
         for removed in combinations(range(20), size):
             degree, delta = first_difference(*words, removed)
+            if not removed:
+                assert (degree, delta) == (8, -1)
             a, b = (rook_value(g, removed, base) for g in graphs)
             if degree is None:
                 assert a == b
@@ -199,6 +205,10 @@ def pairings(ends):
 
 
 def orientations(pairs, lengths):
+    if len(pairs) != 4 or sorted(v for pair in pairs for v in pair) != list(range(8, 16)):
+        raise ValueError("Pair the eight names 8 through 15 exactly once")
+    if len(lengths) != 4 or any(d < 1 for d in lengths):
+        raise ValueError("Give a positive path length for each of the four pairs")
     paths = [(4, 6, 1), (5, 7, 1)] + [(u, v, d) for (u, v), d in zip(pairs, lengths)]
     return tuple(core_with_paths(paths, reverse) for reverse in (False, True))
 
@@ -214,14 +224,16 @@ def odd_sums(out):
     return tuple(totals)
 
 
+def odd_sum_difference(pairs, lengths):
+    """O(D) − O(E) for the four named cards of §12i.15, in printed order."""
+    left, right = map(odd_sums, orientations(pairs, lengths))
+    return tuple(a - b for a, b in zip(left, right))
+
+
 def check_pairings():
     """Bound Hamiltonicity at the two extreme subdivisions. Test each affine difference on a basis."""
     def winners(pairs, length):
         return tuple(bool(spanning_count(g, 0)) for g in orientations(pairs, (length,) * 4))
-
-    def difference(pairs, lengths):
-        left, right = map(odd_sums, orientations(pairs, lengths))
-        return tuple(a - b for a, b in zip(left, right))
 
     counts = Counter()
     changes = Counter()
@@ -233,10 +245,10 @@ def check_pairings():
         if winner[0] == winner[1]:
             continue
         for lengths in product((2, 3), repeat=4):
-            diff = difference(pairs, lengths)
+            diff = odd_sum_difference(pairs, lengths)
             for i in range(4):
                 longer = tuple(d + 2 * (j == i) for j, d in enumerate(lengths))
-                assert difference(pairs, longer) == diff
+                assert odd_sum_difference(pairs, longer) == diff
             active = tuple(i for i, d in enumerate(diff) if d)
             assert {abs(diff[i]) for i in active} == {2}
             assert len({diff[i] for i in active}) == 1
@@ -306,14 +318,20 @@ def check_one_bit():
     print("Private one-bit strategies and all shared partitions checked for three and four reports")
 
 
+CHECKS = (
+    ("12i.10 12i.14", check_twenty),
+    ("12i.11 12i.13", check_subdivisions),
+    ("12i.12", check_shared_vertex),
+    ("12i.13", check_six_vertices),
+    ("12i.15", check_pairings),
+    ("12i.16", check_late_questions),
+    ("12i.17", check_one_bit),
+)
+
+
 def check_square_twins():
-    check_twenty()
-    check_subdivisions()
-    check_shared_vertex()
-    check_six_vertices()
-    check_pairings()
-    check_late_questions()
-    check_one_bit()
+    for _, check in CHECKS:
+        check()
     print("Square and twins: named cards, sharp subdivision degrees, and shared-vertex triples checked")
 
 

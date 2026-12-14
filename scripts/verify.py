@@ -1,14 +1,17 @@
 """Check local links, immutable evidence, page breaks and the PDF annotations."""
 from functools import cache
 import hashlib
+import inspect
 import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 from edition import BLANK_NOTICE, BLANK_PAGE, LINK, PAGE_BREAK, PAPER, PDF, REV, ROOT, published
+from proofs import locations, statements
 from sources import MANIFEST
 
 
@@ -73,6 +76,50 @@ def evidence(targets):
     print(f"Matched {len(files)} evidence files to {REV[:12]}.")
 
 
+def section_checks(sections, source):
+    """Check the section labels and coverage without running Sage or Lean."""
+    sys.path.insert(0, str(ROOT))
+    from experiments.turnpike import suite
+    checks = suite()
+    targets = {}
+    if len({check for _, check in checks}) != len(checks):
+        raise ValueError("Repeated calculation in the suite")
+    for ids, check in checks:
+        if not ids or set(ids.split()) - sections:
+            raise ValueError(f"Unknown section in {ids!r} for {check.__name__}")
+        inspect.signature(check).bind()
+        code = check.__code__
+        file = Path(code.co_filename).relative_to(ROOT)
+        targets[f"../{file}#L{code.co_firstlineno}"] = ids.split()
+
+    expected = dict(locations())
+    seen = set()
+    for labels, name, _ in statements():
+        for label in labels:
+            if label.startswith("notes/") and (ROOT / label).is_file():
+                continue
+            if not label.startswith("§") or label[1:] not in sections:
+                raise ValueError(f"Unknown heading {label} for {name}")
+        if name not in expected or name in seen:
+            raise ValueError(f"Unknown or duplicate entry in Statements.lean: {name}")
+        seen.add(name)
+        targets[f"../formal/Communication.lean#L{expected[name]}"] = [s[1:] for s in labels]
+    if seen != expected.keys():
+        raise ValueError(f"Missing public theorems: {expected.keys() - seen}")
+    # The PDF points into an immutable revision. Check the line and the section
+    # before freezing a new one, even if the filename still resolves.
+    section = None
+    for line in source.splitlines():
+        title = re.match(r"## (\d\S*)\. ", line)
+        if title:
+            section = title[1]
+        for target in LINK.findall(line):
+            if re.match(r"\.\./(experiments/\w+\.py|formal/Communication\.lean)#L", target):
+                if section not in targets.get(target, []):
+                    raise ValueError(f"Wrong evidence location in §{section}: {target}")
+    print(f"Matched {len(checks)} calculation entries and {len(seen)} Lean theorems.")
+
+
 def edition():
     for line in PAPER.with_name("edition.sha256").read_text().splitlines():
         digest, file = line.split("  ", 1)
@@ -103,6 +150,7 @@ def edition():
             if not re.search(r"^\s*" + re.escape(section) + r"\s", page, re.M):
                 raise ValueError(f"Missing section {section} on page {number}")
         sections.extend(titles)
+    section_checks({s.removesuffix(".") for s in sections}, source)
     i, = (j for j, leaf in enumerate(leaves) if "## A gambler at the end of the universe?" in leaf)
     if (leaves[i-1].strip() != BLANK_NOTICE or pages[i-1].strip() != BLANK_NOTICE
             or "When does he get up?" not in pages[i]

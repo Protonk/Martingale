@@ -187,11 +187,17 @@ def check_stopped_estimates(a):
         assert sum(later) / len(later) == Fraction(1, 4)
 
 
-def check_signal_game():
+def check_clock_estimates():
     for a in (5, 7):
         check_stopped_estimates(a)
+
+
+def check_cycle_extensions():
     for d in range(1, 7):
         check_extensions(d)
+
+
+def check_clock_readings():
     for d in (1, 2):
         timed = Fraction(21 * d, 4)
         for a, blind in [(5, timed), (7, 5 * d)]:
@@ -206,6 +212,11 @@ def check_signal_game():
         for i in range(3):
             assert least_ticks(d, 7, cutoffs, first_digit=i) > timed
         assert least_ticks(d, 7, cutoffs, early_a=1) > timed
+
+
+def check_signs_and_prices():
+    for d in (1, 2):
+        timed = Fraction(21 * d, 4)
         for r in range(d + 1):
             check_first_sign(d, r)
 
@@ -217,11 +228,28 @@ def check_signal_game():
             blind, bought = reply_costs(d, 7, p)
             assert max(blind, bought - price) == max(5 * d, mixed - price / 2)
     check_first_sign(3, 1)
-    print("Extensions through 13 vertices, adaptive first probes, the 1/16 tick on seven vertices and 17 clock prices")
+
+
+def check_product_costs():
     for d in range(1, 5):
         for a in (5, 7):
             check_one_answer(d, a)
     print("Product alone: optimal cost and both first-sign penalties at every undecided length state through d=4")
+
+
+CHECKS = (
+    ("32d 32e", check_clock_estimates),
+    ("32d", check_cycle_extensions),
+    ("32d 32e", check_clock_readings),
+    ("32f", check_signs_and_prices),
+    ("32g", check_product_costs),
+)
+
+
+def check_signal_game():
+    for _, check in CHECKS:
+        check()
+    print("Extensions through 13 vertices, adaptive first probes, the 1/16 tick on seven vertices and 17 clock prices")
 
 
 if __name__ == "__main__":

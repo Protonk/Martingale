@@ -11,10 +11,18 @@ ifneq ($(TEXBIN),)
 export PATH := $(CURDIR)/$(TEXBIN):$(PATH)
 endif
 
-.PHONY: check verify paper lean sources test
+export SECTION
+
+.PHONY: check calculations proofs verify paper lean sources test
 
 check:
-	$(PY) experiments/turnpike.py
+	$(PY) experiments/turnpike.py $(if $(SECTION),--section "$${SECTION}")
+
+calculations:
+	@$(PY) experiments/turnpike.py --list
+
+proofs:
+	@python3 scripts/proofs.py $(if $(SECTION),--section "$${SECTION}")
 
 verify:
 	$(PY) scripts/sources.py
@@ -30,4 +38,5 @@ lean:
 sources:
 	$(PY) scripts/sources.py --fetch
 
+test: override SECTION =
 test: verify check lean

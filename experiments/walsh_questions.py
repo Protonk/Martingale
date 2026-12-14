@@ -181,10 +181,16 @@ def check_questions():
     print("Every two of the 64 questions have a witness; 1536 of 4096 triples disagree")
 
 
+CHECKS = (
+    ("32j", check_weights),
+    ("32k", check_continuations),
+    ("32l 32m", check_questions),
+)
+
+
 def check_walsh_questions():
-    check_weights()
-    check_continuations()
-    check_questions()
+    for _, check in CHECKS:
+        check()
 
 
 if __name__ == "__main__":

@@ -14,3 +14,9 @@ if [ "${1:-}" != "--offline" ]; then
 fi
 lake --wfail build Communication
 lake env leanchecker -v Communication
+if types=$(lake env lean -DwarningAsError=true Statements.lean); then
+    echo "Checked the names in Statements.lean against the compiled module."
+else
+    printf '%s\n' "$types" >&2
+    exit 1
+fi

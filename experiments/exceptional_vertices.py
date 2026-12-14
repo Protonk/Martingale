@@ -8,7 +8,10 @@ from itertools import combinations
 from pathlib import Path
 import sys
 
-from undisturbed import complete_covers, spanning_count
+if __package__:
+    from .undisturbed import complete_covers, spanning_count
+else:
+    from undisturbed import complete_covers, spanning_count
 
 
 def graph_pair(line):
