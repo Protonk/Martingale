@@ -18,29 +18,23 @@ The [page readings](editorial/page-readings.md) record where readers got stuck a
 
 ## Reproduction
 
-Reading requires only the PDF. To check a calculation as you come to it, use the printed section number from the repository root.
-
-| Task | Command |
-|---|---|
-| Locate the finite checks and their source lines | `make calculations` |
-| Run just the pairing calculation in §12i.15 | `make check SECTION=12i.15` |
-| Locate the Lean declarations and their source lines | `make proofs` |
-| Ask Lean for the types, hypotheses and axiom dependencies in §32s | `make proofs SECTION=32s` after `make lean` |
-
-The lists cover different parts of the argument. [Change one path length](CHECKS.md#changing-one-path-length) or [use a theorem in a new proof](CHECKS.md#using-a-lean-theorem) without editing the original.
-
-For the whole edition, use the following commands.
+Reading requires only the PDF. Run these commands from the repository root.
 
 | Command | Result | Requirements |
 |---|---|---|
-| `make verify` | Check files, local links, PDF targets and pagination | SageMath and Poppler |
-| `make check-index` | Read the index back from the book and run the [inspections](index/README.md) | SageMath and Poppler |
+| `make paper` | Rebuild and verify the book | SageMath, Poppler, Pandoc, XeLaTeX, DejaVu Sans Mono |
+| `make verify` | Check files, local links, PDF targets and pagination | SageMath, Poppler |
+| `make check-index` | Check the printed index and run the [inspections](index/README.md) | SageMath, Python 3, Poppler |
+| `make calculations` | List finite calculations by section and source line | SageMath |
 | `make check` | Run the finite calculations | SageMath |
-| `make lean` | Build the formal development and replay its declarations | Git and Elan, network on first run |
-| `make paper` | Typeset the manuscript with its contents and subject index and verify the edition | SageMath, Pandoc, XeLaTeX, DejaVu Sans Mono and Poppler |
-| `make sources` | Retrieve and verify the external editions in the manifest | SageMath, curl and network |
+| `make proofs` | List Lean declarations by section and source line | Python 3 |
+| `make lean` | Build and replay the Lean proofs | Git, Elan, network on first run |
+| `make test` | Run `verify`, `check-index`, `check` and `lean` | As for those four commands |
+| `make sources` | Fetch and verify the external editions | SageMath, curl, network |
 
-`make test` combines verification, the index checks, calculations and Lean. The independent graph censuses have [separate instructions](CHECKS.md#reproducing-the-calculations). The [check workflow](.github/workflows/check.yml) runs on pushes and pull requests.
+To check one section, use its printed number. `make check SECTION=12i.15` runs just the pairing calculation. After `make lean`, `make proofs SECTION=32s` prints the types, hypotheses and axiom dependencies for §32s.
+
+See how to [change one path length](CHECKS.md#changing-one-path-length), [reuse a Lean theorem](CHECKS.md#using-a-lean-theorem) or [reproduce the independent graph censuses](CHECKS.md#reproducing-the-calculations). The [check workflow](.github/workflows/check.yml) runs on pushes and pull requests.
 
 The manuscript, published PDF and edition checksum live in [paper/](paper). The [index sources and checks](index/README.md) live in `index/`. To publish a fork, set [references/repository](references/repository) to your GitHub `owner/repository` and follow [Updating an edition](SOURCES.md#updating-an-edition).
 
