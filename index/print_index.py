@@ -82,12 +82,16 @@ def column(groups):
     return '\n'.join(lines)
 
 
-def index_text(book, items, see, *, internal):
+def index_pages(book, items, see, *, internal):
     columns = arrange(list(blocks(book, items, see, internal=internal)))
     pages = []
     for i in range(0, len(columns), 2):
         pair = [column(c) for c in columns[i:i+2]]
         pages.append(r'\noindent\hbox to\linewidth{' + r'\hskip2em'.join(pair) + r'\hfil}\par')
+    return pages
+
+
+def index_text(pages):
     return '## Subject index\n\n~~~{=latex}\n' + '\n\\clearpage\n'.join(pages) + '\n~~~\n'
 
 
@@ -96,7 +100,7 @@ def draw(path, book, items, see):
     from edition import fonts
     from reading_copy import markdown_document, typeset
     fonts()
-    doc = markdown_document(index_text(book, items, see, internal=False))
+    doc = markdown_document(index_text(index_pages(book, items, see, internal=False)))
     path.write_bytes(typeset(doc, {}, title=f'the master’s tools? | Subject index ({REV[:7]})',
                              first_page=max(p.page for p in book.values())+1))
 

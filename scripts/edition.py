@@ -62,14 +62,56 @@ def prepare_pages(text):
     return PAGE_BREAK.join(pages)
 
 
+def contents(book, index_length):
+    """Group lettered descendants with their numbered section, in reading order."""
+    from print_index import tex
+
+    def entry(key, last):
+        part = book[key]
+        title = re.search(r"^## (?:\d+\. )?(.+)$", part.text, re.M)[1]
+        title = "".join(r"\st{" + tex(s) + "}" if i % 2 else tex(s)
+                        for i, s in enumerate(title.split("~~")))
+        title = "~".join(title.rsplit(" ", 1))
+        number = key if key.isdigit() else ""
+        return line(number, title, part.page, last)
+
+    def line(number, title, start, last):
+        extent = str(start) if start == last else f"{start}--{last}"
+        return rf"\entry{{{number}}}{{{title}}}{{\hyperlink{{page.{start}}}{{{extent}}}}}"
+
+    def column(rows):
+        return r"\vtop{\hsize=\dimexpr.5\linewidth-1em\relax" + "\n" + "\n".join(rows) + "}"
+
+    left = [entry("foreword", book["key"].page), entry("queen", book["queen"].page)]
+    right = []
+    for key in book:
+        if key.isdigit():
+            last = max(p.page for label, p in book.items() if re.match(key + r"(?!\d)", label))
+            (left if int(key) <= 25 else right).append(entry(key, last))
+    right.extend(entry(k, book[k].page) for k in ("end", "thanks"))
+    last = book["thanks"].page
+    right.append(line("", "Subject index", last+1, last+index_length))
+    layout = r"""
+\begingroup
+\newcommand{\entry}[3]{\hbox to\hsize{\setbox0=\hbox{#3}%
+  \makebox[1.5em][r]{#1}\hskip.7em%
+  \vtop{\hsize=\dimexpr\hsize-3em-\wd0\relax\parindent=0pt\raggedright
+        \hyphenpenalty=10000\strut #2\strut\par}\hfil\box0}\vskip .27\baselineskip}
+\noindent\hbox to\linewidth{"""
+    layout += column(left) + r"\hfil" + column(right) + r"}\par\endgroup"
+    return "## Contents\n\n~~~{=latex}\n" + layout + "\n~~~"
+
+
 def main():
     sys.path.insert(0, str(ROOT / "index"))
-    from catalogue import HERE, load
-    from print_index import index_text
+    from catalogue import CONTENTS, HERE, load
+    from print_index import index_pages, index_text
     fonts()
     text = LINK.sub(lambda m: "](" + published(m[1]) + ")", PAPER.read_text(encoding="utf-8"))
-    # Preserve the author's last leaf. Index addresses count the manuscript alone.
-    text += "\n\n" + PAGE_BREAK + "\n\n" + index_text(*load(), internal=True)
+    book, items, see = load()
+    pages = index_pages(book, items, see, internal=True)
+    text = text.replace(CONTENTS, contents(book, len(pages)))
+    text += "\n\n" + PAGE_BREAK + "\n\n" + index_text(pages)
     with TemporaryDirectory() as tmp:
         source = Path(tmp) / PAPER.name
         source.write_text(prepare_pages(text), encoding="utf-8")

@@ -9,6 +9,7 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BOOK = ROOT / 'paper/the-masters-tools.md'
+CONTENTS = '<!-- contents -->'
 OUTPUT = ROOT / 'output/pdf/the-masters-tools-index.pdf'
 REV = (HERE / 'revision').read_text().strip()
 
@@ -41,6 +42,8 @@ def sections(source):
                '<!-- blank page -->': 'blank', '## Conclusion': 'end',
                '## The Holy Spirit': 'thanks'}
     for page, leaf in enumerate(source.split('<!-- page break -->'), 1):
+        if leaf.strip() == CONTENTS:
+            continue  # Generated page. Count its folio without indexing it.
         parts = re.split(r'(?=^## \d)', leaf.strip(), flags=re.M)
         for part in filter(None, parts):
             m = re.match(r'## (\d\S*)\. ', part)

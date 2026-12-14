@@ -110,7 +110,7 @@ blank|81ea1aeef69f4f2ae8d8f805|e3b0c44298fc1c149afbf4c8|empty-leaf
 31d.3|bbda9341e64edab1d22fe3c3|ff938a912d10729fbfd7b0b4|exhibit,exhibit-empty,exhibit-many,exhibit-sol,theory-G,theory-back
 31d.4|19536a1fe0be0d305a1bcc44|514c04bf1ea185e304c2523d|dual-r,r-challenge,r-ring,r-roles,r-smith,r-spent,r-tie,r-wrestle,rank-finite,rows-who
 31d.5|763662bc8f4edaeada6dd792|05cfa16e31b100e90a7b1d5d|dual-least,fixed-rank,r-bell,r-rise,r-schedule,r-when,rank-rise,trace-clock
-31d.6|f35a5e2332df6a08237e4ee5|4ee47818d1db3874e098431a|dual-clock,dual-pc,dual-turn,proof-step,proof-who,r-copy,r-cost,r-equal,r-move,r-now,r-same,r-stop
+31d.6|d6713661363139bceaebf1db|4ee47818d1db3874e098431a|dual-clock,dual-pc,dual-turn,proof-step,proof-who,r-copy,r-cost,r-equal,r-move,r-now,r-same,r-stop
 31d.7|f1daa6b94d8883dd294fe6a9|8b56e3bccae8c2d5cc84abcd|proof-add,proof-bits,proof-dl,proof-h,proof-set,theory-proof
 31d.8|517b1036a0b62255c559832d|1256b4053c1f90c5b2d9c03c|dual-rr,proof-plus,proof-s
 31d.9|80be3c2d7f1b3b9444913d12|9eadf6071a0075844b739068|dual-X,proof-0,proof-l,proof-own

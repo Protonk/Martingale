@@ -1,6 +1,6 @@
 # The subject index
 
-The [subject index](../paper/the-masters-tools.pdf#page=172) follows *The Holy Spirit*. Within each heading the references follow the order of the text. Each blue number takes you to a page of the same PDF, even offline. In the [separate copy](../output/pdf/the-masters-tools-index.pdf) the same numbers open the [book revision](revision) identified in its PDF title. PDF viewers vary in their handling of external page links.
+The [subject index](../paper/the-masters-tools.pdf#page=173) follows *The Holy Spirit*. Within each heading the references follow the order of the text. Each blue number takes you to a page of the same PDF, even offline. The earlier standalone index belongs to [the edition before the contents page](revision) and retains that pagination.
 
 **A wrong answer in the index can be evidence about the proof.** Start with the [inspection record](inspections.md). It includes checks on two answers before subtraction, several corrections to sources, a mistaken attribution in the first index draft and a pair of letters that change their jobs between consecutive pages.
 
@@ -33,14 +33,13 @@ The files group decisions that can be worked on together. A heading can draw fro
 1. Try to answer the question on the proposed page and on the nearest wrong page. If an implication is doing work, check each intermediate assertion and its hypotheses. For a borrowed result, locate the actual passage, write down what the source supplies and inspect each place we use it. Record doubts, including unresolved ones, in [inspections.md](inspections.md).
 2. Edit the local record, links and question. Keep an existing ID when its meaning survives. On splitting a sense, inspect the incoming links as well as the outgoing ones. For the pilot heading *Receipt*, every section with the word or its plural must be classified, including ordinary speech. Other headings are selective.
 3. Run `python3 index/verify_index.py --draft` to test entries and questions even before the next PDF exists. Run `make check-index` to see which readings have changed. Inspect the named differences with `--trace`. For each section actually reread, get its proposed line, for example with `python3 index/verify_index.py --review 12c 31d.4`. Replace just those lines in [reviewed.psv](reviewed.psv) after deciding the questions. There is no command that accepts all changes.
-4. Run `make paper` after changing the manuscript or the printed index. It sets the index from the catalogue after the last manuscript page and checks the internal links. Inspect the pages and commit the book with its sources and edition checksum.
-5. Set [revision](revision) to that commit with `git rev-parse HEAD > index/revision`. Run `make index`, inspect the separate copy and run `make check-index`. Commit the separate PDF and its revision together. This second step lets the external links name the exact book containing the index.
+4. Run `make paper` after changing the manuscript or the printed index. It sets the contents and index and checks their internal links. Inspect the pages, run `make check-index` and commit the book with its sources and edition checksum.
 
 ## Reproduction
 
-`make check-index` uses SageMath, Python 3 and Poppler. It needs neither typesetting software nor the network. In a full checkout it also compares both book files byte for byte with the linked revision. Without the commit history it checks the included files and page destinations locally. The full public check uses the history.
+`make check-index` uses SageMath, Python 3 and Poppler. It checks the index embedded in the current book offline, without typesetting software or Git history.
 
-Both copies use the book’s [Pandoc and XeLaTeX typesetter](../scripts/reading_copy.py) and [build tools](../README.md#reproduction). A change to the number of manuscript pages moves the printed folios automatically.
+The [edition script](../scripts/edition.py) fills the manuscript's `<!-- contents -->` leaf and appends the index using the book’s [Pandoc and XeLaTeX typesetter](../scripts/reading_copy.py). A change to the number of manuscript pages moves the printed folios automatically. The optional historical export command `make index` requires a committed book matching [revision](revision).
 
 [The printer](print_index.py) lays out entries by heading. [The checker](verify_index.py) reads visible text and link positions back from the PDF using Poppler. It checks the headings, the association of each subheading with its number and link, the order, cross-references, bookmarks, folios and question key. It also looks for the section on the corresponding page of the book PDF. [Damage tests](test_index.py) alter copies, including an exchange of two page numbers and their links that preserves every marginal count. [Selected calculations](inspect_math.py) test the mathematics independently of the typography.
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
@@ -120,6 +121,49 @@ def section_checks(sections, source):
     print(f"Matched {len(checks)} calculation entries and {len(seen)} Lean theorems.")
 
 
+def check_contents(leaves, length):
+    """Check the printed entries against manuscript boundaries, including shared pages."""
+    from catalogue import CONTENTS
+    page, = (n for n, leaf in enumerate(leaves, 1) if leaf.strip() == CONTENTS)
+    roots = []
+    for n, leaf in enumerate(leaves, 1):
+        for title in re.findall(r"^## (.+)$", leaf, re.M):
+            if re.match(r"^\d+\. ", title) or title in (
+                    "For~~e~~word", "What will you find there?", "Conclusion", "The Holy Spirit"):
+                roots.append((n, re.sub(r"^(\d+)\. ", r"\1 ", title.replace("~~", ""))))
+    roots.append((len(leaves)+1, "Subject index"))
+    expected = []
+    for i, (start, title) in enumerate(roots):
+        end = max(start, roots[i+1][0]-1) if i+1 < len(roots) else length
+        if end == page:
+            end -= 1
+        extent = str(start) if start == end else f"{start}–{end}"
+        expected.append((title, extent, f"{PDF.stem}.html#{start}"))
+
+    xml = ET.fromstring(subprocess.check_output([
+        "pdftohtml", "-xml", "-zoom", "1", "-i", "-nomerge", "-f", str(page),
+        "-l", str(page), "-stdout", PDF.name], cwd=PDF.parent))
+    if [e.get("page") for e in xml.iter("item") if e.text == "Contents"] != [str(page)]:
+        raise ValueError("Missing or misplaced Contents bookmark")
+    actual, words = [], []
+    for t in xml.find("page").findall("text"):
+        if float(t.get("top")) > 734:
+            continue
+        text = unicodedata.normalize("NFKC", "".join(t.itertext())).strip()
+        link = t.find(".//a")
+        if link is not None:
+            actual.append((" ".join(" ".join(words).split()), text, link.get("href")))
+            words = []
+        elif text != "Contents":
+            words.append(text)
+    if actual != expected or words:
+        raise ValueError(f"Check contents titles, ranges and links. Missing {set(expected)-set(actual)}, "
+                         f"unexpected {set(actual)-set(expected)}")
+    if f"{PDF.name}#page={page})" not in (ROOT / "README.md").read_text():
+        raise ValueError("Update the Contents link in README.md")
+    print(f"Verified {len(actual)} contents entries on page {page}.")
+
+
 def edition():
     for line in PAPER.with_name("edition.sha256").read_text().splitlines():
         digest, file = line.split("  ", 1)
@@ -139,7 +183,8 @@ def edition():
     leaves = source.split(PAGE_BREAK)
     sys.path.insert(0, str(ROOT / "index"))
     from verify_index import check as check_index
-    index_pages = check_index(None)
+    index_pages = check_index()
+    check_contents(leaves, len(pages))
     if len(pages) != len(leaves) + index_pages:
         raise ValueError("Unexpected page count. Check for a section extending onto a second page.")
     for path in (ROOT / "README.md", ROOT / "index/README.md"):

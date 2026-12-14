@@ -52,6 +52,10 @@ I hope that a reader of this book can do all of the math in it. I also know that
 
 <!-- page break -->
 
+<!-- contents -->
+
+<!-- page break -->
+
 ## 0. Two households, both alike in dignity
 
 > *Heads or Tails*
@@ -3296,7 +3300,7 @@ We can wire the machine to halt on equality. Compare before overwriting. If it h
 
 Leave out the instruction to halt and the machines will go on answering one another. Once a copy is due, a copy is due forever.
 
-Return to the question on page 4, using programs for the parts. Take a fixed template with one setting $A$ and write $d(A)$ for its complete description. The program built from it runs $f(A)$ and writes $d(f(A))$. At each position $A$ where the program obeys the rule,
+Return to the question in §0, using programs for the parts. Take a fixed template with one setting $A$ and write $d(A)$ for its complete description. The program built from it runs $f(A)$ and writes $d(f(A))$. At each position $A$ where the program obeys the rule,
 $$
        C_{d(A)}()=d(A)\qquad\longleftrightarrow\qquad
                        \text{no further receipt is possible at }A .

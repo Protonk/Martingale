@@ -6,7 +6,7 @@ import subprocess
 import unicodedata
 from xml.etree import ElementTree
 
-from catalogue import (HERE, ROOT, BOOK, OUTPUT, REV, alphabet, check_questions,
+from catalogue import (HERE, ROOT, BOOK, REV, alphabet, check_questions,
                        load, question_sections, require, review, rows, verify_review)
 
 
@@ -55,7 +55,7 @@ def printed(pdf, first=1):
     return ElementTree.fromstring(subprocess.check_output(args, cwd=pdf.parent))
 
 
-def read_back(xml, *, internal=False):
+def read_back(xml, *, internal=True):
     """Rebuild the columns from visible Latin Modern text, keeping links on the same line."""
     cards, references, headings, letters = [], [], [], []
     last_book_page = len(BOOK.read_text().split('<!-- page break -->'))
@@ -179,8 +179,8 @@ def draft():
     return book, items, see, questions
 
 
-def check(pdf=OUTPUT):
-    """Pass None during the book build, before its separate download is pinned."""
+def check(pdf=None):
+    """Check the current book. Only compare a separate PDF for an explicit export."""
     book, items, see, questions = draft()
     verify_review(book, items, list(rows(HERE/'reviewed.psv', 4)))
     size = book_pages(book)

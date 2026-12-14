@@ -47,7 +47,7 @@ Truncation can only lower the mean. Even that lower bound contradicts the publis
 
 ## A name can survive a change of meaning
 
-**R and G, §§22a, 31d and 31d.2–31d.7** (`theory-r`, `theory-sign`, `theory-back`, `theory-frag`, `proof-who`). At p. 63, $R=F+\theta$. On p. 107 the gambler works in $R=T+E_+$. That theory proves $\neg\theta$ by §7 and even proves the inconsistency of the earlier R by (30). On p. 108 the earlier theory returns as $G=F+\theta$. The proposed certifying fragment called G on p. 102 is called U when the machine needs it on p. 111. Reading the same letter throughout would put the wrong theory in the proof search. The local definitions support the argument. The question key now checks the two changes separately.
+**R and G, §§22a, 31d and 31d.2–31d.7** (`theory-r`, `theory-sign`, `theory-back`, `theory-frag`, `proof-who`). In §22a, $R=F+\theta$. In §31d.2 the gambler works in $R=T+E_+$. That theory proves $\neg\theta$ by §7 and even proves the inconsistency of the earlier R by (30). In §31d.3 the earlier theory returns as $G=F+\theta$. The proposed certifying fragment called G in §31d is called U when the machine needs it in §31d.6. Reading the same letter throughout would put the wrong theory in the proof search. The local definitions support the argument. The question key now checks the two changes separately.
 
 **The unit of a clock, §§22f–22g** (`fixed-exp`, `fixed-index`). In the first test k is an exponent on the fixed Levin search. In the second it bounds indices of graph deciders. Failure of the second test requires a counterexample to each candidate. Nesting survives the change and the form of a witness changes.
 
