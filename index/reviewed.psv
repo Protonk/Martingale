@@ -13,7 +13,7 @@ queen|1823b259b19a64ce8aed7775|79f7164548b1118fa54f1c2f|key-queen
 7|0709df7f105ca7696331a695|4c3e1b40cf48951010682017|K-def,K-graph,K-hard,K-ind,K-order,dual-p,early-sign,trace-input
 8|facdb4c95fb79d244c03da14|3647b8308a4e704eb40a5720|K-agree,K-cons,K-theory,K-transfer,ax-agree,dual-K,dual-std,early-test,trace-step
 8a|7b84f9f7bbdb953f9e501a28|734b4d240ef3c44fc74ab5f2|K-self,K-sign,K-silent
-8b|da80f54bce508dc7315419f3|65e7c87c463db4a237cf2c2e|K-comparison,K-ordering,K-wrestler,dual-std2
+8b|e157d7bb9618c122bb8aced6|65e7c87c463db4a237cf2c2e|K-comparison,K-ordering,K-wrestler,dual-std2
 9|71112a4cd7727f59adb3dac9|c9c3e1575fc6fed925142b2f|tape-decide,tape-diff,tape-search,tape-swap
 9a|448f0611b794704305e35fb6|c249158ad28fed86d010e25c|dual-tp,norm-two,tape-base,tape-classes,tape-normal,tape-part
 10|fb654bf932a36e1e2d127e3f|b9b431991030dcea0d12107a|fixed-lev,norm-swap,tape-bound,tape-fixed,tape-quarter,tape-time,tape-word

@@ -356,6 +356,15 @@ Have $g$ copy $e$ until it sees a proof of $U_g\to C$, when it enters a silent l
 
 ## 8b. The spectator
 
+> *Following the match*
+>
+> ```
+> s[99],*r=s,*d,c;main(a,b){char*v=1[d=b];for(;c=*v++%93;)for(b=c&2,b=c%7?a&&(c&17
+> ?c&1?(*r+=b-1):(r+=b-1):syscall(4-!b,b,r,1),0):v;b&&c|a**r;v=d)main(!c,&a);d=v;}
+> ```
+>
+> — Kang Seonghoon, [“Brainfuck interpreter in 2 lines of C”](https://j.mearie.org/post/1181041789/brainfuck-interpreter-in-2-lines-of-c) (2010).
+
 Put two machines inside the squared circle. Let both of them know the rules. Let both of them see every move. Which one is wrestling?
 
 Make a copy $J$ of $K$. On input $x$ have it run the very same enumeration for $|x|$ steps and retain the first sign of the very same sentence $\theta$. Have it decide $L_p(x)$ whatever the sign. Leave $K$ as it was. Neither machine is allowed to bring a single bit from one execution to the next.
