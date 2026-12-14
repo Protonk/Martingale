@@ -17,6 +17,9 @@ PAGE_BREAK = "<!-- page break -->"
 BLANK_NOTICE = "[This Page is Intentionally Left Blank]"
 BLANK_PAGE = "<!-- blank page -->"
 LINK = re.compile(r"\]\(([^()\s]+)\)")
+REPOSITORY = (ROOT / "references/repository").read_text().strip()
+if not re.fullmatch(r"[A-Za-z0-9-]+/(?!\.{1,2}$)[A-Za-z0-9._-]+", REPOSITORY):
+    raise ValueError("Expected a GitHub owner/repository in references/repository.")
 REV = (ROOT / "references/edition").read_text().strip()
 if not re.fullmatch("[0-9a-f]{40}", REV):
     raise ValueError("Expected a full commit for the accompanying calculations.")
@@ -31,7 +34,7 @@ def published(target):
     file = (PAPER.parent / unquote(url.path)).resolve(strict=True)
     path = quote(file.relative_to(ROOT).as_posix())
     fragment = "#" + url.fragment if url.fragment else ""
-    return f"https://github.com/Protonk/Martingale/blob/{REV}/{path}{fragment}"
+    return f"https://github.com/{REPOSITORY}/blob/{REV}/{path}{fragment}"
 
 
 def fonts():
@@ -109,7 +112,7 @@ def main():
     fonts()
     text = LINK.sub(lambda m: "](" + published(m[1]) + ")", PAPER.read_text(encoding="utf-8"))
     book, items, see = load()
-    pages = index_pages(book, items, see, internal=True)
+    pages = index_pages(book, items, see)
     text = text.replace(CONTENTS, contents(book, len(pages)))
     text += "\n\n" + PAGE_BREAK + "\n\n" + index_text(pages)
     with TemporaryDirectory() as tmp:
@@ -117,7 +120,8 @@ def main():
         source.write_text(prepare_pages(text), encoding="utf-8")
         data = render_paper(source)
     PDF.write_bytes(data)
-    files = [PAPER, PDF, ROOT / "references/edition", ROOT / "scripts/reading_copy.py",
+    files = [PAPER, PDF, ROOT / "references/repository", ROOT / "references/edition",
+             ROOT / "scripts/reading_copy.py",
              Path(__file__).resolve(), HERE / "print_index.py", HERE / "catalogue.py",
              HERE / "links.psv", *sorted((HERE / "cells").glob("*.psv"))]
     PAPER.with_name("edition.sha256").write_text("".join(

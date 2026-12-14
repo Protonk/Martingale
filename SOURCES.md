@@ -32,7 +32,11 @@ The release was built with SageMath 10.9, Pandoc 3.12.1, XeTeX 0.999998 from TeX
 
 ## Updating an edition
 
-Commit any changed evidence first. Set [references/edition](references/edition) to that full commit with `git rev-parse HEAD > references/edition`, then run `make paper`. Markdown links remain relative. The PDF uses that commit for programs, reports and included papers so a downloaded copy continues to point to its own evidence. When changing an imported source, record the new revision and SHA-256 in the manifest and run `make sources`. Ordinary prose revisions need no change of evidence.
+The PDF turns relative manuscript links into links to files at a specific GitHub commit. [references/repository](references/repository) supplies the GitHub `owner/repository` and [references/edition](references/edition) supplies the full commit ID. The build reads both from the checkout, even without a Git remote. Citations to external editions keep their original URLs.
+
+To publish a fork, put its `owner/repository` in `references/repository`. Use the existing evidence commit if your fork contains it and the evidence is unchanged. Otherwise commit the evidence first and run `git rev-parse HEAD > references/edition`. Make sure readers can reach that commit in the named repository.
+
+Run `make paper` and `make check-index`. Commit the settings with the manuscript, PDF and `paper/edition.sha256`. Ordinary prose revisions need no change of evidence. When changing an imported source, record the new revision and SHA-256 in the manifest and run `make sources`.
 
 ## Provenance and reuse
 

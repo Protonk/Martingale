@@ -1,6 +1,6 @@
 # Martingale
 
-[**the master's tools?**](paper/the-masters-tools.pdf) · [Download the PDF](https://raw.githubusercontent.com/Protonk/Martingale/main/paper/the-masters-tools.pdf) · [Read the manuscript](paper/the-masters-tools.md)
+[**the master's tools?**](paper/the-masters-tools.pdf) · [Download the PDF](paper/the-masters-tools.pdf?raw=true) · [Read the manuscript](paper/the-masters-tools.md)
 
 [Contents](paper/the-masters-tools.pdf#page=4) · [Subject index](paper/the-masters-tools.pdf#page=173) · [Inspect an entry or report an error](index/README.md)
 
@@ -40,6 +40,8 @@ For the whole edition, use the following commands.
 | `make paper` | Typeset the manuscript with its contents and subject index and verify the edition | SageMath, Pandoc, XeLaTeX, DejaVu Sans Mono and Poppler |
 | `make sources` | Retrieve and verify the external editions in the manifest | SageMath, curl and network |
 
-`make test` combines verification, the index checks, calculations and Lean. The independent graph censuses have [separate instructions](CHECKS.md#reproducing-the-calculations). The [public checks](https://github.com/Protonk/Martingale/actions) run on pushes and pull requests.
+`make test` combines verification, the index checks, calculations and Lean. The independent graph censuses have [separate instructions](CHECKS.md#reproducing-the-calculations). The [check workflow](.github/workflows/check.yml) runs on pushes and pull requests.
+
+The manuscript, published PDF and edition checksum live in [paper/](paper). The [index sources and checks](index/README.md) live in `index/`. To publish a fork, set [references/repository](references/repository) to your GitHub `owner/repository` and follow [Updating an edition](SOURCES.md#updating-an-edition).
 
 The manuscript and [author’s texts](paper/components) are by Adam Hyland. The paper credits the individual contributions and sources. See [provenance and reuse](SOURCES.md#provenance-and-reuse).

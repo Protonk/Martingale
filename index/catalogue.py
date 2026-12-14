@@ -10,8 +10,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BOOK = ROOT / 'paper/the-masters-tools.md'
 CONTENTS = '<!-- contents -->'
-OUTPUT = ROOT / 'output/pdf/the-masters-tools-index.pdf'
-REV = (HERE / 'revision').read_text().strip()
 
 
 def require(ok, message):

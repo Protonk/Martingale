@@ -1,6 +1,6 @@
 # The subject index
 
-The [subject index](../paper/the-masters-tools.pdf#page=173) follows *The Holy Spirit*. Within each heading the references follow the order of the text. Each blue number takes you to a page of the same PDF, even offline. The earlier standalone index belongs to [the edition before the contents page](revision) and retains that pagination.
+The [subject index](../paper/the-masters-tools.pdf#page=173) follows *The Holy Spirit*. Within each heading the references follow the order of the text. Each blue number takes you to a page of the same PDF, even offline.
 
 **A wrong answer in the index can be evidence about the proof.** Start with the [inspection record](inspections.md). It includes checks on two answers before subtraction, several corrections to sources, a mistaken attribution in the first index draft and a pair of letters that change their jobs between consecutive pages.
 
@@ -39,7 +39,7 @@ The files group decisions that can be worked on together. A heading can draw fro
 
 `make check-index` uses SageMath, Python 3 and Poppler. It checks the index embedded in the current book offline, without typesetting software or Git history.
 
-The [edition script](../scripts/edition.py) fills the manuscript's `<!-- contents -->` leaf and appends the index using the book’s [Pandoc and XeLaTeX typesetter](../scripts/reading_copy.py). A change to the number of manuscript pages moves the printed folios automatically. The optional historical export command `make index` requires a committed book matching [revision](revision).
+The [edition script](../scripts/edition.py) fills the manuscript's `<!-- contents -->` leaf and appends the index using the book’s [Pandoc and XeLaTeX typesetter](../scripts/reading_copy.py). A change to the number of manuscript pages moves the printed folios automatically.
 
 [The printer](print_index.py) lays out entries by heading. [The checker](verify_index.py) reads visible text and link positions back from the PDF using Poppler. It checks the headings, the association of each subheading with its number and link, the order, cross-references, bookmarks, folios and question key. It also looks for the section on the corresponding page of the book PDF. [Damage tests](test_index.py) alter copies, including an exchange of two page numbers and their links that preserves every marginal count. [Selected calculations](inspect_math.py) test the mathematics independently of the typography.
 

@@ -6,24 +6,8 @@ import subprocess
 import unicodedata
 from xml.etree import ElementTree
 
-from catalogue import (HERE, ROOT, BOOK, REV, alphabet, check_questions,
+from catalogue import (HERE, BOOK, alphabet, check_questions,
                        load, question_sections, require, review, rows, verify_review)
-
-
-def imprint():
-    require(re.fullmatch('[0-9a-f]{40}', REV), 'index/revision needs a full commit')
-    # A shallow checkout or source archive may not contain the book commit.
-    if (ROOT/'.git').exists():
-        exists = subprocess.run(['git', 'cat-file', '-e', REV + '^{commit}'], cwd=ROOT,
-                                stderr=subprocess.DEVNULL).returncode == 0
-        if not exists:
-            require(subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'],
-                                            cwd=ROOT).strip() == b'true', 'unknown index revision')
-            return
-        for path in (BOOK, BOOK.with_suffix('.pdf')):
-            current = subprocess.check_output(['git', 'show', REV + ':' + str(path.relative_to(ROOT))],
-                                              cwd=ROOT)
-            require(current == path.read_bytes(), f'index/revision does not match {path.name}')
 
 
 def book_pages(book):
@@ -55,18 +39,17 @@ def printed(pdf, first=1):
     return ElementTree.fromstring(subprocess.check_output(args, cwd=pdf.parent))
 
 
-def read_back(xml, *, internal=True):
+def read_back(xml):
     """Rebuild the columns from visible Latin Modern text, keeping links on the same line."""
     cards, references, headings, letters = [], [], [], []
     last_book_page = len(BOOK.read_text().split('<!-- page break -->'))
-    offset = last_book_page if internal else 0
     fonts = {f.get('id'): f for f in xml.iter('fontspec')}
     # Letter paper, .85 inch margins, a two-em gutter and a one-em indent.
     em = 10.9091
     bounds = [(61.2, 306-em), (306+em, 550.8)]
     for n, page in enumerate(xml.findall('page'), 1):
         columns = [[], []]
-        require(int(page.get('number')) == n+offset, f'index page {n}, wrong physical page')
+        require(int(page.get('number')) == n+last_book_page, f'index page {n}, wrong physical page')
         require((page.get('width'), page.get('height')) == ('612', '792'),
                 f'index page {n}, check paper size')
         title, folio = [], []
@@ -115,11 +98,7 @@ def read_back(xml, *, internal=True):
                     require(abs(y-top) < 1 and x > stop+3 and abs(edge-end) < .1
                             and label.isdecimal(), f'index page {n}, missing locator for {head} / {sense}')
                     # Poppler resolves named PDF destinations to physical pages.
-                    if internal:
-                        target = BOOK.with_suffix('.html').name + '#' + label
-                    else:
-                        target = ('https://raw.githubusercontent.com/Protonk/Martingale/'
-                                  + REV + '/paper/the-masters-tools.pdf#page=' + label)
+                    target = BOOK.with_suffix('.html').name + '#' + label
                     require(link == target,
                             f'index page {n}, wrong link for {head} / {sense} at {label}')
                     cards.append((head, sense, int(label)))
@@ -129,7 +108,7 @@ def read_back(xml, *, internal=True):
                 last = y
                 if abs(x-left) < .1:
                     if len(label) == 1:
-                        letters.append((label, n+offset))
+                        letters.append((label, n+last_book_page))
                         head = None
                     else:
                         head = label
@@ -144,8 +123,8 @@ def read_back(xml, *, internal=True):
                         pending = (y, label, edge)
             require(not pending and head, f'index page {n}, stranded heading or entry {pending}')
     outline = [(a.text, int(a.get('page'))) for a in xml.iter('item')]
-    index_outline = [(s, p) for s, p in outline if p > offset or s == 'Subject index']
-    require(index_outline == [('Subject index', 1+offset)] + letters, 'check the index bookmarks')
+    index_outline = [(s, p) for s, p in outline if p > last_book_page or s == 'Subject index']
+    require(index_outline == [('Subject index', 1+last_book_page)] + letters, 'check the index bookmarks')
     require([letter for letter, _ in letters] == sorted({h[0].upper() for h in headings}),
             'duplicate or misplaced letter')
     return cards, references, headings
@@ -179,24 +158,19 @@ def draft():
     return book, items, see, questions
 
 
-def check(pdf=None):
-    """Check the current book. Only compare a separate PDF for an explicit export."""
+def check():
     book, items, see, questions = draft()
     verify_review(book, items, list(rows(HERE/'reviewed.psv', 4)))
     size = book_pages(book)
     first = 1 + max(p.page for p in book.values())
-    copies = [('Book', printed(BOOK.with_suffix('.pdf'), first), True)]
-    if pdf is not None:
-        imprint()
-        copies.append(('Separate index', printed(pdf), False))
-    for name, xml, internal in copies:
-        require(len(xml.findall('page')) == size, f'{name} index length changed')
-        recovered = read_back(xml, internal=internal)
-        compare(book, items, see, recovered)
-        check_questions(book, recovered[0], questions)
-        print(f'{name} checked against {len(book)} passages, {len(recovered[2])} headings, '
-              f'{len(recovered[0])} locators, {len(recovered[1])} cross-references, '
-              f'{len(questions)} questions.')
+    xml = printed(BOOK.with_suffix('.pdf'), first)
+    require(len(xml.findall('page')) == size, 'book index length changed')
+    recovered = read_back(xml)
+    compare(book, items, see, recovered)
+    check_questions(book, recovered[0], questions)
+    print(f'Book checked against {len(book)} passages, {len(recovered[2])} headings, '
+          f'{len(recovered[0])} locators, {len(recovered[1])} cross-references, '
+          f'{len(questions)} questions.')
     return size
 
 

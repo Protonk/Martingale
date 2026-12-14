@@ -13,7 +13,7 @@ endif
 
 export SECTION
 
-.PHONY: check calculations proofs verify paper index check-index lean sources test
+.PHONY: check calculations proofs verify paper check-index lean sources test
 
 check:
 	$(PY) experiments/turnpike.py $(if $(SECTION),--section "$${SECTION}")
@@ -31,11 +31,6 @@ verify:
 paper:
 	$(PY) scripts/edition.py
 	$(MAKE) verify
-
-index:
-	$(PY) index/inspect_math.py
-	$(PY) index/print_index.py
-	python3 index/test_index.py
 
 check-index:
 	python3 index/verify_index.py
