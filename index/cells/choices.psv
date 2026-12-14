@@ -1,0 +1,97 @@
+core-clock|34|Clock|charging reduced length|same clock test
+core-id|34|Self-reduction|idempotent shortening, (41)|Idempotence gives
+core-core|34|Cores|shortest miss after erasure|first length of a satisfiable core
+core-path|34|Erasure|a path with fixed endpoints|append the path
+sgn-return|35|Return|signed path with fixed endpoints|legal sign words form
+sgn-what|35|What a Return Remembers|parity of completed divisions|parity of the number of completed
+sgn-gray|35|Gray code|legal words on a path|in this order are $G(2j)$
+sgn-out|35|Error|two wrong edges, right endpoint|endpoint is right
+sgn-rank|35|Rank|transcript with an unseen sign, (42)|kernel gives
+bet-count|36|Labouchere cycle|nine bets or ten, Figure 3|Page 269 declares
+bet-inv|36|Labouchere cycle|capital before a bet and final profit|profit plus the sum
+bet-rh|36|Rabung and Hyland|completion count and capital|John Rabung and Jim Hyland
+bet-59|36|Gambler|the order that requires sixty units|requires 60
+bet-order|36|First miss|naming versus observing a failed trial|To name a word
+bet-p|36|SAT search|successes at a prescribed length|prescribed path length
+bet-core|36|Cores|two copies of a clause family|two-copy problem
+bet-money|36a|Gambler|cash in hand and cash required|With 53
+bet-begin|36a|Labouchere cycle|most expensive continuation|costliest continuation
+bet-last|36a|Stopping|price of waiting for the last payment|his own price
+bet-model|36a|Models|conditional example with the last dollar|initial self-embedding
+bet-x|36a|Working clock|record at a finite length|least clock passing
+short-prop|37|Cores|cover by short solvers|covers $X_L$, there is a computable
+short-weights|37|SAT search|one distribution against short solvers|probability weights
+short-money|37|Randomness|choosing a slot with fair bits|A uniform slot
+short-proof|37|Refutation|cover still to be excluded|exclude a cover
+var-force|38|Forced variable|SAT criterion, (44)|right on every forced variable
+var-two|38|Forced variable|two encodings of one choice, (45)|one literal sign
+var-fail|38|Self-reduction|last satisfiable prefix|last satisfiable prefix
+var-tri|38|Triangle|excess in Hamming distance|normalized Hamming
+var-ex|38|First miss|positive excess for a solver|input of positive excess
+var-precision|38a|Triangle|resolution needed at the relay|Computing the normalized launch height
+var-newton|38a|Newton's method|period two and cubic convergence|period two
+var-rem|38a|Unit clauses|making a forced bit visible|three fresh positive
+rad-t|38b|Square roots|angle halving and radical truncation|One more square root
+rad-cook|38b|Ramanujan's radical|how much work can be shared|John D. Cook
+rad-round|38b|Rounding|radical at the seventh term|R_6<23/8<R_7
+rad-cost|38c|Ramanujan's radical|quadratic cost of exact outputs|quadratic upper bound
+rad-prime|38c|Square roots|large primes and rows of radicals|Dropping $O(
+rad-log|38c.1|Logarithms|natural logarithm as a free key|natural logarithm
+rad-s|38c.1|Schanuel's conjecture|real case and square roots, Theorem 1.1|Grant the real case
+rad-order|38c.1|Square roots|order of exponential and logarithm|order of the keys
+rad-check|38c.1|Builder and verifier|checking by repeated squaring|Square it $m$ times
+poly-line|38d|Chebyshev polynomials|linkage and straight line|a linkage
+poly-best|38d|Counting|approximation on actual counts|least charge $e$
+poly-discrete|38d|Error|integer counts or a whole interval|the charge falls
+poly-c|38d|Chebyshev polynomials|best approximation on the interval|an optimal polynomial
+fail-two|39|Forced variable|both calls missed on a restriction|first loss of a failed
+fail-twoans|39|Error|what relative answers can reveal|Relative answers alone
+fail-table|39|Tableau|forced choices with added units|consistent added units
+oracle-hop|40|Relativization|Hopcroft's observation|Hopcroft wrote
+oracle-one|40|Oracles|random marks and a fixed query set|random-oracle argument
+oracle-two|41|Oracles|keeping the graph language fixed|original proof enumeration
+oracle-h|41|Diagonalization|binary exponent and exponential time|binary exponent
+oracle-keep|41|K, graph program|both oracles and a fixed proof scan|With no first positive proof
+drop|42|Clique|a drop after one insertion, (49)|absence of a drop
+drop-unit|42|Unit clauses|edge bit and selector|one unit per edge
+drop-small|42|Triangle|monotonicity on four vertices|23 contain a triangle
+bare|43|Clique|edge budget around a bare clique|neighbourhood of every bare clique
+bare-capped|43|Error|two triangles and a capped solver|drop for the capped solver
+trace|44|Clique|destroying a trace, keeping the answer|destroys this trace
+trace-insert|44|Matchings|monotone circuits and insertion|bipartite perfect matching
+trace-one|44|Refutation|what remains to obtain a drop|arithmetic refutation
+trace-min|44|Monotonicity|absent edges in accepting traces|least-width trace
+ramsey|45|Ramsey theorem|successive subset sizes, (51)|Apply finite Ramsey
+ramsey-u|45|Common errors|deletions preserving a miss|resulting graph is still missed
+ramsey-layer|45|Clique|last layer with a common miss|Deriving the starting miss
+lovasz|46|Lovász theta|precision of the test on the complement|deterministic polynomial-time rational
+theta-67|46|Rounding|67 vertices near the boundary|The finer precision
+theta-delete|46|Clique|test after a vertex deletion, (52)|Rescan in a fixed priority order
+theta-final|46|Terminal set|a clique or a gap in the colouring test|contains a $k$-clique
+theta-a|47|Deletion order|triangle and pentagon in each part|triangle and a pentagon
+theta-fix|47|Deletion order|repair by deleting two vertices|failed orders
+theta-alter|47a|Triangle|two possible triangles on four labels|Their unique triangles
+theta-pair|47a|Deletion cards|labelled edges versus deletion bits|labelled edge lists differ
+theta-many|48|Clique|large family of equal deletion answers|can empty a set of copies
+theta-type|48|Pentagons|independent copies of each type|twenty pentagons
+theta-order|48|Deletion order|bound under hidden labelling, (55)|chosen before the labelling
+theta-role|48a|Deletion order|disclosing roles after the first discard|disclosed immediately
+theta-2|48a|Clique|CNF for the two choices|ordinary clique CNF
+theta-gap|49|Lovász theta|induced values and quarter midpoints|Take a nearest midpoint
+theta-good|49|Rounding|quarter-grid margin on every subset|sixteen times the error
+theta-gust|49|Gustafson, John|integer comparison for binary16|John Gustafson
+theta-small|49|Rounding|one integer short after squaring|one integer short
+theta-pell|49|Pell equation|powers of 161 + 72√5|To keep the difference equal
+theta-pell-b|49|Brocot, Achille|table of signed errors|Adding $(191,23)$
+theta-brocot|49a|Brocot, Achille|gear limits for Mercury|train for Mercury
+theta-size|49a|Rounding|record deficit at each size|least deficit
+theta-recur|49a|Chebyshev polynomials|recurrence for the Pell numerators|Both sequences start
+theta-parts|49a|Pell equation|first fit of the second value|155 parts
+theta-ex|49a|Terminal set|exchange test, (56)|Mark every member
+theta-x|50|Pentagons|marking all representatives of a type|marked by exchange
+theta-cert|50|Clique|recovering vertices by exchanges|Discard the vertices
+theta-natural|50|Logarithms|natural logarithm in the trial count|natural logarithm
+theta-preset|50|Deletion order|fixed orders and adaptive exchanges|every order in advance
+end-in|end|Genre|the circus|goddamn circus
+end-maker|end|Builder and verifier|making the book|robots that lie
+end-teach|thanks|Teachers|the author's acknowledgments|debt to my teachers

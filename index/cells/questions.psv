@@ -1,0 +1,54 @@
+ask-index|32|Communication|one-way Index problem|one-way argument
+ask-unit|32|Unit clauses|recovering a prefix from answers|one collision
+ask-row|32|Answer rows|distinct prefixes and collisions|different rows
+ask-keep|32a|Parity|reads before and after the cut|Both strings have
+ask-bound|32a|Rank|bound for named states|each named state
+ask-replay|32a|Communication|mark with one common continuation|one common continuation
+ask-bit|32b|Parity|one bit kept for a later question|one bit of $u$
+ask-probe|32b|Queries|further probes after one bit|further probes.
+ask-copy|32c|Reversibility|record needed to invert delivery|index within the fibre
+ask-cert|32c|Certificates|length and number of fields read|shortest certificate on a given
+ask-time|32c|Parity|time of writing the answer|write-once
+clock-land|32d|Landfall|short paper, choosing when to signal|the reader decides when
+clock-time|32d|Martingale|mean at Alice's signal|bounded martingale
+clock-bob|32d|Clock|what Bob sees|Bob sees only
+clock-judge|32d|Alice and Bob|changing the shorter cycle|Bob adjoins
+clock-t|32e|Clock|disclosing the signal time|Give Bob the time
+clock-a|32e|Alice and Bob|compulsory extra sign reads|compulsory at the optimum
+clock-u|32e|Martingale|decisions conditional on time|Bob forces $B$ if
+clock-p|32f|Clock|reading signs first|distinct signs of $B$
+clock-opt|32f|Alice and Bob|buying a reading, or waiting for free|buy the clock reading
+clock-one|32g|Alice and Bob|one sign product, no signal|There is no signal
+clock-min|32g|Queries|first sign read in an optimal test|before reading a single sign
+alice-instance|32h|Alice and Bob|one formula consistent with all reads|giving a single formula
+alice-pad|32h|Padding|appending a tautology|one copy of the fixed clause
+alice-copy|32i|Padding|first successful copy|one $r$
+alice-answers|32i|SAT search|lifting a verified assignment|Restrict each verified answer
+alice-jump|32i|First miss|one transition per missed length|For each missed length
+walsh-prefix|32j|Walsh coefficients|prefix weights and sampling|the two children
+walsh-cancel|32j|Cancellation|flipping a mask bit|cancels the cross term
+walsh-list|32k|Walsh coefficients|deterministic list of candidate words|deterministic construction
+walsh-marks|32k|Communication|one extra probe and the mark count|one further read
+walsh-w|32l|Walsh coefficients|one change in a row|one nonzero
+walsh-answers|32l|Witnesses|answers supported by different words|false word
+walsh-fail|32m|Witnesses|common witness for any two questions|Every two questions
+walsh-cor|32m|Walsh coefficients|zero on every satisfying word|failure concerns recovery
+sample-size|32n|Sampling|minimum unfinished strings, word and bit|strings of $d$ bits
+sample-same|32n|Counting|words, blanks and a single bit|always the distinguished
+sample-address|32o|Sampling|bucket construction for word addresses|Divide the words
+sample-blank|32o|Addresses|returning a blank on a prefix|Return a blank
+sample-selector|32p|Sampling|second toss and selector circuit|add a selector bit
+sample-dist|32p|Error|variation distance in sampling|total variation
+sample-law|32q|Sampling|same law or same individual tosses|each individual coin string
+sample-invert|32q|Addresses|inverse on occupied positions|All three receive
+sample-surplus|32r|Blank leaves|excess width summed over depths|excess number of blank leaves
+sample-mean|32r|Sampling|mean tosses and blank leaves|one leaf for each one
+sample-eps|32s|Counting|relative error from unfinished strings|integer $a$ such that
+sample-width|32s|Sampling|estimate for each prefix|finer relative error
+sample-delta|32t|Counting|padding to improve precision|exact counts through
+sample-est|32t|Error|same accuracy for sampler and estimate|equivalent at the same
+sample-k|32u|Counting|cutoff and small circuits|count exactly in polynomial time
+sample-map|32u|Addresses|linear injection on accepting inputs|injective on the accepting inputs
+states-h|33|State count|testing a proposed count|proposes a positive integer
+states-time|33|Clock|one state per proof stage|one state per proof stage
+states-v|33|Self-reduction|restriction of the first variable|both restrictions

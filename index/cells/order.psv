@@ -1,0 +1,76 @@
+sig-pair|16|Proof order|two obligations, (25)|with at most one output per stage
+sig-cover|16|First sign|which proof must precede the other|first line excludes
+sig-autom|16|Enumeration|absorbing states of the receiver|two absorbing states
+sig-sel|16|P versus NP|selector for a signed end|a selector exists
+sig-time|16a|Enumeration|two complete scans|The first sign for $B$
+sig-rev|16a|Proof order|opposite signs in complete scans|opposite to that
+sig-fixed|16b|Proof order|holding the sentence fixed|the sentence read by the receiver
+sig-union|16c|Proof order|original and reversed readings|Let $P_i$ be the sentence
+sig-id|16c|Models|same SAT answer, opposite signs|two models of $S$
+sig-ident|16c|First sign|can the SAT answer identify it?|Can we tell which
+sig-shared|16c.1|Schanuel's conjecture|complete axiomatization, Corollary 1.4|grant the complete axiomatization
+sig-field|16c.1|Exponential field|shared reading under two hypotheses|sharing just a field
+sig-eventual|16c.1|O-minimality|eventual answer on the real line|The answer settles
+sig-compare|16d|Proof order|proof of agreement changes a scan|Hold the first until both
+sig-compare-N|16d|Normal numbers|two programs reading paired proofs|machine emitting pairs
+sig-rel|16e|Independence|provability of agreement, (25d)|equivalences of **provability**
+sig-open|16e|Proof order|comparison confined to the original order|For the original order alone
+sg-fish|17|Fisher graph|triangle replacing each vertex|Form its Fisher
+sg-first|17|Colouring|a common failure of finitely many programs|proposed vertex colouring
+sg-greedy|17|Colouring|greedy rules on eighteen vertices|fail at vertex 13
+sg-perfect|18|Matchings|even complement and colour class|every cycle of its complement
+sg-even|18|Fisher graph|revising a first choice|revises the choice
+sg-lift|19|Girth|a ternary lift of the tetrahedron|simple cycle of triple
+sg-first-m|19|Matchings|first move and girth|The first change
+sg-lands|19|Landfall|collection, Dido's permitted box|What Must Be Put Right
+sg-limited|19|Colouring|bound on a move from a matching|symmetric difference
+k-cut|20|Cut elimination|two weakenings in Lafont's example|eliminating it against
+k-order|20|Clock|Krivine's counter and proof stages|proposed by that read
+k-id|20|Krivine machine|opposite orders in the same time|same elapsed time
+k-stack|20|Return|abandoning a continuation|A pending return
+k-prop|21|Krivine machine|a witness good on one reply|Krivine's Theorem 15
+k-total|21|Provable totality|three exits from a proof test|all three exits
+k-g|21|First sign|positive proof opening a graph search|opens the graph search
+ref-frag|22|Fragments of ZFC|finite trace and two derivations|Fix a finite fragment
+ref-def|22|Refutation|first positive stage, (30)|Conversely, given a refutation
+ref-core|22|SAT search|miss demanded from a refutation|The first obligation
+ref-replay|22|First sign|stage recovered from a refutation|give the same first-positive
+ref-prov|22a|Refutation|proof of failure and actual miss|two proofs refute
+ref-w|22a|First miss|length bounded by an F-proof|the proof exists and the finite search fails
+ref-two|22a|Proof length|two theories for one sentence, (30a)|of bit length at most $l$. Use explicit proofs
+ref-creative|22a|Creative sets|provable indices given a SAT solver|it is creative
+ref-remove|22b|Proof length|removing an axiom, (30b)|can be removed
+ref-remove-m|22b|First miss|search beyond the proof length|continued past
+ref-change|22c|Provability|changing the sentence, keeping the indices|comparison says nothing
+ref-index|22d|Provability|provable and refutable sets|Use both sets
+ref-S|22e|Models|inclusion of sets of halts|countable models
+ref-agree|22e|First sign|the theory with a contradiction proof|either first sign is possible
+ref-k|22f|Levin search|least working exponent|working clocks form
+ref-first|22f|First miss|least length at exponent k|least bit length
+ref-pair|22f|Models|a pair and an exponent bound|a single countable $N\models B$
+ref-late|22g|K, graph program|finite change after a negative sign|Change $K$ only
+ref-mod|22g|Models|a finite change and new certificates|The condition $i<q$
+ref-three|22h|Halting|three models and two tests|second model of one pair
+ref-change-S|22i|Models|proof search in the stronger theory|proof search now
+ref-fixed|22j|Fragments of ZFC|fixed deciding fragment, (30k)|least index sufficient
+ref-swap|22j|Proof order|one transposition of the signs|hold the emissions
+ref-wait|22k|Proof order|waiting for the opposite proof|then on to the
+ref-time|22k|Fragments of ZFC|totality in a larger fragment|A larger fixed fragment
+ref-contr|22l|Contradiction proof|least code and the SAT bounds|least code of
+ref-2|22l|Provable totality|forming a sequence of bounds|two-input programs
+ref-2k|22l|SAT search|two bounds and a fixed fragment|Condition (30k)
+ref-cut|22m|Initial segment|union of provable bounds|external union
+ref-test|22m|First miss|first exponent surviving the horizon|first exponent which passes
+ref-halt|22n|Initial segment|standard machines halting inside|standard machines that halt
+ref-incl|22n|Models|realizing the halts inside the cut|within its initial segment
+ref-un|22o|Initial segment|working exponent above all bounds|its least working exponent
+th-fixed|22|Reflection|consistency of a fixed fragment|Reflection for this fixed list
+theory-r|22a|R, two theories|adding theta to the fragment F|Put $R=F+\theta$
+theory-remove|22b|R, two theories|removing theta from a proof|$R=F+\theta$ proves
+theory-sign|31d.2|R, two theories|adding the positive first sign to T|$R=T+E_+$
+theory-back|31d.3|R, two theories|earlier theory now called G|Put $G=F+\theta$
+theory-frag|31d|G, two theories|a proposed certifying fragment of T|Some fixed finite fragment $G$
+theory-G|31d.3|G, two theories|F with theta for the list of labels|Put $G=F+\theta$
+theory-proof|31d.7|G, two theories|length comparison with F|$G=F+\theta$
+proof-step|31d.6|Proof length|bound on the length of a missed formula|The first gives a miss through
+proof-who|31d.6|Certificates|reply authorized by a proof in U|The second entitles us

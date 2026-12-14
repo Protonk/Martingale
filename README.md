@@ -2,6 +2,8 @@
 
 [**the master's tools?**](paper/the-masters-tools.pdf) · [Download the PDF](https://raw.githubusercontent.com/Protonk/Martingale/main/paper/the-masters-tools.pdf) · [Read the manuscript](paper/the-masters-tools.md)
 
+[Subject index (separate PDF)](output/pdf/the-masters-tools-index.pdf) · [Inspect an entry or report an error](index/README.md)
+
 > Build two machines on the same tape. One must describe itself; the other must certify the description. Let either go first. What can the first machine settle before the other gets a move?
 
 The book begins with six marks on a ruler. You can know all fifteen distances between them and still have four ways to put the marks back. Which differences can the machine feel? Which ones can it afford to forget?
@@ -32,11 +34,13 @@ For the whole edition, use the following commands.
 | Command | Result | Requirements |
 |---|---|---|
 | `make verify` | Check files, local links, PDF targets and pagination | SageMath and Poppler |
+| `make check-index` | Read the index back against this edition and run the [inspections](index/README.md) | SageMath and Poppler |
+| `make index` | Rebuild the separate subject index | As above, plus ReportLab and STIX |
 | `make check` | Run the finite calculations | SageMath |
 | `make lean` | Build the formal development and replay its declarations | Git and Elan, network on first run |
 | `make paper` | Typeset the Markdown and verify the edition | SageMath, Pandoc, XeLaTeX, DejaVu Sans Mono and Poppler |
 | `make sources` | Retrieve and verify the external editions in the manifest | SageMath, curl and network |
 
-`make test` combines verification, calculations and Lean. The independent graph censuses have [separate instructions](CHECKS.md#reproducing-the-calculations). The [public checks](https://github.com/Protonk/Martingale/actions) run on pushes and pull requests.
+`make test` combines verification, the index checks, calculations and Lean. The independent graph censuses have [separate instructions](CHECKS.md#reproducing-the-calculations). The [public checks](https://github.com/Protonk/Martingale/actions) run on pushes and pull requests.
 
 The manuscript and [author’s texts](paper/components) are by Adam Hyland. The paper credits the individual contributions and sources. See [provenance and reuse](SOURCES.md#provenance-and-reuse).

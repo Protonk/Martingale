@@ -1,0 +1,72 @@
+bound-name|22p|First miss|naming a failure before observing it|only untried string
+bound-clock|22p|Working clock|passing a test and naming a clock|write down a length
+bound-frag|22p|Fragments of ZFC|certifying existence, (30s)|a working clock passes
+bound-all|22q|End-extensions|losing every old working clock|every length in $P$
+bound-survive|22q|Working clock|persistence of a fragment proof|a proof in a fixed fragment persists
+bound-proof|22r|Initial segment|least proof code in the cut, (30w)|first quantifier is external
+bound-extract|22r|Working clock|open extraction problem, (30u)|we can compute a working exponent
+bound-reduce|22r|Self-reduction|cost of trying all restrictions|trying all restrictions
+bound-dongwoo|22s|Jeong Dongwoo|changing the SAT horizon|Jeong Dongwoo
+bound-batch|22s|SAT search|finite batch of decision programs|Enumerate polynomially
+bound-replay|22s|Enumeration|silent steps in a trace|counting silent steps
+bound-price|22s|Clock|surviving every finite test in a batch|Zero is permanent
+prop-asks|22t|Proposals|what a reply buys, (30z)|single reply
+prop-cert|22t|Working clock|two input proof codes|Suppose I give you two numbers
+prop-steps|22u|Proposals|chain of extensions|there is no chain
+prop-chain|22u|End-extensions|how many proposals a chain defeats|Given the chain
+prop-proof|22v|Proposals|classical and intuitionistic proofs|one proposal suffices
+prop-axiom|22v|Provable totality|arithmetic axioms for the game|Take as axioms
+prop-mark|22w|Halting|a signal at each extension|never signals on the standard run
+prop-two|22w|Proposals|a graph program requiring a third try|two proposals are
+prop-finite|22x|Proposals|sharp bound for a finite language|graph program $J$ total
+prop-graph|22x|Graph languages|finite with no standard members|empty on all standard inputs
+prop-lists|22y|Proposals|fixed list of machines|standard machines on blank
+prop-who|22y|Halting|naming the machine that must change|a machine in advance
+prop-recur|22z|Proposals|no fixed number suffices|No fixed standard number
+prop-embed|22z|Models|initial self-embedding|initial embedding of its arithmetic
+prop-same|22z|Halting|a step preserving all halts|no halting answer
+late-error|23|Error|timeout or missed formula, (31)|second alternative of (31)
+late-enc|23|Diagonalization|acceptance after the clock runs out|nested loops
+late-table|23|Tableau|recovering the longer computation|recoverable machine
+late-pair|24|Common errors|prescribed matchings, (32)|common error is still missing
+late-tmpl|24|Matchings|encoding a CNF in a matching|literal string
+late-one|24a|Common errors|one per failed clock|At a mark on instruction
+late-stage|24a|First sign|stage used as SAT exponent|that very exponent
+late-sweep|24a|Levin search|sweeping exponents in order|blank-input machine
+late-express|24a|Common errors|infinitude with a variable pair|infinitude of common errors
+query-cost|25|Refutation|distinct queries outside the family|*distinct* graphs
+query-graph|25|Queries|number of terms and number of graphs|evaluating one term
+query-when|26|Queries|one instruction per new matching|per new matching
+query-busy|26|Busy beaver|matching count, (33)|The count is $B(m)$
+query-SAT|27|First miss|maximum over short programs, (34)|has a total computable upper bound
+query-bound|27|P versus NP|computability of the maximum|B_{\rm SAT}\text{ is computable}
+query-len|27|SAT search|long first misses and short codes|can store answers
+branch|28|Inverse branches|three branches of a polynomial map|student draft
+branch-time|28|Return|third branch to the origin|third branch reaches
+branch-wit|29|Return|swaps of SAT witnesses|realized on SAT witnesses
+branch-perm|29|Common errors|transport by a permutation|To carry an error
+branch-par|29|Parity|loss of the graph answer, (36)|parity loses
+branch-class|29|Queries|tables indexed by classes|a genuine error for every such class
+pay-harmonic|30|Payments|alternating errors and the harmonic sum|alternate the two matchings
+pay-both|30|Common errors|harmonic payments, (37)|positive $\alpha_w$ of (37)
+pay-length|30|Density|lengths admitting a SAT miss|bit length exactly
+pay-counter|31|State count|least count through a first miss, (39)|The least possible count
+pay-counter2|31|First miss|state requirement on a unary run|binary words
+pay-bell|31|Bell, Jason P.|density of an automatic set|Bell's algorithm
+pay-on|31|Unit clauses|a prescribed family of inputs|There is a separate obstruction
+pay-ban|31a|Banach density|shifted windows of length a power of two|one round undecided
+pay-fact|31a|Banach density|factorial blocks and rational targets|computable rational targets
+pay-lemma|31a|Downey, Jockusch and Schupp|last inequality of Lemma 5.3|last inequality
+pay-dens|31a|Density|realizing noncomputable lower densities|noncomputable real
+pay-dong|31b|Jeong Dongwoo|a batch of search programs|Jeong Dongwoo
+pay-slot|31b|Density|which solvers ever miss|Both Banach densities
+pay-4|31b|Common errors|repeated payments, (39b)|pay again on a different graph
+pay-log|31b|Logarithms|binary logarithm as replay budget|bounded replay
+pay-cap|31c|Windows|four consecutive maxima, (39c)|Cut a maximizing
+pay-2|31c|Windows|two short of the maximum|two short of the maximum
+pay-rule|31c|Proof order|approximating a maximum and (25)|first line of (25)
+pay-nest|31d|Density|rational value for nested clocks|answer is rational
+pay-rate|31d|Deadline|conditional on a miss|each failure, if any,
+pay-olds|31d|End-extensions|losing a single working clock|one old working clock
+pay-rate-u|31d|Windows|uniform rate for the original pair|every window of length
+pay-constant|31d|Working clock|proof in a fixed fragment|Some fixed finite fragment

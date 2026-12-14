@@ -1,0 +1,42 @@
+g-riddle|riddle|Gambler|riddle at the end of the universe|One day the last casino
+g-pay|riddle|Payments|one dollar for any rise|Each time it goes up
+g-stop|riddle|Stopping|the last dollar|last dollar will be paid
+g-ticket|31d.1|Gambler|ticket chosen before play|draw a ticket
+g-two|31d.1|Cancellation|two wrong counts with exact difference|Both counts are wrong
+g-errors|31d.1|Error|independent perturbations of two counts|independent relative errors
+g-coin|31d.1|Stopping|how precisely can risk be quoted?|Knowing $Q$ gives
+g-risk|31d.2|Gambler|risk of staying forever|chance of ever leaving
+g-threshold|31d.2|Deadline|accounting for more than half the risk|strictly more than half
+g-estimate|31d.2|Density|probability of ever leaving|The density in (39d)
+g-sure|31d.2|Payments|artificial house with a second dollar|second only on finding
+exhibit|31d.3|Lee, Charlotte P.|pictures and labels|compilation artifact
+exhibit-many|31d.3|Proof length|one picture for a list of proofs|one picture for the entire
+exhibit-sol|31d.3|SAT search|formula representing a finite list|shortest picture
+exhibit-empty|31d.3|First miss|choice for the largest failed clock|any first miss will do
+r-cost|31d.6|Deadline|reply count and work per reply|no bound of $k+1$
+r-stop|31d.6|Stopping|what remains on the tape|Reading the tape alone
+r-hand|31d.11|Deadline|when a handover repeats|repeated handover
+proof-h|31d.7|Proof speed-up|bound for common theorems, (39d.3)|**common theorems**
+proof-dl|31d.7|Deadline|invariance under a change of sentence|question of §31d
+proof-set|31d.7|Royer|separating extra theorems|Following [Royer
+proof-plus|31d.8|Proof speed-up|estimate chosen before the sentence|sentence wait for the estimate
+proof-s|31d.8|First sign|which sign refutes the larger theory|The opposite first sign
+proof-l|31d.9|Proof length|short proof and delayed estimate|shortest $G_s,F$
+proof-own|31d.9|Proof speed-up|proof fitting its own allowance|proofs fitting their own
+proof-0|31d.9|Clock|zero, proof admitted or excluded|Take clock zero
+proof-lamp|31d.10|Repetition|a reader whose lamp stays dark|No complete configuration
+proof-memory|31d.10|State count|private record between turns|complete private record
+proof-cost|31d.10|Proof speed-up|totality in a fixed fragment|family eventually beats
+proof-clear|31d.11|Repetition|complete state and visible formula|the visible formula settles
+turn-pair|31d.12|Reversibility|choice between two permutations|Who supplies the instructions
+turn-machine|31d.12|Return|sharp excursion on three marks|visits away
+turn-state|31d.12|State count|hidden states behind three marks|complete states showing
+common|31e|Common errors|parity in a group of four|parity** of the common count
+common-d|31e|Banach density|common errors and halting, (39e)|Banach densities of common errors
+corner|31f|Random walk|three squares and four exits|three squares numbered
+corner-v|31f|Voltage|exit probabilities and uniqueness|voltage at the start
+corner-r|31f|Rounding|reporting the exit to a quarter|rounded to the nearest quarter
+corner-inv|31f|Ramanujan's radical|inverse sensitivity|inverse $r_
+corner-hide|31g|Random walk|recovering the hidden starting corner|four ranges are disjoint
+corner-con|31g|Rounding|before or after averaging|Rounding before averaging
+corner-lim|31g|Common errors|a finite crossing, (39g)|A crossing certifies

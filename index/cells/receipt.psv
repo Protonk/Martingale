@@ -1,0 +1,33 @@
+# ID | section | heading | subheading | exact evidence within the section
+r-public|12c|Receipt|public information before erasure|Fix a public receipt
+r-stage|20|Receipt|a stage as a record of the prefix|receipt $t$ has one answer row
+!r-idiom|22n|Receipt|ordinary English for obtaining a proof|on receipt of any
+r-trace|22s|Receipt|replay from the stage, cost of|Both conversions are primitive recursive
+r-ring|31d.4|Receipt|a wrestler's reply|a *receipt*
+r-challenge|31d.4|Receipt|a correction to the standing formula|a receipt against $A$
+r-bell|31d.5|Receipt|the bell after the last correction|the last correction, if any
+r-now|31d.6|Receipt|correction due this turn|If a receipt is possible, give one.
+r-later|31d.11|Receipt|correction due eventually|one is eventually given
+rows-price|12c|Answer rows|marks required after erasure|distinct rows
+rows-stage|20|Answer rows|one row for a fixed stage|the stage $t$ determines
+rows-who|31d.4|Answer rows|compare the two performances|Erase the order.
+rows-head|12c|Continued fractions|head erased before a bit is named|a continued-fraction head
+rows-tail|12c|Continued fractions|parity after appending a digit|Appending the digit 2
+rows-paper|12c|What a Return Remembers|public sum and late question|What a Return Remembers*, §§2
+r-smith|31d.4|Smith, R. Tyson|a receipt in the ring|Smith, *Passion Work*
+r-wrestle|31d.4|Wrestling|who made the correction|Only in the first performance
+r-spent|31d.4|Correction|losing the new formula as a reply|At least $B$ itself
+r-tie|31d.4|Correction|ties on a finite list|Ties leave it in place
+r-rise|31d.5|Correction|strict rise with all clocks admitted|A receipt raises
+r-copy|31d.6|Correction|a compulsory copy|Otherwise write back
+r-event|31d.11|Correction|permitted delay|whenever a receipt is possible
+r-schedule|31d.5|Bell|after the last change|rings once if the receipts end
+r-when|31d.5|Bell|reading the formula when it rings|The bell sends no number
+r-equal|31d.6|Bell|halting on equality instead|wire the machine to halt
+r-one|31d.11|Passes|obligation to improve eventually|The word *eventually*
+r-handover|31d.11|Passes|repetition of a complete handover|Equal pairs $(A,z)$
+r-forever|31d.11|Passes|two machines that always pass|two machines that always pass
+r-same|31d.6|Builder and verifier|one program playing both parts|Both machines can use the same
+r-roles|31d.4|Builder and verifier|same move in two histories|The verifier did exactly
+r-states|31d.11|Builder and verifier|private notes between turns|keep private notes
+r-move|31d.6|Self-description|copy due when no receipt is possible|reproduce every description

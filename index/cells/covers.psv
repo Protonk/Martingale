@@ -1,0 +1,68 @@
+wire|12|Rank|cut across a tensor wire|rank across a cut
+wire-short|12|Tensors|shortening the wires|shorten the wires
+cover-positivity|12|Permanent|positivity and perfect matching|positivity of the integer
+cover-perm|12|Cycle covers|permutation matrices|They are the permutation
+ring-fermat|12|Fermat ring|rotating the representation|In the Fermat ring
+placed|12a|Permanent|two parameters and arc placements|the all-ones matrix
+del-one|12a|Deletion cards|choosing a diagonal|Choosing the diagonal
+del-small|12a|Hamiltonicity|eight and nine vertices|Nine is the first
+del-labelled|12a|Permanent|a separate variable for each vertex|every labelled
+cover-sign|12b|Cycle covers|random signs and number of cycles|odd signed
+signed-torus|12b|Return|two walks on the torus|fix the Rim rule
+signed-reports|12b|Cancellation|signed arrivals at one report|positive and negative arrivals
+signed-moment|12b|Deletion cards|two choices with one common mark|two independent choices
+close|12c|Cycle covers|boundary labels and closing matching|The receipt gives the boundary
+close-order|12c|Communication|one bit or five for the same cover|five bits
+close-mark|12c|Erasure|questions after a history is lost|after the history is erased
+close-count|12c|Matchings|how many closures work|how many closing
+switch|12d|Switches|splitting a Hamilton cycle|changing one switch
+switch-order|12d|Parity|two permutations read in either order|tables which may
+ports|12e|Ports|reserved row and column|reserving column
+ports-reverse|12e|Reversal|transpose of the port matrix|Reversing the arcs
+ports-host|12e|Hosts|triangle and square in opposite orders|bidirected triangle
+ports-card|12f|Deletion cards|when a reserved port disappears|a deleted port
+ports-deck|12f|Ports|distinguishing a reverse by its deck|contains none
+host-one|12g|Hosts|one host for all tables of fixed order|alone suffices
+host-coef|12g|Ports|least degree separating two tables|least total degree
+host-copy|12h|Ports|path answers with identical cards|the whole polynomial and unlabelled deck
+host-second|12h|Deletion cards|an intact copy in every host|in every host
+pair-min|12i|Hamiltonicity|first pair with equal single cards|Thirteen is the first
+pair-join|12i|Ports|straight and crossed joining|the straight joining
+pair-mirror|12i|Deletion cards|a vertex and its mirror|and its mirror
+rev-cycle|12i.1|Reversal|one directed cycle|Reverse a directed
+rev-chord|12i.2|Reversal|chords of the cycle|other than a cycle edge
+rev-path|12i.3|Reversal|shortest joining paths|endpoints of the other
+rev-several|12i.4|Reversal|several cycles and signed matrices|the same class with equal
+rev-double|12i.4|Deletion cards|named pairs and the common support|The one-arc counts
+exc-two|12i.5|Exceptional vertices|definition and the case of two|Call a vertex exceptional
+exc-count|12i.6|Exceptional vertices|forcing a two-cycle in every cover|The single edges of
+exc-three|12i.7|Exceptional vertices|three vertices and shortest contacts|exactly three exceptional
+exc-four-d|12i.8|Deletion cards|sum over four double deletions|the four choices
+exc-diff|12i.9|Deletion cards|first differing degree|four-arc counts
+exc-four|12i.10|Exceptional vertices|four in the twenty-vertex example|pair on twenty
+exc-square|12i.10|Hamiltonicity|square and twin construction|square and twin configuration
+exc-even|12i.11|Exceptional vertices|subdividing four paths equally|using disjoint interiors
+exc-diag|12i.11|Deletion cards|free diagonals on a card|free diagonals
+del-three|12i.12|Deletion cards|three names at a shared vertex|detected at degree two
+del-path|12i.13|Deletion cards|three names on a shortest path|disjoint nonempty
+gaps|12i.14|Incidence cycles|test on a specified card|row-column incidence graph
+gaps-card|12i.14|Gaps|paths between marked positions|on a given card
+gaps-four|12i.15|Gaps|four sums of odd gaps|Pair the eight names
+gaps-pair|12i.15|Hamiltonicity|extreme subdivisions of a pairing|Pairings and finite differences
+listen|12i.16|Communication|pair named before or after erasure|before the report is lost
+listen-c|12i.16|Erasure|a listener and two possible graphs|to a listener
+listen-coin|12i.17|Communication|private and shared randomness|independent private randomness
+listen-err|12i.17|Error|two marks on a graph report|Allow just two marks
+listen-shared|12i.17|Randomness|shared partition and a tie|uniform partition
+ports-last|12j|Ports|two exits and a common entrance|Restore the arcs
+ports-arc|12j|Cycle covers|which arc the sample must use|cycle covers using the specified arc
+ports-moment|12j|Moments|matching moments, opposite parities|remaining cycle count agree
+ports-parity|12j|Parity|cycles left beside the port path|even on one side
+poly-anchor|13|Self-description|polynomial of settings, (20)|one per setting
+poly-even|13|Colouring|multiplicity in characteristic two|In characteristic two
+poly-correlation|13|Correlation polytope|extension complexity|the correlation polytope
+poly-terminal|13|Terminals|partial assignments in two passes|Two passes
+poly-kn|14|Terminals|prescribing the number true|the number of true
+poly-coeff|14|Permanent|coefficient of prescribed degree, (21)|formal coefficient
+poly-match|15|Matchings|restricting the graph language|maximum degree at most one
+poly-sign|15|First sign|restriction to matchings|Every graph $G_z$

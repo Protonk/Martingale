@@ -1,0 +1,64 @@
+# Cue | reader's question | required section | must not answer this question | expected words in the subheading
+Receipt|Where is the record public before erasure?|12c|31d.4|public information
+Receipt|Where does the stage serve as a receipt?|20|31d.5|record of the prefix
+Receipt|Where is the replay cost compared with the bit length of the stage?|22s|22n|replay
+Receipt|Where is a corrective move defined?|31d.4|12c|standing formula
+Receipt|Where must the correction come on this very turn?|31d.6|31d.11|this turn
+Receipt|Where may I defer a correction, provided one eventually comes?|31d.11|31d.6|eventually
+Receipt|What does the bell guarantee about the last correction?|31d.5|20|bell
+Answer rows|Where are histories priced by their answers after erasure?|12c|20|marks
+Answer rows|Where does the verifier's authorship depend on erased order?|31d.4|31d.5|performances
+Passes|Where does the obligation to act eventually enter?|31d.11|31d.6|eventually
+Labouchere cycle|Which finishes occur on bet nine and which on ten?|36|31d.1|nine
+Labouchere cycle|Where is the required starting capital distinguished from profit?|36|36a|capital
+Logarithms|Where is the positive real logarithm a free operation?|38c.1|31b|free key
+Logarithms|Where does the binary logarithm limit the replay of a miss search?|31b|38c.1|replay budget
+Clock|Which reports reach the dial receiver?|6|6a|dial
+Clock|Where does Bob get to use the time of Alice's signal?|32e|31d.5|signal
+Clock|Where can Alice read signs before block digits?|32f|32e|signs first
+Cycle covers|Where are the two sets of boundary labels used for a closure?|12c|12a|closing
+Cycle covers|Which arc must the sampled cover contain?|12j|12a|sample
+Ports|Where are the reserved row and column defined?|12e|12j|reserved
+Proof order|Where is the original pair of obligations stated?|16|16d|obligations
+Proof order|Where is the table comparing original and reversed readings?|16c|20|revers
+Independence|What was proved about K under consistency?|7|16c.1|graph
+Independence|Where does the unproved transfer first appear?|8|7|transfer
+Schanuel's conjecture|Which use needs the complete theory of the exponential field?|16c.1|38c.1|axiom
+Schanuel's conjecture|Which use concerns the price of a square root?|38c.1|16c.1|roots
+Landfall|Where does the order name a box Dido may correct?|19|32d|box
+Landfall|Where does the short paper supply a choice of signal time?|32d|19|short paper
+Error|Where does a timeout fall short of a SAT counterexample?|23|24a|timeout
+Clique|Where is loss of an accepting trace distinguished from loss of the answer?|44|43|trace
+Rounding|Where is the first graph close to a quarter-grid boundary?|46|49a|boundary
+Rounding|Where does the order of averaging and rounding matter?|31g|49|averag
+Rounding|Where is the per-size record calculated?|49a|46|record
+Gambler|Where is he asked when to get up?|riddle|31d.1|riddle
+Gambler|Where is the ticket rule given?|31d.1|riddle|ticket
+Return|Where are inverse branches followed by swaps of witnesses?|29|28|witness
+Logarithms|Which base gives the sample size in the clique calculation?|50|38c.1|trial count
+Bell|Where does the signal leave the number to the reader?|31d.5|31|reading
+Bell, Jason P.|Whose algorithm computes the density of an automatic set?|31|31d.5|automatic set
+Landfall|Which volume supplies the tape with a signed end?|16|32d|signed end
+Reflection|When do we count two orientations of a ruler separately?|1|22q|ruler
+Reflection|Where does a fixed fragment keep a clock working?|22q|1|working clock
+Rank|Where can an unlisted failure leave the table unchanged?|31d.4|31d.5|listed
+Rank|Where does the least successful exponent itself count?|31d.5|31d.4|least clock
+Correction|Where is a copy compulsory?|31d.6|32h|compulsory
+Cancellation|Which two head counts can err equally?|31d.1|39|counts
+Cancellation|Which two wrong edges preserve a path endpoint?|35|31d.1|edges
+Corrections to sources|Which table in the gear calculation has an incorrect entry?|49|36|gear
+Certificates|Where is the number of fields read distinguished from length?|32c|31d|fields
+Proof trace|What does a step include when a proof is emitted?|7|22s|emission
+Working clock|Which index bounds a collection of graph programs?|22g|22f|graph program codes
+SAT search|Which implementation is being timed?|10|22g|implementation
+First miss|Where can several different graphs be necessary witnesses?|22g|22f|graph program
+Bell|Where does one rule cover every finite exhibition?|31d.7|31d.5|exhibitions
+Normal numbers|Which claim is about the effect of swapping digits on the binary tape?|10|9a|sparse swaps
+Proof length|Where is bit length distinguished from emission time?|31d.7|7|emission
+Logarithms|Where does a count of binary words bound the length of a handover?|31d.10|31b|handover
+P versus NP|Where does the probability of leaving restate the first obligation?|31d.2|16|departure
+R, two theories|Where is R obtained by adding theta to a fragment?|22a|31d.2|adding theta
+R, two theories|Which R includes the positive first sign as an axiom?|31d.2|22a|positive first sign
+G, two theories|Where is G the fragment that would certify working clocks?|31d|31d.3|certifying fragment
+G, two theories|Where does G first name the theory that supplies the list of labels?|31d.3|31d|list of labels
+Certificates|What permits a machine to copy on its own turn?|31d.6|31d.7|proof in U

@@ -25,7 +25,7 @@ def headings(path):
 
 def links():
     docs = list(ROOT.glob("*.md"))
-    for folder in ["editorial", "paper", "notes", "references"]:
+    for folder in ["editorial", "index", "paper", "notes", "references"]:
         docs.extend((ROOT / folder).rglob("*.md"))
     count = 0
     for path in docs:

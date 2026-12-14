@@ -1,0 +1,99 @@
+dual-rep|6|Dial|a second modulus and a stored bit|seven-dial
+dual-p|7|Provable totality|totality of K and its status in P|which $T$ proves total
+dual-std|8|Standard inputs|individual proofs of agreement|verifying the first
+dual-std2|8b|Standard inputs|each comparison and the whole run|first $n$ comparisons
+dual-std3|16e|Standard inputs|agreement of the new programs|On standard inputs
+dual-pad|15|Consistency|adding an isolated vertex, (23)|Even adding an isolated
+dual-tile|5|Gödel's second theorem|tiling the plane|second incompleteness theorem
+dual-K|8|Gödel's second theorem|agreement on every input|second incompleteness theorem
+dual-X|31d.9|Gödel's second theorem|impossible signal to go home|second incompleteness theorem
+dual-fr|22e|End-extensions|Friedman's embedding theorem|initial embeddings of the arithmetics
+dual-fr2|22z|End-extensions|self-embedding below the least clock|initial embedding of its arithmetic
+dual-L|16a|Löb's theorem|formalized implication|Formalized Löb theorem
+dual-L2|22d|Löb's theorem|boxing two implications|Box these implications
+dual-g|22g|Contradiction proof|largest axiom index and least code|greatest index
+dual-val|22s|Contradiction proof|stage and least code bound each other|through its code for the least
+dual-land|16|Landfall|collection, a tape with a signed end|Which Way Is Out?
+dual-Ind|40|Oracles|finding a proof or defining a problem|oracle used to find a proof code
+dual-T|40|Oracles|true quantified Boolean formulas|true quantified Boolean formulas
+dual-err|29|Error|one error reported twice|the same error twice
+dual-x|39|Cancellation|two false answers changing sign|both answers are wrong
+dual-xor|39|Witnesses|the two missed strings|assignment for each missed string
+dual-r|31d.4|History|ability to play on and to award a match|award the match
+dual-rev|31d.12|Reversibility|strict correction prevents recurrence|no complete handover can recur
+dual-sep|31d.10|Proof order|reading a sign from the two columns|the missing column
+dual-ex|48a|Randomness|infimum with a bounded supply of bits|only an infimum
+dual-sat|36a|Payments|strict rises in a length record|strict increase
+dual-tp|9a|Corrections to sources|number of pieces in a partition|as in Lemma 4.8
+dual-ban|31a|Corrections to sources|direction of a liminf inequality|last inequality
+dual-bet|36|Corrections to sources|completion on the tenth bet|83 on bet ten
+dual-wheel|49|Corrections to sources|a gear ratio in Table 8|The printed $1883
+dual-tile2|5|Halting|tiles for a contradiction search|finding a proof of
+dual-ts|22f|Working clock|definition of W and final segment|One such clock decides
+dual-n|31d|First miss|deadline conditional on failure|a provable uniform rate
+dual-hyp|22o|First miss|separate bounds on each interval|each interval separately
+dual-short|32t|Padding|getting exact counts below a cutoff|exact counts through
+dual-stand|31g|Halting|digits of the unrounded mean|decide self-input halting
+dual-odd|12i.17|Randomness|private coins for a two-mark report|independent private randomness
+dual-view|12d|Queries|hidden weighted bit and read order|hidden weighted bit
+dual-b1|31|Automatic sets|first mark versus all later marks|the automaton for the whole set
+dual-pay|31d.1|Payments|the two head counts|Nobody else ever gets up
+dual-clk|31d|Levin search|successive failures in the original sweep|stay with the first clock
+dual-least|31d.5|Working clock|reading the least one at the bell|Here we get the least
+dual-clock|31d.6|Working clock|recovering it after a copy|recover the least working exponent
+dual-X2|42|Monotonicity|clique chooser and the added edge|exactly one is increasing
+dual-omega|12c|Matchings|the order in which the sides are given|the closing matching first
+dual-pell|49|Fibonacci numbers|sizes in the Pell construction|F_{12r}/144
+dual-ram|38b|Stopping|asking for one radical or all of them|ask in advance
+dual-pc|31d.6|Erasure|a tape identical before and after halting|before the final turn
+dual-turn|31d.6|Self-reference|program built from a template|one setting $A$
+dual-ras|31d.11|State count|private bits after the formula settles|a binary string $z$
+dual-rr|31d.8|Proof speed-up|opposite sign and the added axiom|subscripts are intentional
+!bell-author|31|Bell|the author of an algorithm, not the signal|Bell's algorithm
+!correction-quote|32h|Correction|title of the graffiti epigraph|> *Correction*
+ref-proofs|22d|Reflection|recovering a sign from a fragment proof|Reflection for the fixed fragment
+ref-continue|22q|Reflection|persistence of a working clock|reflection for that fragment keeps
+ax-z|5|ZFC|theory T and the independence question|Write $T=\mathrm{ZFC}$
+ax-agree|8|ZFC|consistency and agreement on all inputs|agreement on every input
+ax-local|22j|ZFC|index of a deciding fragment|least index sufficient
+early-sign|7|First sign|two branches of the program K|A proof of the sentence selects
+early-test|8|First sign|finite witnesses for the two events|first proof is found
+trace-input|7|Proof trace|emission of a proof|final marker on a completed
+trace-step|8|Proof trace|proof for one input at a time|by verifying the first
+trace-cost|22s|Proof trace|recovering the stage and replaying it|The full trace gives
+trace-clock|31d.5|Proof trace|search before the bell can ring|let the bell find the positive trace
+cert-cut|22g|Certificates|contradiction proof for a cut in the indices|condition $i<q$ has a certificate
+cert-time|31d|Certificates|fragment proofs for working clocks|Some fixed finite fragment
+pad-mark|24a|Padding|one matching per mark|use the padding for a different purpose
+pad-sign|24|Padding|unreachable states on a matching|a final block of $j$ unreachable states
+cancel-path|35|Cancellation|two wrong edges and the right endpoint|last two edges of the printed path
+rank-finite|31d.4|Rank|counting only the listed failures|missed by strictly more of the listed
+rank-rise|31d.5|Rank|least clock on the standing formula|least clock that succeeds on
+rank-graph|12i.3|Matchings|shortest paths pair their endpoints|partial matching of their endpoints
+fixed-lev|10|SAT search|the implementation used throughout|Fix one implementation of Levin
+fixed-exp|22f|SAT search|exponent of a single search program|One such clock decides SAT
+fixed-index|22g|Working clock|a bound on graph program codes|Index the clocked graph deciders
+fixed-count|22s|Clock|finite batch of SAT deciders|Let $C(b,n)$ count
+fixed-rank|31d.5|Clock|success on one standing formula|least clock that succeeds on
+fixed-rel|41|SAT search|ordinary inputs and two oracles|oracle SAT searcher succeeds
+fixed-w|22g|First miss|one error per graph program in a batch|one error for each
+proof-bits|31d.7|Proof length|bits versus time of emission|order of emission in §7
+proof-P|16|P versus NP|the two implications of (25)|first line excludes a first
+proof-C|22s|P versus NP|two statements about survivors|Zero is permanent
+proof-X|31d.2|P versus NP|first obligation as almost sure departure|he leaves almost surely
+proof-sat|39|P versus NP|separation and a common miss|separation is equivalent
+proof-or|41|P versus NP|the relativized question, (47)|both rows, each graph program
+proof-sel|16|Selector|existence for SAT and K, (24)|selector exists for $K$
+proof-leg|22h|Models|three in succession, (30h)|first of the next
+proof-back|22i|Graph languages|one change or a change back|Neither pair can be continued
+proof-add|31d.7|Bell|uniform rule for finite exhibitions|close each finite exhibition
+proof-course|31d.10|Logarithms|binary length of a handover|shorter words
+proof-run|31d|Windows|run length detecting a missed clock|consecutive ones exactly
+stop-almost|31d.2|Stopping|almost sure departure|leaves almost surely
+norm-swap|10|Normal numbers|sparse swaps in the binary tape|Each swap of §9a
+norm-fixed|11|Normal numbers|one real, two prime bases|normal in the prime base
+norm-two|9a|Logarithms|dyadic partition in Definition 4.7|Put $q=k_i
+p-limit|32t|P versus NP|inverse polynomial relative error|Stockmeyer's approximate counting theorem
+g-heads|31d.2|Gambler|tossing only on payment|until the first dollar arrives
+g-window|31d.2|Payments|chance of leaving at the last payment|even odds on getting up
+g-tail|31d.2|Banach density|chance that the gambler leaves|The density in (39d)

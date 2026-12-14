@@ -1,0 +1,75 @@
+key-error|foreword|Answer key|errors a problem can disclose|known errors
+key-genre|foreword|Genre|conventions in mathematics|Math was a genre
+key-outsider|key|Genre|the outsider at a convention|orangutan and some
+key-answer|key|Answer key|the work of making one|Concept inventories
+key-leans|key|Independence|the author's conjecture|ZFC can’t decide
+key-messenger|key|Messenger|membership and belief|You need a messenger
+key-queen|queen|Alice and the White Queen|ages and possible birthdays|how many days separate
+build|0|Self-description|constructor and closed circuit|Suppose a constructor
+build-q|0|Builder and verifier|description to be reproduced|$C_d()=d$
+bloom|1|Bloom, Gary S.|six marks with fifteen distances|Gary S. Bloom
+ruler-gap|1|Contacts|first gap or larger end gap|first gap
+ruler-bloom|1|Rulers|four realizations at diameter 17|normalized realizations
+ruler-short|1|Rulers|repeated distances at diameter 11|at diameter 11
+ruler-reflect|1|Reflection|counting a reflected ruler separately|A normalized ruler
+circuit-edit|2|Self-description|simultaneous update of cells|All cells read the old settings
+circuit-lang|2|Graph languages|choice of contact|Let $L_f$
+circuit-graph|2|Graph encoding|delimited adjacency lists|delimited adjacency
+circuit-first|2|Contacts|when the first successor reproduces|first successor already
+circuit-flip|2|Reflection|permanent conflict on a wire|alternates forever
+circuit-colour|2|Colouring|two contacts, two languages|by a traversal
+circuit-triangle|2|Triangle|twelve descriptions on a triangle|twelve reproducing descriptions
+atom-num|3|Atoms|addresses in the multiplicative monoid|the atoms are the multiples
+atom-ruler|3|Rulers|moving marks to atom addresses|distance multisets agree exactly
+atom-gate|3|Gates|collisions under a triangular map|same triangular gate
+atom-gap|3|Gaps|order of readings after each gate|after each gate
+turnpike|4|Turnpike problem|complete lists and noisy data|The hardness results
+turn-choices|4|Rulers|independent settings on one list|Uniqueness of base-18
+turn-size|4|Turnpike problem|number of marks for many cells|unconditional size bound
+turn-cells|4|Cells|joint realization by base-18 digits|Projecting onto
+tiles|5|Wang tiles|finite squares and the whole plane|Restriction of square
+tile-clock|5|Clock|polynomial deciders and palettes|a palette in (7)
+tile-circuit|5|Self-description|tiling the plane|reproducing configuration
+tile-cons|5|Consistency|existence of a tiling|Its palette admits
+tile-ind|5|P versus NP|meaning of independence|Independence of
+dial-clock|6|Clock|untimed reports on a dial|without their times
+dial-return|6|Return|ticks and acknowledgements|visit to 0 after departure
+dial-cycle|6|Dial|changing the order of payments|same three excesses
+dial-tri|6|Triangle|detour excess and inverse|the perimeter
+dial-rosser|6|Rosser sentence|controller waiting for a failure|Rosser sentence
+dial-stroke|6a|Clock|slotted bar and erasing stroke|also erases the distinction
+brocot-gear|6a|Brocot, Achille|wheel and pinion|Achille Brocot
+brocot-history|6a|Clock|recovering strokes from denominators|retains the whole order
+brocot-sum|6a|History|last sum and next left stroke|only the last sum
+brocot-reverse|6a|Continued fractions|Brocot's two denominators|two bounding ratios
+K-hard|7|Diagonalization|decidable language outside NP|First construct a decidable
+K-order|7|Enumeration|proof codes and machine steps|Count machine transitions
+K-def|7|Graph languages|the program K and the length cutoff|define a program $K_s$
+K-ind|7|Independence|graph language under consistency|Suppose either sign
+K-graph|7|K, graph program|first proof of either sign|the first proof of the sentence
+K-agree|8|K, graph program|agreement on standard inputs|for each standard
+K-cons|8|Consistency|agreement on all graphs|reverse implication
+K-transfer|8|Independence|open transfer to P versus NP|To transfer (9)
+K-theory|8|P versus NP|condition for transfer, (11)|weaker equivalence
+K-sign|8a|First sign|both possibilities under consistency|Both first signs are absent
+K-silent|8a|Enumeration|silent loop and completeness|enters a silent loop
+K-self|8a|Self-reference|fixing the program's own argument|fixing argument
+K-wrestler|8b|Wrestling|spectating and obeying the sign|Which one is wrestling
+K-comparison|8b|K, graph program|first disagreement with the spectator|Call the resulting single
+K-ordering|8b|Builder and verifier|two machines in the ring|inside the squared circle
+tape-search|9|Clock|one tape for successive refutations|start testing the next candidate
+tape-swap|9|Atoms|interchanging siblings|first two siblings
+tape-diff|9|Rationality|finite signals and tape differences|Finiteness of its signals
+tape-decide|9|Transcendence|two differences compared|both algebraic
+tape-normal|9a|Normal numbers|when to repeat a disagreement|Only if a new signal
+tape-classes|9a|P versus NP|two directed lists of disagreements|signal from $K$
+tape-part|9a|Becher, Heiber and Slaman|partition in Definition 4.7|partition of $L$
+tape-base|9a|Normal numbers|base changes and digit frequencies|individual digit frequencies
+tape-word|10|First passage|a word on the atom tape|Where does a prescribed word
+tape-quarter|10|First passage|one-quarter threshold, (15)|first passage is at digit
+tape-fixed|10|Levin search|fixed implementation and CNF lists|Fix one implementation
+tape-time|10|Clock|assignment and timeout as witnesses|a timeout witness
+tape-bound|10|Busy beaver|longest finite first passage|longest halting time
+tape-two|11|Reductions|two graph languages, both directions|polynomial-time many-one
+tape-two-s|11|First sign|first passage on a normal tape|first-passage events
+tape-P|11|P versus NP|separate obligations for (11)|the two obligations are exact
