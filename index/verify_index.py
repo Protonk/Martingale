@@ -1,8 +1,9 @@
-"""Read the visible index back by position using Poppler, independently of ReportLab."""
+"""Read the visible index back by position using Poppler, independently of the typesetter."""
 import argparse
 from collections import Counter
 import re
 import subprocess
+import unicodedata
 from xml.etree import ElementTree
 
 from catalogue import (HERE, ROOT, BOOK, OUTPUT, REV, alphabet, check_questions,
@@ -51,30 +52,61 @@ def printed(pdf):
 
 
 def read_back(xml):
+    """Rebuild the columns from visible Latin Modern text, keeping links on the same line."""
     cards, references, headings, letters = [], [], [], []
+    last_book_page = len(BOOK.read_text().split('<!-- page break -->'))
+    fonts = {f.get('id'): f for f in xml.iter('fontspec')}
+    # Letter paper, .85 inch margins, a two-em gutter and a one-em indent.
+    em = 10.9091
+    bounds = [(61.2, 306-em), (306+em, 550.8)]
     for n, page in enumerate(xml.findall('page'), 1):
         columns = [[], []]
-        header = []
+        require((page.get('width'), page.get('height')) == ('612', '792'),
+                f'index page {n}, check paper size')
+        title, folio = [], []
         for item in page.findall('text'):
             x, y, width = (float(item.get(k)) for k in ('left', 'top', 'width'))
-            label = ''.join(item.itertext())
-            if y < 96 or y > 735:
-                header.append(label)
-                continue
-            j = int(x >= 310)
-            end = (291, 559)[j]
-            require(end-238.1 <= x and x+width <= end+.1 and y < 720,
-                    f'index page {n}, outside column: {label}')
+            font = fonts[item.get('font')]
+            label = unicodedata.normalize('NFKC', ''.join(item.itertext())).replace('’', "'")
             link = item.find('.//a')
-            columns[j].append((y, x, label, None if link is None else link.get('href'), width))
-        before = len(headings)
-        for j, column in enumerate(columns):
-            left = (53, 321)[j]
+            color = '#000000' if link is None else '#0000ff'
+            require(font.get('color') == color, f'index page {n}, colour of {label}')
+            if y > 734:
+                require(abs(x+width/2-306) < .1 and abs(y-751.9) < 1,
+                        f'index page {n}, displaced folio {label}')
+                folio.append(label)
+                continue
+            if n == 1 and y < 80:
+                require(abs(x-61.2) < .1 and abs(y-62.52) < 1 and item.find('b') is not None,
+                        f'index page {n}, check section heading')
+                title.append(label)
+                continue
+            j = int(x >= 306)
+            left, end = bounds[j]
+            require(left-.1 <= x and x+width <= end+.1 and 60 < y < 723,
+                    f'index page {n}, outside column: {label}')
+            # XeTeX sets a formula in several pieces. The radical sits above
+            # its baseline. Rejoin the actual glyphs before sorting by height.
+            if 'LatinModernMath' in font.get('family'):
+                top, start, words, url, edge = columns[j][-1]
+                gap = x-edge
+                require(url is None and link is None and abs(y-top) < em and -.1 <= gap < em,
+                        f'index page {n}, stray math: {label}')
+                columns[j][-1] = top, start, words + (' ' if gap > 3 else '') + label, url, x+width
+                continue
+            require('LMRoman' in font.get('family') and font.get('size') in ('11', '12'),
+                    f'index page {n}, check text face: {label}')
+            columns[j].append((y, x, label, None if link is None else link.get('href'), x+width))
+        require(title == (['Subject index'] if n == 1 else []) and folio == [str(last_book_page+n)],
+                f'index page {n}, check title or folio: {title} {folio}')
+        for (left, end), column in zip(bounds, columns):
             head, last, pending = None, 0, None
-            for y, x, label, link, width in sorted(column):
+            # The same baseline can differ by .001 point between two
+            # text runs. Break these ties with the caption first.
+            for y, x, label, link, edge in sorted(column, key=lambda r: r[0]+(r[3] is not None)):
                 if pending:
-                    top, sense, edge = pending
-                    require(abs(y-top) < 1 and x > edge+3 and abs(x+width-left-238) < .1
+                    top, sense, stop = pending
+                    require(abs(y-top) < 1 and x > stop+3 and abs(edge-end) < .1
                             and label.isdecimal(), f'index page {n}, missing locator for {head} / {sense}')
                     require(link == 'https://raw.githubusercontent.com/Protonk/Martingale/'
                             + REV + '/paper/the-masters-tools.pdf#page=' + label,
@@ -82,29 +114,28 @@ def read_back(xml):
                     cards.append((head, sense, int(label)))
                     pending = None
                     continue
-                require(link is None and y-last >= 10, f'index page {n}, collision near {label}')
+                require(link is None and y-last >= 12, f'index page {n}, collision near {label}')
                 last = y
                 if abs(x-left) < .1:
                     if len(label) == 1:
-                        letters.append(label)
+                        letters.append((label, n))
                         head = None
                     else:
                         head = label
-                        require(letters and alphabet(head)[0].upper() == letters[-1],
+                        require(letters and alphabet(head)[0].upper() == letters[-1][0],
                                 f'wrong letter for {head}')
                         headings.append(head)
                 else:
-                    require(head and abs(x-left-11) < .1, f'index page {n}, stray line {label}')
+                    require(head and abs(x-left-em) < .1, f'index page {n}, stray line {label}')
                     if label.startswith('See also '):
                         references.append((head, label[9:]))
                     else:
-                        pending = (y, label, x+width)
-            require(not pending, f'index page {n}, stranded entry {pending}')
-        require(len(headings) > before and header == [
-            "the master's tools?", 'SUBJECT INDEX', headings[before]+'   /   '+headings[-1],
-            'Numbers refer to pages in the book.', 'Martingale   /   '+REV[:7], 'Index   '+str(n)],
-            f'index page {n}, check running heads and footer: {header}')
-    require(letters == sorted(set(letters)), 'duplicate or misplaced letter')
+                        pending = (y, label, edge)
+            require(not pending and head, f'index page {n}, stranded heading or entry {pending}')
+    outline = [(a.text, int(a.get('page'))) for a in xml.iter('item')]
+    require(outline == [('Subject index', 1)] + letters, 'check the index bookmarks')
+    require([letter for letter, _ in letters] == sorted({h[0].upper() for h in headings}),
+            'duplicate or misplaced letter')
     return cards, references, headings
 
 

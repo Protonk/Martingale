@@ -86,10 +86,10 @@ class Damage(unittest.TestCase):
             self.fail(sub)
         a = folio(self.items['r-stage'].detail)
         b = folio(self.items['r-bell'].detail)
+        ends = [float(t.get('left')) + float(t.get('width')) for t in (a, b)]
         a.attrib['width'], b.attrib['width'] = b.attrib['width'], a.attrib['width']
-        for t in (a, b):
-            base = 291 if float(t.get('left')) < 300 else 559
-            t.set('left', str(base-float(t.get('width'))))
+        for t, end in zip((a, b), ends):
+            t.set('left', str(end-float(t.get('width'))))
         a[0], b[0] = b[0], a[0]
         broken = read_back(xml)
         for k in range(3):
@@ -103,6 +103,16 @@ class Damage(unittest.TestCase):
         xml = printed(OUTPUT)
         xml.find('.//a').set('href', 'wrong')
         with self.assertRaisesRegex(ValueError, 'wrong link'):
+            read_back(xml)
+
+    def test_folio_and_bookmark(self):
+        xml = printed(OUTPUT)
+        xml.find('page').findall('text')[-1].text = '1'
+        with self.assertRaisesRegex(ValueError, 'folio'):
+            read_back(xml)
+        xml = printed(OUTPUT)
+        xml.find('.//item').set('page', '2')
+        with self.assertRaisesRegex(ValueError, 'bookmarks'):
             read_back(xml)
 
     def test_lost_and_doubled_lines(self):

@@ -35,7 +35,7 @@ For the whole edition, use the following commands.
 |---|---|---|
 | `make verify` | Check files, local links, PDF targets and pagination | SageMath and Poppler |
 | `make check-index` | Read the index back against this edition and run the [inspections](index/README.md) | SageMath and Poppler |
-| `make index` | Rebuild the separate subject index | As above, plus ReportLab and STIX |
+| `make index` | Typeset the separate subject index in the book’s print style | Same tools as `make paper` |
 | `make check` | Run the finite calculations | SageMath |
 | `make lean` | Build the formal development and replay its declarations | Git and Elan, network on first run |
 | `make paper` | Typeset the Markdown and verify the edition | SageMath, Pandoc, XeLaTeX, DejaVu Sans Mono and Poppler |

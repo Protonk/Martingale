@@ -1,6 +1,6 @@
 # The subject index
 
-[Read the separate index](../output/pdf/the-masters-tools-index.pdf) alongside [the book](../paper/the-masters-tools.pdf). The numbers are book pages. Within each heading the references follow the order of the text. The small number at the foot of each index page identifies the [book revision](revision). Each page number links to that edition. PDF viewers vary in their handling of external page links.
+[Read the separate index](../output/pdf/the-masters-tools-index.pdf) alongside [the book](../paper/the-masters-tools.pdf). The index continues the pagination after the acknowledgments. Within each heading the references follow the order of the text. Each blue number links to a page in the [book revision](revision) identified in the PDF title. PDF viewers vary in their handling of external page links.
 
 **A wrong answer in the index can be evidence about the proof.** Start with the [inspection record](inspections.md). It includes checks on two answers before subtraction, several corrections to sources, a mistaken attribution in the first index draft and a pair of letters that change their jobs between consecutive pages.
 
@@ -39,14 +39,8 @@ The files group decisions that can be worked on together. A heading can draw fro
 
 `make check-index` uses SageMath, Python 3 and Poppler. It needs neither typesetting software nor the network. In a full checkout it also compares both book files byte for byte with the linked revision. Without the commit history it checks the included files and page destinations locally. The full public check uses the history.
 
-To print, install ReportLab in the Python selected by `INDEX_PYTHON` or use the local environment below. The default STIX fonts come from SageMath's Matplotlib. To specify another copy, set `STIX_DIR` to the directory containing STIXGeneral, STIXGeneralBol and STIXGeneralItalic in TrueType format.
+Run `make index` with the same [tools as the book](../README.md#reproduction). The index uses the book’s [Pandoc and XeLaTeX typesetter](../scripts/reading_copy.py) and starts on the page after its last leaf. A change to the number of book pages moves the printed folios automatically.
 
-```sh
-python3 -m venv build/index-env
-build/index-env/bin/python -m pip install reportlab==4.4.9
-make index
-```
-
-[The printer](print_index.py) lays out entries by heading. [The checker](verify_index.py) reads visible text and link positions back from the PDF using Poppler. It checks the headings, the association of each subheading with its number and link, the order, cross-references and question key. It also looks for the section on the corresponding page of the book PDF. [Damage tests](test_index.py) alter copies, including an exchange of two page numbers and their links that preserves every marginal count. [Selected calculations](inspect_math.py) test the mathematics independently of the typography.
+[The printer](print_index.py) lays out entries by heading. [The checker](verify_index.py) reads visible text and link positions back from the PDF using Poppler. It checks the headings, the association of each subheading with its number and link, the order, cross-references, bookmarks, folios and question key. It also looks for the section on the corresponding page of the book PDF. [Damage tests](test_index.py) alter copies, including an exchange of two page numbers and their links that preserves every marginal count. [Selected calculations](inspect_math.py) test the mathematics independently of the typography.
 
 These checks can preserve a mistaken decision faithfully. If an error is found, add a test that fails on the old decision, search for its other uses, and state which conclusions change. The entry for a section records that it was read for indexing. It gives no assurance that all useful headings have been found or that the proof is correct.
