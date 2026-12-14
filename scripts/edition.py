@@ -4,6 +4,7 @@ import importlib.util
 import os
 from pathlib import Path
 import re
+import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, unquote, urlsplit
 
@@ -62,14 +63,21 @@ def prepare_pages(text):
 
 
 def main():
+    sys.path.insert(0, str(ROOT / "index"))
+    from catalogue import HERE, load
+    from print_index import index_text
     fonts()
     text = LINK.sub(lambda m: "](" + published(m[1]) + ")", PAPER.read_text(encoding="utf-8"))
+    # Preserve the author's last leaf. Index addresses count the manuscript alone.
+    text += "\n\n" + PAGE_BREAK + "\n\n" + index_text(*load(), internal=True)
     with TemporaryDirectory() as tmp:
         source = Path(tmp) / PAPER.name
         source.write_text(prepare_pages(text), encoding="utf-8")
         data = render_paper(source)
     PDF.write_bytes(data)
-    files = [PAPER, PDF, ROOT / "references/edition", ROOT / "scripts/reading_copy.py"]
+    files = [PAPER, PDF, ROOT / "references/edition", ROOT / "scripts/reading_copy.py",
+             Path(__file__).resolve(), HERE / "print_index.py", HERE / "catalogue.py",
+             HERE / "links.psv", *sorted((HERE / "cells").glob("*.psv"))]
     PAPER.with_name("edition.sha256").write_text("".join(
         f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(ROOT)}\n" for f in files
     ), encoding="utf-8")

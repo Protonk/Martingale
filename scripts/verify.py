@@ -137,8 +137,14 @@ def edition():
     if not pages[-1].strip():
         pages.pop()
     leaves = source.split(PAGE_BREAK)
-    if len(pages) != len(leaves):
+    sys.path.insert(0, str(ROOT / "index"))
+    from verify_index import check as check_index
+    index_pages = check_index(None)
+    if len(pages) != len(leaves) + index_pages:
         raise ValueError("Unexpected page count. Check for a section extending onto a second page.")
+    for path in (ROOT / "README.md", ROOT / "index/README.md"):
+        if f"{PDF.name}#page={len(leaves)+1})" not in path.read_text():
+            raise ValueError(f"Update the subject index link in {path.relative_to(ROOT)}.")
     sections = []
     for number, (leaf, page) in enumerate(zip(leaves, pages), 1):
         titles = re.findall(r"^## (\d\S*) ", leaf, re.M)

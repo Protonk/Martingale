@@ -31,7 +31,11 @@ walsh-list|32k|Walsh coefficients|deterministic list of candidate words|determin
 walsh-marks|32k|Communication|one extra probe and the mark count|one further read
 walsh-w|32l|Walsh coefficients|one change in a row|one nonzero
 walsh-answers|32l|Witnesses|answers supported by different words|false word
+pair-linear|32l|Pairwise consistency of replies|linear answers|For a linear answer
+parity-pairs|32l|Parity|when agreement in pairs suffices|common satisfying word for each pair
 walsh-fail|32m|Witnesses|common witness for any two questions|Every two questions
+pair-third|32m|Pairwise consistency of replies|failure on a third question|the third is forced
+parity-third|32m|Parity|when the third question defeats it|all three signs negative
 walsh-cor|32m|Walsh coefficients|zero on every satisfying word|failure concerns recovery
 sample-size|32n|Sampling|minimum unfinished strings, word and bit|strings of $d$ bits
 sample-same|32n|Counting|words, blanks and a single bit|always the distinguished

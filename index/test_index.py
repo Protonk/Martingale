@@ -105,6 +105,31 @@ class Damage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'wrong link'):
             read_back(xml)
 
+    def test_internal_link_to_a_competing_page(self):
+        # Keep the correct printed number. Send the reader who clicks it to
+        # the page all three readers considered for the membership question.
+        first = 1 + max(p.page for p in self.book.values())
+        xml = printed(BOOK.with_suffix('.pdf'), first)
+        read_back(xml, internal=True)
+        words = list(xml.iter('text'))
+        i = next(i for i, t in enumerate(words)
+                 if ''.join(t.itertext()) == self.items['bet-member'].detail)
+        link = words[i+1].find('.//a')
+        self.assertEqual(link.text, str(self.book['36'].page))
+        link.set('href', link.get('href').split('#')[0] + '#' + str(self.book['32k'].page))
+        with self.assertRaisesRegex(ValueError, 'wrong link for Membership queries'):
+            read_back(xml, internal=True)
+
+    def test_second_alternative(self):
+        # A reader offered the read bound instead of the one-way calculation.
+        questions = list(rows(HERE/'questions.psv', 5))
+        q = next(q for q in questions if q[0] == 'Communication' and q[2] == '12c')
+        same_page = dict(self.book)
+        same_page['32a'] = same_page['12c']
+        cards = [(q[0], self.items['close-message'].detail, self.book['12c'].page)]
+        with self.assertRaisesRegex(ValueError, 'Communication'):
+            check_questions(same_page, cards, [q])
+
     def test_folio_and_bookmark(self):
         xml = printed(OUTPUT)
         xml.find('page').findall('text')[-1].text = '1'

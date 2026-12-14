@@ -32,10 +32,12 @@ turn-pair|31d.12|Reversibility|choice between two permutations|Who supplies the 
 turn-machine|31d.12|Return|sharp excursion on three marks|visits away
 turn-state|31d.12|State count|hidden states behind three marks|complete states showing
 common|31e|Common errors|parity in a group of four|parity** of the common count
+common-odd|31e|Parity|common errors in a group of four|In a whole group
 common-d|31e|Banach density|common errors and halting, (39e)|Banach densities of common errors
 corner|31f|Random walk|three squares and four exits|three squares numbered
 corner-v|31f|Voltage|exit probabilities and uniqueness|voltage at the start
 corner-r|31f|Rounding|reporting the exit to a quarter|rounded to the nearest quarter
+corner-odd|31f|Parity|a count from a rounded probability|Multiply by four and take parity
 corner-inv|31f|Ramanujan's radical|inverse sensitivity|inverse $r_
 corner-hide|31g|Random walk|recovering the hidden starting corner|four ranges are disjoint
 corner-con|31g|Rounding|before or after averaging|Rounding before averaging

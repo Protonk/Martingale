@@ -10,6 +10,8 @@ sig-id|16c|Models|same SAT answer, opposite signs|two models of $S$
 sig-ident|16c|First sign|can the SAT answer identify it?|Can we tell which
 sig-shared|16c.1|Schanuel's conjecture|complete axiomatization, Corollary 1.4|grant the complete axiomatization
 sig-field|16c.1|Exponential field|shared reading under two hypotheses|sharing just a field
+sig-integer|16c.1|Nonstandard integers|a shared integer of disputed parity|which both call an integer
+sig-even|16c.1|Parity|one integer, two models, two parities|One calls it even and the other odd
 sig-eventual|16c.1|O-minimality|eventual answer on the real line|The answer settles
 sig-compare|16d|Proof order|proof of agreement changes a scan|Hold the first until both
 sig-compare-N|16d|Normal numbers|two programs reading paired proofs|machine emitting pairs

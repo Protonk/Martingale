@@ -111,3 +111,15 @@ theory-back|comparison|theory-G|yes|Two local names for F with theta.
 theory-proof|uses|proof-h|yes|The cost comparison keeps the encodings fixed in F and its extension.
 proof-step|uses|ref-w|yes|The first proof found gives a finite search bound for the next reply.
 proof-who|uses|cert-time|no|The certifying fragment of §31d is called U when the machine waits for permission to copy.
+sig-integer|comparison|sig-id|yes|The models share a field and two readings. Agreement on the SAT answer is a separate question.
+common-odd|contrast|branch-par|no|One count concerns four intersections. The other adds the two errors on a single graph.
+common-odd|comparison|common|yes|A group of four supplies the count whose parity reveals the bit.
+corner-odd|uses|common-odd|no|A shared exit gives the intersection size after rounding and rescaling.
+parity-pairs|contrast|parity-third|no|Linearity makes the value at the sum follow from the first two answers.
+parity-third|comparison|walsh-fail|yes|The witness for a pair need not supply the answer already given for their sum.
+pair-third|contrast|pair-linear|no|The second table need not be linear even when every pair has a witness.
+pair-third|comparison|walsh-fail|yes|The same formula admits witnesses for every pair of replies.
+bet-member|comparison|bet-order|yes|The returned path distinguishes membership in the fixed success set.
+bet-member|contrast|walsh-list|no|Listing possible words from parity answers does not test membership in the success set.
+bet-order|contrast|bound-name|no|Here the number of successes is given. The earlier list promises at least one failure.
+poly-minimax|uses|poly-c|yes|The interval optimum gives the comparison with the actual counts.

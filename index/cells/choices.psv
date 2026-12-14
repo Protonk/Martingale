@@ -7,11 +7,14 @@ sgn-what|35|What a Return Remembers|parity of completed divisions|parity of the 
 sgn-gray|35|Gray code|legal words on a path|in this order are $G(2j)$
 sgn-out|35|Error|two wrong edges, right endpoint|endpoint is right
 sgn-rank|35|Rank|transcript with an unseen sign, (42)|kernel gives
+sgn-parity|35|Parity|rank of the questions already answered|rank on $H$ of the linear forms
 bet-count|36|Labouchere cycle|nine bets or ten, Figure 3|Page 269 declares
 bet-inv|36|Labouchere cycle|capital before a bet and final profit|profit plus the sum
 bet-rh|36|Rabung and Hyland|completion count and capital|John Rabung and Jim Hyland
 bet-59|36|Gambler|the order that requires sixty units|requires 60
 bet-order|36|First miss|naming versus observing a failed trial|To name a word
+bet-member|36|Membership queries|naming or observing a nonmember|Each distinct success
+bet-half|36|Queries|membership in a set of known size|Give the examiner a count of successes
 bet-p|36|SAT search|successes at a prescribed length|prescribed path length
 bet-core|36|Cores|two copies of a clause family|two-copy problem
 bet-money|36a|Gambler|cash in hand and cash required|With 53
@@ -43,6 +46,7 @@ rad-check|38c.1|Builder and verifier|checking by repeated squaring|Square it $m$
 poly-line|38d|Chebyshev polynomials|linkage and straight line|a linkage
 poly-best|38d|Counting|approximation on actual counts|least charge $e$
 poly-discrete|38d|Error|integer counts or a whole interval|the charge falls
+poly-minimax|38d|Minimax approximation|integer counts or a whole interval|On the actual counts the least charge
 poly-c|38d|Chebyshev polynomials|best approximation on the interval|an optimal polynomial
 fail-two|39|Forced variable|both calls missed on a restriction|first loss of a failed
 fail-twoans|39|Error|what relative answers can reveal|Relative answers alone

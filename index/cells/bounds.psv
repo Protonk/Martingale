@@ -1,4 +1,4 @@
-bound-name|22p|First miss|naming a failure before observing it|only untried string
+bound-name|22p|First miss|last untried string, given a promised miss|only untried string
 bound-clock|22p|Working clock|passing a test and naming a clock|write down a length
 bound-frag|22p|Fragments of ZFC|certifying existence, (30s)|a working clock passes
 bound-all|22q|End-extensions|losing every old working clock|every length in $P$
@@ -17,6 +17,7 @@ prop-chain|22u|End-extensions|how many proposals a chain defeats|Given the chain
 prop-proof|22v|Proposals|classical and intuitionistic proofs|one proposal suffices
 prop-axiom|22v|Provable totality|arithmetic axioms for the game|Take as axioms
 prop-mark|22w|Halting|a signal at each extension|never signals on the standard run
+prop-odd|22w|Parity|rank of an alternating chain|If the parity were wrong
 prop-two|22w|Proposals|a graph program requiring a third try|two proposals are
 prop-finite|22x|Proposals|sharp bound for a finite language|graph program $J$ total
 prop-graph|22x|Graph languages|finite with no standard members|empty on all standard inputs

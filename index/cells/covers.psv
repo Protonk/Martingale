@@ -13,6 +13,7 @@ signed-reports|12b|Cancellation|signed arrivals at one report|positive and negat
 signed-moment|12b|Deletion cards|two choices with one common mark|two independent choices
 close|12c|Cycle covers|boundary labels and closing matching|The receipt gives the boundary
 close-order|12c|Communication|one bit or five for the same cover|five bits
+close-message|12c|Communication|one-way, message before the question|send the row index
 close-mark|12c|Erasure|questions after a history is lost|after the history is erased
 close-count|12c|Matchings|how many closures work|how many closing
 switch|12d|Switches|splitting a Hamilton cycle|changing one switch

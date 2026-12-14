@@ -1,4 +1,4 @@
-"""Set the subject index as the next leaves of the book, in a separate PDF."""
+"""Set the same index in the book and as a separately downloadable PDF."""
 from collections import defaultdict
 from pathlib import Path
 import sys
@@ -6,10 +6,6 @@ from tempfile import TemporaryDirectory
 
 from catalogue import ROOT, REV, OUTPUT, alphabet, load, require
 from verify_index import check
-
-sys.path.insert(0, str(ROOT / 'scripts'))
-from edition import fonts
-from reading_copy import markdown_document, typeset
 
 
 def tex(text):
@@ -19,7 +15,7 @@ def tex(text):
     return ''.join(escapes.get(c, c) for c in text).replace('161 + 72√5', r'\(161+72\sqrt{5}\)')
 
 
-def blocks(book, items, see):
+def blocks(book, items, see, *, internal):
     by_head = defaultdict(list)
     for e in items.values():
         if not e.excluded:
@@ -35,9 +31,13 @@ def blocks(book, items, see):
             previous = letter
         lines.append(r'\hbox{\strut\bfseries ' + tex(head) + '}')
         for p, detail in sorted(by_head[head]):
-            url = f'https://raw.githubusercontent.com/Protonk/Martingale/{REV}/paper/the-masters-tools.pdf'
+            if internal:
+                locator = rf'\hyperlink{{page.{p}}}{{{p}}}'
+            else:
+                url = f'https://raw.githubusercontent.com/Protonk/Martingale/{REV}/paper/the-masters-tools.pdf'
+                locator = rf'\href{{{url}\#page={p}}}{{{p}}}'
             lines.append(r'\hbox to\hsize{\strut\quad ' + tex(detail) +
-                         r'\hskip .5em plus 1fil\href{' + url + r'\#page=' + str(p) + '}{' + str(p) + '}}')
+                         r'\hskip .5em plus 1fil' + locator + '}')
         for ref in sorted(see.get(head, []), key=alphabet):
             lines.append(r'\hbox{\strut\quad\itshape See also ' + tex(ref) + '}')
         # Count ordinary rows, plus a third of a row above each heading
@@ -82,15 +82,21 @@ def column(groups):
     return '\n'.join(lines)
 
 
-def draw(path, book, items, see):
-    fonts()
-    doc = markdown_document('## Subject index\n')
-    columns = arrange(list(blocks(book, items, see)))
+def index_text(book, items, see, *, internal):
+    columns = arrange(list(blocks(book, items, see, internal=internal)))
     pages = []
     for i in range(0, len(columns), 2):
         pair = [column(c) for c in columns[i:i+2]]
         pages.append(r'\noindent\hbox to\linewidth{' + r'\hskip2em'.join(pair) + r'\hfil}\par')
-    doc['blocks'].append({'t': 'RawBlock', 'c': ['latex', '\n\\clearpage\n'.join(pages)]})
+    return '## Subject index\n\n~~~{=latex}\n' + '\n\\clearpage\n'.join(pages) + '\n~~~\n'
+
+
+def draw(path, book, items, see):
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from edition import fonts
+    from reading_copy import markdown_document, typeset
+    fonts()
+    doc = markdown_document(index_text(book, items, see, internal=False))
     path.write_bytes(typeset(doc, {}, title=f'the master’s tools? | Subject index ({REV[:7]})',
                              first_page=max(p.page for p in book.values())+1))
 

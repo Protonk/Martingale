@@ -7,7 +7,7 @@ import unicodedata
 from xml.etree import ElementTree
 
 from catalogue import (HERE, ROOT, BOOK, OUTPUT, REV, alphabet, check_questions,
-                       load, require, review, rows, verify_review)
+                       load, question_sections, require, review, rows, verify_review)
 
 
 def imprint():
@@ -32,7 +32,9 @@ def book_pages(book):
                                     text=True).split('\f')
     if pages and pages[-1] == '':
         pages.pop()
-    require(len(pages) == max(p.page for p in book.values()), 'book page count changed')
+    count = max(p.page for p in book.values())
+    require(len(pages) > count and pages[count].lstrip().startswith('Subject index'),
+            'expected the subject index immediately after the manuscript')
     special = {'foreword': 'the master’s tools?', 'key': 'I had an answer key',
                'queen': 'What will you find there?', 'notice': '[This Page is Intentionally Left Blank]',
                'riddle': 'A gambler at the end of the universe?', 'blank': '',
@@ -44,23 +46,27 @@ def book_pages(book):
         else:
             ok = re.search(r'^\s*' + re.escape(key) + r'\.\s', text, re.M)
         require(ok, f'missing {key} on book page {p.page}')
+    return len(pages) - count
 
 
-def printed(pdf):
-    args = ['pdftohtml', '-xml', '-zoom', '1', '-noroundcoord', '-i', '-nomerge', '-stdout', pdf]
-    return ElementTree.fromstring(subprocess.check_output(args))
+def printed(pdf, first=1):
+    args = ['pdftohtml', '-xml', '-zoom', '1', '-noroundcoord', '-i', '-nomerge',
+            '-f', str(first), '-stdout', pdf.name]
+    return ElementTree.fromstring(subprocess.check_output(args, cwd=pdf.parent))
 
 
-def read_back(xml):
+def read_back(xml, *, internal=False):
     """Rebuild the columns from visible Latin Modern text, keeping links on the same line."""
     cards, references, headings, letters = [], [], [], []
     last_book_page = len(BOOK.read_text().split('<!-- page break -->'))
+    offset = last_book_page if internal else 0
     fonts = {f.get('id'): f for f in xml.iter('fontspec')}
     # Letter paper, .85 inch margins, a two-em gutter and a one-em indent.
     em = 10.9091
     bounds = [(61.2, 306-em), (306+em, 550.8)]
     for n, page in enumerate(xml.findall('page'), 1):
         columns = [[], []]
+        require(int(page.get('number')) == n+offset, f'index page {n}, wrong physical page')
         require((page.get('width'), page.get('height')) == ('612', '792'),
                 f'index page {n}, check paper size')
         title, folio = [], []
@@ -108,8 +114,13 @@ def read_back(xml):
                     top, sense, stop = pending
                     require(abs(y-top) < 1 and x > stop+3 and abs(edge-end) < .1
                             and label.isdecimal(), f'index page {n}, missing locator for {head} / {sense}')
-                    require(link == 'https://raw.githubusercontent.com/Protonk/Martingale/'
-                            + REV + '/paper/the-masters-tools.pdf#page=' + label,
+                    # Poppler resolves named PDF destinations to physical pages.
+                    if internal:
+                        target = BOOK.with_suffix('.html').name + '#' + label
+                    else:
+                        target = ('https://raw.githubusercontent.com/Protonk/Martingale/'
+                                  + REV + '/paper/the-masters-tools.pdf#page=' + label)
+                    require(link == target,
                             f'index page {n}, wrong link for {head} / {sense} at {label}')
                     cards.append((head, sense, int(label)))
                     pending = None
@@ -118,7 +129,7 @@ def read_back(xml):
                 last = y
                 if abs(x-left) < .1:
                     if len(label) == 1:
-                        letters.append((label, n))
+                        letters.append((label, n+offset))
                         head = None
                     else:
                         head = label
@@ -133,7 +144,8 @@ def read_back(xml):
                         pending = (y, label, edge)
             require(not pending and head, f'index page {n}, stranded heading or entry {pending}')
     outline = [(a.text, int(a.get('page'))) for a in xml.iter('item')]
-    require(outline == [('Subject index', 1)] + letters, 'check the index bookmarks')
+    index_outline = [(s, p) for s, p in outline if p > offset or s == 'Subject index']
+    require(index_outline == [('Subject index', 1+offset)] + letters, 'check the index bookmarks')
     require([letter for letter, _ in letters] == sorted({h[0].upper() for h in headings}),
             'duplicate or misplaced letter')
     return cards, references, headings
@@ -168,16 +180,24 @@ def draft():
 
 
 def check(pdf=OUTPUT):
+    """Pass None during the book build, before its separate download is pinned."""
     book, items, see, questions = draft()
     verify_review(book, items, list(rows(HERE/'reviewed.psv', 4)))
-    imprint()
-    book_pages(book)
-    recovered = read_back(printed(pdf))
-    compare(book, items, see, recovered)
-    check_questions(book, recovered[0], questions)
-    print(f'Checked {len(book)} passages, {len(recovered[2])} headings, '
-          f'{len(recovered[0])} locators, {len(recovered[1])} cross-references, '
-          f'{len(questions)} questions.')
+    size = book_pages(book)
+    first = 1 + max(p.page for p in book.values())
+    copies = [('Book', printed(BOOK.with_suffix('.pdf'), first), True)]
+    if pdf is not None:
+        imprint()
+        copies.append(('Separate index', printed(pdf), False))
+    for name, xml, internal in copies:
+        require(len(xml.findall('page')) == size, f'{name} index length changed')
+        recovered = read_back(xml, internal=internal)
+        compare(book, items, see, recovered)
+        check_questions(book, recovered[0], questions)
+        print(f'{name} checked against {len(book)} passages, {len(recovered[2])} headings, '
+              f'{len(recovered[0])} locators, {len(recovered[1])} cross-references, '
+              f'{len(questions)} questions.')
+    return size
 
 
 def trace(cue):
@@ -199,7 +219,7 @@ def trace(cue):
                 if not ids.intersection([fields[0], fields[2]]):
                     continue
             elif path == HERE/'questions.psv':
-                if not keys.intersection(fields[2:4]):
+                if not keys.intersection(question_sections(fields)):
                     continue
             elif fields[0] in ids:
                 passage = book.get(fields[1])

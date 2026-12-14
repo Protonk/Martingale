@@ -57,6 +57,28 @@ Truncation can only lower the mean. Even that lower bound contradicts the publis
 
 **Two hypotheses from one preprint** (`sig-shared`, `rad-s`). The shared-field argument of §16c.1 assumes the complete axiomatization and consistency. The square-root lower bound of §38c.1 uses the real case of Schanuel's conjecture. The [edition record](../SOURCES.md#public-editions) distinguishes Corollary 1.4 and Theorem 1.1. The checks here leave both assumptions in place.
 
+## Where three readers looked first
+
+Three fresh sessions of the same model received the same [seven questions](questions.psv) in different orders. Each recorded a lookup term before seeing the [index at 55e5a43](https://github.com/Protonk/Martingale/blob/55e5a4386c6e0b1b42ac106d76ddae0b5c001100/output/pdf/the-masters-tools-index.pdf). Each then saw the entire index as extracted text, with no access to the book. All three chose the intended page first on every question. The last column gives their alternatives in reader order. A dash means the reader offered none.
+
+| Question | A | B | C | First page | Alternatives A / B / C |
+|---|---|---|---|---:|---|
+| 1 | consistency | consistency | consistency | 12 | — / — / — |
+| 2 | one-way communication | one-way communication | one-way communication | 22 | 121 / 122 / 121 |
+| 3 | parity | nonstandard integers | nonstandard integers | 54 | — / — / — |
+| 4 | pairwise consistency | parity queries | pairwise consistency | 134 | 133 / — / 133 |
+| 5 | membership queries | membership queries | query complexity | 146 | 132 / 132 / 132 |
+| 6 | minimax approximation | minimax approximation | minimax approximation | 154 | — / — / — |
+| 7 | lower density | lower density | computable density | 99 | — / — / — |
+
+These are observations about that edition. The question key tests the revised entries. Where the readers supplied no alternative, the editor chose a passage to check against. A page choice after scanning all the columns leaves open how a reader following just the first heading would fare.
+
+**The direction of the message** (`close-message`). Fix the public receipt. The sender knows the row and sends one symbol before learning the column. The number of symbols required is the number of distinct rows, or its base-two logarithm rounded up in fixed-width bits. Compare [Klauck, Fact 2.7](https://arxiv.org/pdf/cs/0111062#page=5). Section 32 gives the Index instance. Section 32a permits further reads. Section 12c gives the general calculation without them.
+
+**A query and a task** (`bet-member`). In §36, given the word, the two possible paths are known and distinct. One call reveals exactly whether the word belongs to the success set, and that bit suffices to reconstruct the reply. This is a [membership query in Angluin's sense, p. 329](https://homepages.math.uic.edu/~lreyzin/papers/angluin88.pdf#page=11). The examiner needs one nonmember. Section 32k constructs a list of candidates from a continuation. All three readers gave that page as their second choice.
+
+**Where the third answer comes from** (`parity-pairs`, `parity-third`). In §32l a linear table determines the answer at the sum of two masks by the first two answers. In §32m choose first coordinates of adjacent pairs. Both singletons and their sum lie in the chosen set, giving three negative signs. A single word would give a positive product. Every two of these answers still have a common witness.
+
 ## Reopening a decision
 
 For a new doubt, record the question, ID, exact source and version, the local test, and every use found in the text. Make the smallest example that distinguishes the alternatives. Keep the case open if the test does not decide it. Record the repair where the error occurred and check the other uses again. A green check of the PDF alone cannot close a mathematical question.

@@ -119,6 +119,11 @@ def connections(items, links):
     return see
 
 
+def question_sections(question):
+    """The answer followed by every competing passage for this question."""
+    return [question[2], *question[3].split(',')]
+
+
 def review(book, items):
     """A move to another leaf changes the folio, not the editorial decision."""
     groups = defaultdict(list)
@@ -130,7 +135,7 @@ def review(book, items):
             if name in items:
                 contacts[items[name].section].add('link|' + '|'.join(edge))
     for question in rows(HERE/'questions.psv', 5):
-        for key in question[2:4]:
+        for key in question_sections(question):
             contacts[key].add('question|' + '|'.join(question))
     def digest(s):
         return sha256(s.encode()).hexdigest()[:24]
@@ -164,9 +169,13 @@ def check_questions(book, cards, questions):
     """Test a visible label and its destination together. IDs never enter the key."""
     require(questions and len({q[1] for q in questions}) == len(questions),
             'empty or duplicate questions')
-    for cue, question, yes, no, words in questions:
+    for entry in questions:
+        cue, question, yes, no, words = entry
+        sections = question_sections(entry)
+        require(len(set(sections)) == len(sections) and set(sections) <= book.keys(),
+                f'{question} check section names {sections}')
         hits = [p for head, sub, p in cards if head == cue and words.casefold() in sub.casefold()]
-        require(hits == [book[yes].page] and book[no].page not in hits,
+        require(hits == [book[yes].page] and all(book[s].page not in hits for s in sections[1:]),
                 f'{cue} / {words}: {question} expected §{yes}, excluded §{no}, got pages {hits}')
 
 
