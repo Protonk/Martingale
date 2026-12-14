@@ -917,3 +917,19 @@ Each entry gives the first reader’s account, edited for length and notation. D
 ### 170 · Sources
 
 **Pass** · The sources connect examples and imported results to precise equations, theorem numbers, and notebook sections. To reproduce the ruler count, use (1) to fix endpoints at 0 and 17, then test every four-element interior subset in the linked script. The noisy partial-digest citation has a distinct input hypothesis.
+
+## Reading forward
+
+Twelve Astra readers worked from the [171 pages at 6d02428](https://github.com/Protonk/Martingale/blob/6d024286e6239098ee8e08f64496478a7c928043/paper/the-masters-tools.md). Page numbers here refer to that later edition. Two teams of six each read the book in order, changing readers after pages 28, 56, 88, 117 and 142. The next reader inherited the team's observations and could look back at any page reached. One team recorded an observation before each page turn. The other paused at the ends of 39 groups of three to five pages. The reading tool withheld later text until the observation was in.
+
+The handovers cost something. A successor could recover a definition but might never know to look for a doubt that the previous reader left unrecorded. The comparisons below concern these two readings. They cannot tell us how much of a difference to attribute to the size of the group.
+
+| Page | What happened | Decision |
+|---|---|---|
+| 9 | Both readers could distinguish the starting marks by timing the tick within the second payment. | Give the receiver the reports in order without their times. |
+| 12 | Both readers distinguished the author's belief from the §7 theorem. Here they had to decide what (11) would still have to do. | Move the sentence about the open question from §11 to the point of transfer. |
+| 46 | One reader went back nineteen pages for the ports. The other hesitated over whether a diagonal could enter the sample. | Restore the three names and specify the arc each sampled cover must use. |
+| 62 | The page reader met a restriction on answers depending on a program before meeting the program. | Put the replacement of the refutation after the test for a miss. |
+| 95–96 | One reader wondered what the inverse branches were doing here. The next page supplied the two swaps on witnesses. | Leave the interval of doubt. |
+| 126 | One reader had to locate Alice's extra reads in the numerator. The other wanted to know which row made them compulsory. | Give those reads a term of their own and identify the row. |
+| 169 | Symmetry of the graph alone might leave a numerical routine free to use the labels. | Recall why the approximation may change while the bit stays fixed. |
